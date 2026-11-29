@@ -480,16 +480,6 @@
   ]
  },
  {
-  "handle": "henson-shaving-al13-v2-mild-safety-razor",
-  "title": "HENSON SHAVING Mild Safety Razor",
-  "vendor": "Pasteur Pharmacy",
-  "tags": [
-   "guest-ranch",
-   "Pasteur Pharmacy",
-   "Shopify Collective"
-  ]
- },
- {
   "handle": "the-bathrobe",
   "title": "CASAMERA The Bathrobe",
   "vendor": "Casamera",
@@ -973,6 +963,15 @@
    "gift",
    "sets",
    "skin"
+  ]
+ },
+ {
+  "handle": "night-desk-ghost-town-usa-dad-cap",
+  "title": "Night Desk Ghost Town USA Cap",
+  "vendor": "Ghost Town Ranch",
+  "tags": [
+   "carry-on",
+   "dry-goods"
   ]
  }
 ]

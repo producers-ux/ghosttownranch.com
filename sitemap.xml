@@ -295,22 +295,15 @@
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/Screenshot_2026-10-17_121021.png?v=1792264408</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ghosttownranch.com/products/henson-shaving-al13-v2-mild-safety-razor/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/tan-01_1.jpg?v=1792336154</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://ghosttownranch.com/products/the-bathrobe/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/1_d0425bfc-3cc7-4a3c-9944-23f787112bf2.png?v=1792341449</image:loc></image:image>
   </url>
   <url>
     <loc>https://ghosttownranch.com/products/the-house-slipper/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/SLIPCHR-PP-1.png?v=1792341456</image:loc></image:image>
@@ -380,7 +373,7 @@
   </url>
   <url>
     <loc>https://ghosttownranch.com/products/leo-dish-drying-rack-1/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/Be-Home_Raw-Mango-Wood-and-Gold-Dish-Drying-Rack_87-32.jpg?v=1792453440</image:loc></image:image>
@@ -601,5 +594,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/sunupboxset.png?v=1795119828</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/night-desk-ghost-town-usa-dad-cap/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/8731405410246876836_2048.jpg?v=1795901372</image:loc></image:image>
   </url>
 </urlset>
