@@ -1112,37 +1112,32 @@ document.addEventListener('click', function(e) {
 <!-- ══ DISPATCH ══ -->
 <style>
 .dp-sec{background:#141414;color:var(--parchment);border-top:1px solid #262626}
-.dp-in{max-width:1344px;margin:0 auto;padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;text-decoration:none;color:inherit}
-.dp-eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B9BE8F;margin-bottom:12px}
-.dp-title{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.2vw,44px);line-height:1.05;margin:0}
-.dp-read{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--parchment);padding:15px 24px;white-space:nowrap;transition:background .2s,color .2s}
-.dp-in:hover .dp-read{background:var(--parchment);color:var(--ink)}
-@media (max-width:900px){.dp-in{padding:48px 24px}}
+.dp-in{max-width:1344px;margin:0 auto;padding:96px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px;align-items:center}
+.dp-media{display:block;margin:0;background:#0B0B0B;overflow:hidden}
+.dp-media img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .6s ease}
+.dp-media:hover img{transform:scale(1.02)}
+.dp-eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B9BE8F;margin-bottom:18px}
+.dp-title{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5vw,72px);line-height:1.02;margin:0 0 24px}
+.dp-lede{font-family:var(--sans);font-size:16px;line-height:1.7;color:#DDD6C6;margin:0 0 32px;max-width:480px}
+.dp-btns{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.dp-read{display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:var(--parchment);color:var(--ink);padding:15px 24px;text-decoration:none;white-space:nowrap}
+.dp-read:hover{background:#fff}
+.dp-shop{color:#B9BE8F;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-decoration:none}
+@media (max-width:900px){.dp-in{grid-template-columns:1fr;padding:64px 24px 72px}}
 </style>
-<section class="dp-sec" aria-label="Dispatch No. 01">
-  <a class="dp-in" href="/wash/">
+<section class="dp-sec" aria-labelledby="dp-title">
+  <div class="dp-in">
+    <a class="dp-media" href="/wash/" tabindex="-1" aria-hidden="true">
+      <img src="/media/dispatch-wash.jpg" alt="" loading="lazy" width="1100" height="1380">
+    </a>
     <div>
       <div class="dp-eyebrow">Dispatch No. 01 &middot; The Wash</div>
-      <h2 class="dp-title">The first thing you touch every day.</h2>
-    </div>
-    <span class="dp-read">Read the dispatch &rarr;</span>
-  </a>
-</section>
-
-<!-- ══ WHERE IT BEGAN ══ -->
-<section class="st-story">
-  <div class="st-story-in">
-    <figure class="st-stamped">
-      <img src="/where-it-began.jpg" alt="Family photos from early trips across the American West" loading="lazy">
-      <img class="st-stamp" src="/gtr-roundel-stamp.png" alt="Ghost Town Ranch, Frontier Modern Apothecary" loading="lazy" width="220" height="220">
-    </figure>
-    <div>
-      <div class="st-eyebrow">The wide open</div>
-      <h2 class="st-title">Wide light.<br>Open spaces.</h2>
-      <p>Ghost Town Ranch began on family trips across the American West, and it carries that feeling wherever it goes: big sky, long light, room to breathe.</p>
-      <p>The wide open isn&rsquo;t a place on a map. It&rsquo;s a way of living. Fewer things, made well. Scent that opens up a room. Skin care that does its job and gets out of the way.</p>
-      <p>Raw frontier, modernist polish. For every body, wherever your open space happens to be.</p>
-      <a href="/field-guide/">Read the Field Guide &rarr;</a>
+      <h2 class="dp-title" id="dp-title">The first thing you touch every day.</h2>
+      <p class="dp-lede">Before the coffee, before the inbox, before the road. A few notes on The Wash, the hand wash we&rsquo;re known for, and why the sink deserves better than an afterthought.</p>
+      <div class="dp-btns">
+        <a class="dp-read" href="/wash/">Read the dispatch &rarr;</a>
+        <a class="dp-shop" href="/hw-grapefruit/">Shop The Wash &rarr;</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1186,6 +1181,24 @@ document.addEventListener('click', function(e) {
   <div class="cert-item"><div class="cert-dot"></div><span class="cert-text">Hassle-free returns on damaged items</span></div>
   <div class="cert-item"><div class="cert-dot"></div><span class="cert-text">Secure checkout</span></div>
 </div>
+
+<!-- ══ WHERE IT BEGAN ══ -->
+<section class="st-story">
+  <div class="st-story-in">
+    <figure class="st-stamped">
+      <img src="/where-it-began.jpg" alt="Family photos from early trips across the American West" loading="lazy">
+      <img class="st-stamp" src="/gtr-roundel-stamp.png" alt="Ghost Town Ranch, Frontier Modern Apothecary" loading="lazy" width="220" height="220">
+    </figure>
+    <div>
+      <div class="st-eyebrow">The wide open</div>
+      <h2 class="st-title">Wide light.<br>Open spaces.</h2>
+      <p>Ghost Town Ranch began on family trips across the American West, and it carries that feeling wherever it goes: big sky, long light, room to breathe.</p>
+      <p>The wide open isn&rsquo;t a place on a map. It&rsquo;s a way of living. Fewer things, made well. Scent that opens up a room. Skin care that does its job and gets out of the way.</p>
+      <p>Raw frontier, modernist polish. For every body, wherever your open space happens to be.</p>
+      <a href="/field-guide/">Read the Field Guide &rarr;</a>
+    </div>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer>
