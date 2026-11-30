@@ -154,6 +154,12 @@
     .gift-hero.tri{ display:grid; grid-template-columns:repeat(3,1fr); }
     .gift-hero.tri > a{ position:relative; overflow:hidden; display:block; }
     .gift-hero.tri video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .cap-reel{ position:absolute; inset:0; background:#0B0B0B; }
+    .cap-reel img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%; animation:capPush 12s ease-in-out infinite; }
+    .cap-reel .cap-side{ opacity:0; object-position:center; animation:capPush 12s ease-in-out infinite, capSwap 12s ease-in-out infinite; }
+    @keyframes capPush{ 0%{ transform:scale(1); } 50%{ transform:scale(1.08); } 100%{ transform:scale(1); } }
+    @keyframes capSwap{ 0%,40%{ opacity:0; } 50%,90%{ opacity:1; } 100%{ opacity:0; } }
+    @media (prefers-reduced-motion:reduce){ .cap-reel img{ animation:none; } .cap-reel .cap-side{ display:none; } }
     .tri-cap{ position:absolute; z-index:3; top:96px; left:20px; font-size:10.5px; letter-spacing:0.22em; text-transform:uppercase; color:#F6F6F3; background:rgba(20,20,20,0.45); padding:6px 9px; }
     .gift-hero.tri .gift-hero-copy{ pointer-events:none; } .gift-hero.tri .gift-hero-copy a{ pointer-events:auto; }
     @keyframes triFade{ 0%{opacity:0} 3%{opacity:1} 33%{opacity:1} 36%{opacity:0} 100%{opacity:0} }
@@ -172,7 +178,7 @@
   <section class="gift-hero tri">
     <a href="/products/boot-horn" aria-label="Boot Horn"><video src="/media/horn-lou.mp4" poster="/media/horn-lou.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lou on the edge of a motel bed, sliding her heel into a black western boot with the GTR Boot Horn"></video><span class="tri-cap">Boot Horn</span></a>
     <a href="/hornworks/" aria-label="Hornworks"><video src="/media/horn-teaser.mp4" poster="/media/horn-teaser.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A polished horn shoehorn turning slowly in the light"></video><span class="tri-cap">Hornworks</span></a>
-    <a href="/hornworks/" aria-label="Hornworks"><video src="/media/horn-comb-hero.mp4" poster="/media/horn-comb-hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Combing through hair with the GTR Horn Comb at a green-tiled bathroom mirror"></video><span class="tri-cap">Hornworks</span></a>
+    <a href="/products/night-desk-ghost-town-usa-dad-cap" aria-label="Night Desk Cap"><span class="cap-reel"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/nightdeskcap.png?v=1795966964" alt="Black Night Desk cap under a spotlight, embroidered NIGHT DESK. GHOST TOWN USA." loading="eager"><img class="cap-side" src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/night-desk-cap-side-star.jpg?v=1795967935" alt="Side of the Night Desk cap with an embroidered compass star" loading="lazy"></span><span class="tri-cap">Night Desk</span></a>
     <div class="gift-hero-copy">
       <div class="gift-eyebrow">Dry Goods</div>
       <h1 class="shop-title">Dry <em>Goods.</em></h1>
