@@ -49,7 +49,7 @@ window.GTR_KITS = [
     "name": "Pocket Comb",
     "sub": "Horn · Made for GTR in England",
     "p": "",
-    "img": "/media/horn-comb-in-hand.jpg",
+    "img": "https://cdn.shopify.com/s/files/1/0984/0174/7240/files/horncomb.png?v=1796048426",
     "from": "gtr"
    },
    {
@@ -156,7 +156,7 @@ window.GTR_KITS = [
     "name": "Pocket Comb",
     "sub": "Horn · Made for GTR in England",
     "p": "",
-    "img": "/media/horn-comb-in-hand.jpg",
+    "img": "https://cdn.shopify.com/s/files/1/0984/0174/7240/files/horncomb.png?v=1796048426",
     "from": "gtr"
    },
    {
