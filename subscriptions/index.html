@@ -264,7 +264,7 @@
         });
       });
     }).catch(() => {
-      grid.innerHTML = LIST.map(p => '<div class="card" data-f="' + p[3] + '"><a class="nm" href="/products/' + esc(p[0]) + '/">' + esc(p[1]) + '</a><div class="ds">' + esc(p[2]) + '</div><a class="add" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="/products/' + esc(p[0]) + '/">Choose Standing Order</a></div>').join('');
+      grid.innerHTML = LIST.map(p => '<div class="card" data-f="' + p[3] + '"><a class="nm" href="/products/' + esc(p[0]) + '/">' + esc(p[1]) + '</a><div class="ds">' + esc(p[2]) + '</div><a class="add" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="/products/' + esc(p[0]) + '/">Add to the Ledger</a></div>').join('');
     });
 
     document.querySelector('.tabs').addEventListener('click', e => {
