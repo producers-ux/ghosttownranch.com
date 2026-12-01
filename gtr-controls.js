@@ -117,7 +117,7 @@
 
   // ── STYLES ────────────────────────────────────────────────────────────────
   var css = `
-  .gtrc-tools{display:inline-flex;align-items:center;gap:6px;margin-left:22px;color:inherit;}
+  .gtrc-tools{display:inline-flex;align-items:center;gap:6px;margin-left:22px;color:#141414;}
   .gtrc-btn{display:inline-flex;align-items:center;justify-content:center;position:relative;
     width:40px;height:40px;min-width:40px;min-height:40px;padding:0;background:none;border:none;
     cursor:pointer;color:currentColor;opacity:0.8;transition:opacity .2s;}
