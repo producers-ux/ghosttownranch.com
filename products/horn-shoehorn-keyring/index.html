@@ -1965,11 +1965,7 @@ function buildSpecs(product, variants, ingredientsHtml) {
     detailLines.push(isVegan(product) ? 'Vegan · Cruelty-Free' : 'Cruelty-Free');
     detailLines.push('Free of parabens, phthalates, and synthetic dyes');
   }
-  if (['boot-horn', 'horn-comb', 'horn-shoehorn-keyring', 'horn-valet-tray'].includes(product.handle)) {
-    detailLines.push('Bespoke for GTR by Abbeyhorn, working horn since 1749');
-    detailLines.push('Nothing wasted — an ethically sourced byproduct, never an endangered species');
-    detailLines.push('Made in England');
-  } else if (!guestMaker && !formulaLines && !product._territories) detailLines.push('Frontier Modernism · Palm Springs, CA');
+  if (!guestMaker && !formulaLines && !product._territories) detailLines.push('Frontier Modernism · Palm Springs, CA');
   }
 
   if (detailLines.length) {
