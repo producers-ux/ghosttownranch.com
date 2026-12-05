@@ -89,7 +89,7 @@
     { t: "The Monument", c: "Candle  ·  $210", u: "/products/the-monument-candle", k: "the monument hand-poured mega 4-wick coconut-soy candle 55oz coconut soy large shoppe-object" },
     { t: "The Plunge", c: "Bath Bomb, Single or Set of 3  ·  from $16", u: "/products/the-plunge-salt-moon-bath-bomb-set-of-3", k: "the plunge bath bomb bombs set of 3 three salt moon windbreak cedarwood bitter orange sea salt eucalyptus wild mint single bath soak tub wash house pre-order" },
     { t: "The Soak", c: "Bath Salt, Lights Out  ·  $38", u: "/products/the-soak-lights-out", k: "the soak lights out bath salt salts soak tub mineral magnesium epsom sea salt lavender lavandin cornflower eucalyptus relax relaxation wind down wash house" },
-    { t: "The Wash", c: "Hand Wash, three scents  ·  $44", u: "/products/the-wash/", k: "the wash hand wash hydrating soap body amber vanilla cold-pressed grapefruit ginger smoky cardamom vegan" },
+    { t: "The Wash", c: "Hand Wash, four scents  ·  $44", u: "/products/the-wash/", k: "the wash hand wash hydrating soap body amber vanilla cold-pressed grapefruit ginger smoky cardamom cold mint cedar vegan" },
     { t: "Trail's End Leave-In Conditioner", c: "Hair Care  ·  $43", u: "/products/trails-end-leave-in-hair-conditioner", k: "trail end keratin hair mist care adds shine all skin types softening hair-care lack of glow volume shoppe-object transparent leave in" }
   ];
 
