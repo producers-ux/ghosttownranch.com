@@ -852,4 +852,11 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/nightdeskcap.png?v=1795966964</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/lip-liner/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/lipliner-honey-bun.jpg?v=1796491296</image:loc></image:image>
+  </url>
 </urlset>
