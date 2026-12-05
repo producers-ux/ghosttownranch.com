@@ -172,7 +172,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>/* Wide Light headline style */ h1.shop-title { text-transform:uppercase; letter-spacing:0.03em; font-weight:300; } h1.shop-title em { display:block; text-transform:none; letter-spacing:0.04em; font-weight:300; }</style>
 <style>
-  .sb-presets{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:40px; }
+  .sb-presets{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-bottom:40px; }
   .sb-preset{ text-align:left; background:#fff; border:1px solid rgba(93,100,58,0.25); padding:22px 22px 20px; cursor:pointer; font-family:var(--sans); color:var(--ink); }
   .sb-preset:hover{ border-color:var(--army); }
   .sb-preset.on{ border-color:var(--ink); background:var(--ink); color:var(--parchment); }
@@ -192,7 +192,7 @@
   .sb-bar .tier{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; opacity:.75; margin-top:4px; }
   .sb-bar button{ background:var(--parchment); color:var(--ink); border:0; font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 22px; cursor:pointer; }
   .sb-bar button:disabled{ opacity:.45; cursor:default; }
-  @media (max-width:980px){ .sb-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:980px){ .sb-grid{ grid-template-columns:repeat(3,1fr); } .sb-presets{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:640px){ .sb-presets{ grid-template-columns:1fr; gap:12px; } .sb-grid{ grid-template-columns:repeat(2,1fr); gap:28px 16px; } .sb-bar{ padding:14px 16px; } }
 </style>
 </head>
@@ -204,13 +204,14 @@
     <div>
       <div class="gift-eyebrow">Saddlebag</div>
       <h1 class="shop-title">Saddle<em>bag.</em></h1>
-      <p class="shop-intro">The Day Ride and what rides in it. Take the Face or the Body Saddlebag, or pack your own. Three pieces, 10% off. Five or more, 15% off. Taken off in the cart. Online only.</p>
+      <p class="shop-intro">The Day Ride and what rides in it. Take the Face, Shade or Body Saddlebag, or pack your own. Three pieces, 10% off. Five or more, 15% off. Taken off in the cart. Online only.</p>
     </div>
   </section>
 
   <section class="shop-sec" id="saddlebag">
     <div class="sb-presets">
       <button class="sb-preset" type="button" data-preset="face"><div class="t">Face</div><div class="d">Day Ride, Lip Liner, Matte Lip Stain, Lip Butter and Blotting Papers.</div></button>
+      <button class="sb-preset" type="button" data-preset="shade"><div class="t">Shade</div><div class="d">Day Ride, Drawn Line, Long Shot, Desert Veil and Gold Rush.</div></button>
       <button class="sb-preset" type="button" data-preset="body"><div class="t">Body</div><div class="d">Day Ride, Mojave Reset, Still Air, Dry Creek and Lip Butter.</div></button>
       <button class="sb-preset" type="button" data-preset="own"><div class="t">Pack your own</div><div class="d">Pick any three or more below. The more you pack, the more comes off.</div></button>
     </div>
@@ -231,6 +232,9 @@
       { h: 'mojave-reset-cooling-face-mist', name: 'Mojave Reset', sub: 'Cooling Face Mist' },
       { h: 'gtr-lip-butter', name: 'Lip Butter', sub: 'Pure Butter' },
       { h: 'drawn-line-matte-lip-color', name: 'Drawn Line', sub: 'Matte Lip Tint', label: 'Shade' },
+      { h: 'long-shot-peptide-mascara', name: 'Long Shot', sub: 'Peptide Mascara' },
+      { h: 'desert-veil-tone-correction-barrier-protection', name: 'Desert Veil', sub: 'CC Stick', label: 'Shade' },
+      { h: 'gold-rush-hydrogel-eye-mask', name: 'Gold Rush', sub: 'Hydrogel Eye Mask' },
       { h: 'lip-liner', name: 'Lip Liner', sub: 'Lip Pencil', label: 'Shade' },
       { h: 'matte-lip-stain', name: 'Matte Lip Stain', sub: 'Red Eye' },
       { h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' },
@@ -238,6 +242,7 @@
     ];
     var PRESETS = {
       face: ['day-ride-bag', 'lip-liner', 'matte-lip-stain', 'gtr-lip-butter', 'gtr-touch-up-blotting-paper'],
+      shade: ['day-ride-bag', 'drawn-line-matte-lip-color', 'long-shot-peptide-mascara', 'desert-veil-tone-correction-barrier-protection', 'gold-rush-hydrogel-eye-mask'],
       body: ['day-ride-bag', 'mojave-reset-cooling-face-mist', 'still-air-rosemary-mint-deodorant', 'dry-creek-quick-refresh-hair-mist', 'gtr-lip-butter'],
       own: []
     };
