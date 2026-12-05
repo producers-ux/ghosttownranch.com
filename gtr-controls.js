@@ -53,6 +53,8 @@
     { t: "The Hold", c: "Anti-Age Day Cream  ·  Back soon", u: "/products/the-hold-anti-age-day-cream1", k: "the hold anti-age anti age day cream moisturizer moisturiser hyaluronic acid shea butter aloe betaine mature skin face care morning routine" },
     { t: "The Lookout", c: "Eye Booster, Coming Soon  ·  $36", u: "/products/the-lookout-eye-booster", k: "the lookout eye booster eye care eye serum eye gel caffeine puffiness puffy eyes dark circles tired eyes dropper morning routine face care coming soon" },
     { t: "Beard Butter", c: "Shea + Babassu  ·  $36", u: "/products/gtr-beard-butter", k: "gtr beard butter balm beard oil shea babassu beeswax unscented mens grooming shave razor wash house hair room 29 last gas" },
+    { t: "Lip Liner", c: "Honey Bun + Vermouth  ·  $24", u: "/products/lip-liner", k: "lip liner lipliner pencil lip pencil honey bun vermouth makeup saddlebag" },
+    { t: "Saddlebag", c: "Day Ride + the small stuff", u: "/saddlebag/", k: "saddlebag day ride bag makeup lip liner lip butter blotting papers tweezers small tools online only" },
     { t: "Lip Butter", c: "Pure Butter  ·  $28", u: "/products/gtr-lip-butter", k: "gtr lip butter pure butter lip balm lips tube boxed shea murumuru hyaluronic gloss" },
     { t: "Touch-up Blotting Papers", c: "Makeup Accessory  ·  $18", u: "/products/gtr-touch-up-blotting-paper", k: "touch-up blotting papers blotting paper oil shine face makeup accessories" },
     { t: "The Face Bundle", c: "Makeup as Skincare  ·  $186", u: "/products/the-face-bundle", k: "the face bundle makeup as skincare make-up" },
