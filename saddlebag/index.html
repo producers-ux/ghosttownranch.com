@@ -172,6 +172,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>/* Wide Light headline style */ h1.shop-title { text-transform:uppercase; letter-spacing:0.03em; font-weight:300; } h1.shop-title em { display:block; text-transform:none; letter-spacing:0.04em; font-weight:300; }</style>
 <style>
+  .sb-suggest{ display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; background:#fff; border:1px solid rgba(93,100,58,0.25); padding:22px 24px; margin-bottom:40px; }
+  .sb-suggest .t{ font-family:var(--serif); font-size:22px; }
+  .sb-suggest .d{ font-size:13px; line-height:1.55; color:#666865; margin-top:6px; max-width:560px; }
+  .sb-suggest button{ background:var(--ink); color:var(--parchment); border:0; font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 22px; cursor:pointer; }
   .sb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px 32px; }
   .sb-item{ display:flex; flex-direction:column; }
   .sb-item .pcard-img{ cursor:pointer; }
@@ -204,6 +208,10 @@
 
   <section class="shop-sec" id="saddlebag">
     <div class="sec-head"><h2 class="sec-title">Free <em>Range.</em></h2><p class="sec-note">Tap what goes in your Day Ride. Three pieces, 10% off. Five or more, 15% off.</p></div>
+    <div class="sb-suggest">
+      <div><div class="gift-eyebrow" style="margin-bottom:6px">Start here</div><div class="t">The Essentials</div><div class="d">Day Ride, Dry Creek, Still Air, Mojave Reset and Lip Butter. Five pieces, 15% off. Add them, then swap or add anything below.</div></div>
+      <button type="button" id="sb-essentials">Pack the Essentials</button>
+    </div>
     <div class="sb-grid" id="sb-grid"></div>
     <div class="sb-bar">
       <div><div class="sum" id="sb-sum">Pick three or more pieces.</div><div class="tier" id="sb-tier">3 pieces 10% off &middot; 5+ pieces 15% off</div></div>
@@ -283,6 +291,11 @@
       tierEl.innerHTML = pct === 0.15 ? '15% off, taken in the cart' : pct ? '10% off &middot; add ' + (5 - n) + ' more for 15%' : (n ? 'Add ' + (3 - n) + ' more for 10% off' : '3 pieces 10% off &middot; 5+ pieces 15% off');
       addBtn.disabled = !n;
     }
+    document.getElementById('sb-essentials').addEventListener('click', function () {
+      ['day-ride-bag', 'dry-creek-quick-refresh-hair-mist', 'still-air-rosemary-mint-deodorant', 'mojave-reset-cooling-face-mist', 'gtr-lip-butter'].forEach(function (h) { toggle(h, true); });
+      document.querySelector('.sb-bar').scrollIntoView({ behavior: 'smooth', block: 'end' });
+      try { gtag('event', 'saddlebag_essentials'); } catch (e) {}
+    });
     addBtn.addEventListener('click', function () {
       var c = chosen(); if (!c.length || !window.GTRCart) return;
       var i = 0; addBtn.disabled = true; addBtn.textContent = 'Packing…';
