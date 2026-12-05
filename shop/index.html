@@ -267,15 +267,39 @@
       </div>
     </section>
 
-  <section class="shop-sec" id="saddlebag">
-      <div class="sec-head">
-        <h2 class="sec-title">Saddlebag</h2>
-        <p class="sec-note">The Day Ride, packed Free Range: pick three or more pieces and the Day Ride comes free. <a class="inline-link" href="/saddlebag/">See the Saddlebag &rarr;</a></p>
+  <style>
+    .fr{ background:#141414; color:#F6F6F3; margin:24px 0 8px; }
+    .fr-in{ max-width:1500px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:stretch; }
+    .fr-img{ position:relative; min-height:520px; overflow:hidden; display:block; }
+    .fr-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
+    .fr-copy{ padding:64px 56px; display:flex; flex-direction:column; justify-content:center; }
+    .fr-eyebrow{ font-family:var(--sans); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#B9BE8F; margin-bottom:14px; }
+    .fr-title{ font-family:var(--serif); font-weight:400; font-size:clamp(34px,3.6vw,54px); line-height:1.05; margin:0 0 18px; }
+    .fr-title em{ font-style:normal; font-weight:700; }
+    .fr-lede{ font-family:var(--sans); font-size:15px; line-height:1.7; color:#DDD6C6; margin:0 0 28px; max-width:440px; }
+    .fr-steps{ list-style:none; margin:0 0 32px; padding:0; display:grid; gap:14px; }
+    .fr-steps li{ display:grid; grid-template-columns:44px 1fr; align-items:baseline; font-family:var(--sans); font-size:14px; line-height:1.55; color:#F6F6F3; border-top:1px solid rgba(246,246,243,.16); padding-top:14px; }
+    .fr-steps b{ font-weight:400; color:#B9BE8F; letter-spacing:.1em; }
+    .fr-go{ align-self:flex-start; display:inline-block; font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase; background:#F6F6F3; color:#141414; padding:15px 24px; text-decoration:none; }
+    .fr-go:hover{ background:#fff; }
+    @media (max-width:900px){ .fr-in{ grid-template-columns:1fr; } .fr-img{ min-height:300px; aspect-ratio:4/3; } .fr-copy{ padding:40px 24px 48px; } }
+  </style>
+  <section class="fr" id="saddlebag" aria-labelledby="fr-title">
+    <div class="fr-in">
+      <a class="fr-img" href="/saddlebag/"><img src="/media/travel-road.jpg" alt="Black and white Day Ride bags on the bench seat of a vintage truck, desert out the window" loading="lazy"></a>
+      <div class="fr-copy">
+        <div class="fr-eyebrow">The Saddlebag &middot; Free Range</div>
+        <h2 class="fr-title" id="fr-title">Pack your own Day Ride.<br><em>The bag rides free.</em></h2>
+        <p class="fr-lede">No set lists. Pick what you actually use on the road, from hair and beard to face and shade. The Day Ride comes along free.</p>
+        <ol class="fr-steps">
+          <li><b>01</b>Pick any three carry-on pieces, or more.</li>
+          <li><b>02</b>Choose the Day Ride in black or white.</li>
+          <li><b>03</b>The bag comes off in the cart. Free.</li>
+        </ol>
+        <a class="fr-go" href="/saddlebag/">Pack the Saddlebag</a>
       </div>
-      <div class="pgrid">
-        <a class="pcard" data-static href="/saddlebag/"><div class="pcard-img"><img src="/media/travel-road.jpg" style="object-position:50% 58%" alt="Black and white Day Ride bags on the bench seat of a vintage truck" loading="lazy"></div><div class="pcard-name">Free Range</div><div class="pcard-sub">Pick three or more pieces</div><div class="pcard-price">Day Ride free</div></a>
-      </div>
-    </section>
+    </div>
+  </section>
 
   <section class="shop-sec" id="hair">
       <div class="sec-head">
