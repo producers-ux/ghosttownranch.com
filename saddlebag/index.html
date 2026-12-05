@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saddlebag | Ghost Town Ranch · Day Ride and the Small Stuff</title>
-  <meta name="description" content="Saddlebag from Ghost Town Ranch: the Day Ride bag and what rides in it. Pack it Free Range: 10% off three pieces and 15% off five. Still Air, Dry Creek, Mojave Reset, Lip Butter, Lip Liner, blotting papers and tweezers. Online only.">
+  <meta name="description" content="Saddlebag from Ghost Town Ranch: the Day Ride bag and what rides in it. Pack it Free Range: pick three pieces and the Day Ride is free. Still Air, Dry Creek, Mojave Reset, Lip Butter, Lip Liner, blotting papers and tweezers. Online only.">
   <link rel="canonical" href="https://ghosttownranch.com/saddlebag/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
@@ -202,19 +202,19 @@
     <div>
       <div class="gift-eyebrow">Saddlebag</div>
       <h1 class="shop-title">Saddle<em>bag.</em></h1>
-      <p class="shop-intro">The Day Ride and what rides in it. Pack it Free Range: pick what rides with you. Three pieces, 10% off. Five or more, 15% off. Taken off in the cart. Online only.</p>
+      <p class="shop-intro">The Day Ride and what rides in it. Pack it Free Range: pick three or more pieces and the Day Ride comes free. Taken off in the cart. Online only.</p>
     </div>
   </section>
 
   <section class="shop-sec" id="saddlebag">
-    <div class="sec-head"><h2 class="sec-title">Free <em>Range.</em></h2><p class="sec-note">Tap what goes in your Day Ride. Three pieces, 10% off. Five or more, 15% off.</p></div>
+    <div class="sec-head"><h2 class="sec-title">Free <em>Range.</em></h2><p class="sec-note">Tap what goes in your Day Ride. Three pieces or more and the bag is on us.</p></div>
     <div class="sb-suggest">
-      <div><div class="gift-eyebrow" style="margin-bottom:6px">Start here</div><div class="t">The Essentials</div><div class="d">Day Ride, Dry Creek, Still Air, Mojave Reset and Lip Butter. Five pieces, 15% off. Add them, then swap or add anything below.</div></div>
+      <div><div class="gift-eyebrow" style="margin-bottom:6px">Start here</div><div class="t">The Essentials</div><div class="d">Dry Creek, Still Air, Mojave Reset and Lip Butter, with the Day Ride free. Add them, then swap or add anything below.</div></div>
       <button type="button" id="sb-essentials">Pack the Essentials</button>
     </div>
     <div class="sb-grid" id="sb-grid"></div>
     <div class="sb-bar">
-      <div><div class="sum" id="sb-sum">Pick three or more pieces.</div><div class="tier" id="sb-tier">3 pieces 10% off &middot; 5+ pieces 15% off</div></div>
+      <div><div class="sum" id="sb-sum">Pick three or more pieces.</div><div class="tier" id="sb-tier">Pick 3 pieces and the Day Ride is free</div></div>
       <button type="button" id="sb-add" disabled>Add to cart</button>
     </div>
     <p class="sec-note" style="margin-top:32px">Looking for the full face? <a class="inline-link" href="/routines/#shade">Skin + Shade &rarr;</a></p>
@@ -223,7 +223,7 @@
   <script>
   (function () {
     var ITEMS = [
-      { h: 'day-ride-bag', name: 'Day Ride', sub: 'Padded Zipper Bag', label: 'Bag' },
+      { h: 'day-ride-bag', name: 'Day Ride', sub: 'Padded Zipper Bag, free with 3 pieces', label: 'Bag' },
       { h: 'still-air-rosemary-mint-deodorant', name: 'Still Air', sub: 'Rosemary + Mint Deodorant' },
       { h: 'dry-creek-quick-refresh-hair-mist', name: 'Dry Creek', sub: 'Quick Refresh Hair Mist' },
       { h: 'mojave-reset-cooling-face-mist', name: 'Mojave Reset', sub: 'Cooling Face Mist' },
@@ -283,16 +283,22 @@
         return s ? vs.filter(function (v) { return v.id === s.value; })[0] : vs[0];
       }).filter(Boolean);
     }
+    var BAG = 'day-ride-bag';
     function total() {
-      var c = chosen(), n = c.length, sub = c.reduce(function (t, v) { return t + Number(v.price.amount); }, 0);
-      var pct = n >= 5 ? 0.15 : n >= 3 ? 0.10 : 0;
-      if (!n) sumEl.textContent = 'Pick three or more pieces.';
-      else sumEl.innerHTML = n + (n === 1 ? ' piece' : ' pieces') + ' &middot; ' + (pct ? '<s style="opacity:.6">' + money(sub) + '</s> <b>' + money(sub * (1 - pct)) + '</b>' : '<b>' + money(sub) + '</b>');
-      tierEl.innerHTML = pct === 0.15 ? '15% off, taken in the cart' : pct ? '10% off &middot; add ' + (5 - n) + ' more for 15%' : (n ? 'Add ' + (3 - n) + ' more for 10% off' : '3 pieces 10% off &middot; 5+ pieces 15% off');
-      addBtn.disabled = !n;
+      var c = chosen(), bag = null, items = [];
+      [].slice.call(grid.querySelectorAll('.sb-item.on')).forEach(function (el, k) { if (el.dataset.h === BAG) bag = c[k]; else items.push(c[k]); });
+      var n = items.length, sub = c.reduce(function (t, v) { return t + Number(v.price.amount); }, 0);
+      if (n >= 3 && !picked[BAG] && avail(BAG).length) { toggle(BAG, true); return; }
+      var free = n >= 3 && bag, pay = sub - (free ? Number(bag.price.amount) : 0);
+      var bagCard = grid.querySelector('[data-h="' + BAG + '"] .pcard-price');
+      if (bagCard && avail(BAG).length) bagCard.innerHTML = n >= 3 ? '<s style="opacity:.55">' + money(avail(BAG)[0].price.amount) + '</s> Free' : money(avail(BAG)[0].price.amount) + ' &middot; free with 3 pieces';
+      if (!c.length) sumEl.textContent = 'Pick three or more pieces.';
+      else sumEl.innerHTML = n + (n === 1 ? ' piece' : ' pieces') + (bag ? ' + Day Ride' : '') + ' &middot; ' + (free ? '<s style="opacity:.6">' + money(sub) + '</s> <b>' + money(pay) + '</b>' : '<b>' + money(sub) + '</b>');
+      tierEl.innerHTML = n >= 3 ? 'Day Ride free, taken off in the cart' : 'Add ' + (3 - n) + ' more ' + (3 - n === 1 ? 'piece' : 'pieces') + ' and the Day Ride is free';
+      addBtn.disabled = !c.length;
     }
     document.getElementById('sb-essentials').addEventListener('click', function () {
-      ['day-ride-bag', 'dry-creek-quick-refresh-hair-mist', 'still-air-rosemary-mint-deodorant', 'mojave-reset-cooling-face-mist', 'gtr-lip-butter'].forEach(function (h) { toggle(h, true); });
+      ['dry-creek-quick-refresh-hair-mist', 'still-air-rosemary-mint-deodorant', 'mojave-reset-cooling-face-mist', 'gtr-lip-butter'].forEach(function (h) { toggle(h, true); });
       document.querySelector('.sb-bar').scrollIntoView({ behavior: 'smooth', block: 'end' });
       try { gtag('event', 'saddlebag_essentials'); } catch (e) {}
     });
