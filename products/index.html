@@ -1785,7 +1785,7 @@ function renderProduct(product) {
     // Our own tools and dry goods: no formula badges
     if (/^horn-/.test(handle)) certs.push('Handmade in England');
   } else if (NA_MADE_HANDLES.includes(handle)) {
-    certs.push('Made in USA');
+    certs.push('Made in North America');
   } else {
     if (isCosmosCertified(product)) {
       certs.push('COSMOS Certified · ECOCERT');

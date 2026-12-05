@@ -53,7 +53,7 @@
     { t: "The Hold", c: "Anti-Age Day Cream  ·  Back soon", u: "/products/the-hold-anti-age-day-cream1", k: "the hold anti-age anti age day cream moisturizer moisturiser hyaluronic acid shea butter aloe betaine mature skin face care morning routine" },
     { t: "The Lookout", c: "Eye Booster, Coming Soon  ·  $36", u: "/products/the-lookout-eye-booster", k: "the lookout eye booster eye care eye serum eye gel caffeine puffiness puffy eyes dark circles tired eyes dropper morning routine face care coming soon" },
     { t: "Beard Butter", c: "Shea + Babassu  ·  $36", u: "/products/gtr-beard-butter", k: "gtr beard butter balm beard oil shea babassu beeswax unscented mens grooming shave razor wash house hair room 29 last gas" },
-    { t: "Lip Butter", c: "Peppermint + Vanilla  ·  $24", u: "/products/gtr-lip-butter", k: "gtr lip butter lip balm lips peppermint vanilla tin black silver 1 oz beeswax aloe" },
+    { t: "Lip Butter", c: "Boxed Tube  ·  $28", u: "/products/gtr-lip-butter", k: "gtr lip butter lip balm lips tube boxed shea murumuru hyaluronic gloss" },
     { t: "Touch-up Blotting Papers", c: "Makeup Accessory  ·  $18", u: "/products/gtr-touch-up-blotting-paper", k: "touch-up blotting papers blotting paper oil shine face makeup accessories" },
     { t: "The Face Bundle", c: "Makeup as Skincare  ·  $186", u: "/products/the-face-bundle", k: "the face bundle makeup as skincare make-up" },
     { t: "Silk Skin Hand Cream", c: "Two Scents  ·  $46", u: "/products/hand-cream-citrus-pink-pepper", k: "hand cream silk skin citrus pink pepper mesquite amber leather two scents spices sandalwood body-care wash house" },
