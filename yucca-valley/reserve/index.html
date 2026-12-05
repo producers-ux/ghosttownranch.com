@@ -4,8 +4,8 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghost Town Ranch, Yucca Valley | Your reservation</title>
-<meta name="description" content="An invitation to be a founding resident at Ghost Town Ranch, Yucca Valley.">
+<title>Ghost Town Ranch, Yucca Valley | Archive</title>
+<meta name="description" content="An archived Ghost Town Ranch page.">
 <meta name="robots" content="noindex, nofollow">
 <style>
   /* PP Eiko is a licensed font and is not bundled here.
@@ -139,6 +139,14 @@
   <link rel="stylesheet" href="/brand.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  .gate { max-width: 420px; }
+  .gate input { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--steel); background: #fff; border-radius: 0; margin: 8px 0 14px; }
+  .gate button { font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; padding: 12px 22px; border: 0; background: var(--steel); color: var(--chalk); cursor: pointer; min-height: 44px; }
+  .gate button:hover { background: var(--olive-dark); }
+  .gate .err { color: var(--error); min-height: 1.6em; margin: 10px 0 0; }
+  .archived-note { margin-top: 28px; color: var(--muted); }
+</style>
 </head>
 <body>
 
@@ -149,81 +157,20 @@
 <main>
   <div class="wrap hero">
     <h1>Your Reservation</h1>
-    <p class="sub">A founding residency at Ghost Town Ranch, Yucca Valley.</p>
-    <p class="line">Opening is contingent on signed resident commitments.</p>
+    <p class="sub">Archived.</p>
+    <p class="line">Email <a href="mailto:howdy@ghosttownranch.com?subject=Archive%20password%3A%20Yucca%20Valley%2C%20Reserve">howdy@ghosttownranch.com</a> for the password.</p>
   </div>
-
   <div class="wrap">
-    <section>
-      <h2>Your space</h2>
-      <ul class="board" id="spaces">
-        <li data-space="window"><span class="k">Window residency</span><span class="leader" aria-hidden="true"></span><span class="v" data-rate="win">By invitation</span></li>
-        <li data-space="wall"><span class="k">Wall residency 2, 3 or 4</span><span class="leader" aria-hidden="true"></span><span class="v" data-rate="res">By invitation</span></li>
-        <li data-space="popup"><span class="k">Pop-up table</span><span class="leader" aria-hidden="true"></span><span class="v" data-rate="pop">By invitation</span></li>
-      </ul>
-      <p class="intro" style="margin-top: 18px;">Residencies are monthly, with a three-month minimum. Pop-ups are booked by the day or week.</p>
-      <div id="invoice" hidden>
-        <h3 style="font-family: var(--mono); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin: 36px 0 12px;">Reservation invoice</h3>
-        <ul class="board">
-          <li><span class="k">Assigned space</span><span class="leader" aria-hidden="true"></span><span class="v" id="inv-space"></span></li>
-          <li><span class="k">Rate</span><span class="leader" aria-hidden="true"></span><span class="v" id="inv-rate"></span></li>
-          <li><span class="k">Due to reserve</span><span class="leader" aria-hidden="true"></span><span class="v" id="inv-due"></span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Fit out</h2>
-      <p>We are providing the fit out for every space. You are welcome to add to your section to fit your work, with freestanding pieces or removable hardware.</p>
-    </section>
-
-    <section>
-      <h2>Founding residents</h2>
-      <ul class="looks">
-        <li>Your rate held for the founding season.</li>
-        <li>A place in the opening event.</li>
-        <li>Launch photography of your space, with credit.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Reservation terms</h2>
-      <ol class="looks" style="list-style: decimal; padding-left: 1.4em;">
-        <li>This reservation holds the space assigned to you at 55684 Twentynine Palms Hwy, Yucca Valley, CA, operated by Pulp Media Lab, Inc. dba Ghost Town Ranch ("GTR"). It is not a license. The resident agreement follows before move-in.</li>
-        <li>For a residency, the amount due to reserve is one month of the fee and is applied to your first month. For a pop-up, it is 50% of your booking, with the balance due 7 days before.</li>
-        <li>GTR holds reservation payments in a separate account until the flagship opens.</li>
-        <li>The resident agreement sets the full terms, including the three-month residency minimum, insurance, and how sales work.</li>
-      </ol>
-    </section>
-
-    <section id="reserve">
-      <h2>Reserve your space</h2>
-      <p class="intro">We will text you a payment link to confirm your reservation.</p>
-
-      <form id="reserve-form">
-        <div class="gotcha" aria-hidden="true">
-          <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <div class="field">
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
-        </div>
-
-        <div class="field">
-          <label for="phone">Phone</label>
-          <input type="text" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
-        </div>
-
-        <button type="submit" id="send">Reserve</button>
-        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <section id="gate">
+      <form class="gate" id="gateForm" autocomplete="off">
+        <label for="pw">Password</label>
+        <input id="pw" name="pw" type="password" required autocomplete="current-password">
+        <button type="submit">Open archive</button>
+        <p class="err" id="err" role="alert" aria-live="polite"></p>
       </form>
+      <p class="archived-note">Looking for the current pop-up? <a href="/pop-up/">See it here</a>.</p>
     </section>
-
-    <section>
-      <h2>Questions</h2>
-      <p><a href="mailto:howdy@ghosttownranch.com">howdy@ghosttownranch.com</a></p>
-    </section>
+    <div id="content"></div>
   </div>
 </main>
 
@@ -235,111 +182,33 @@
 </footer>
 
 <script>
-  /* Invitation links carry the rate tier and assigned space:
-     ?r=fr7k (local) or ?r=nx4q (national), and &s=window, wall, or popup. */
-  var TIERS = {
-    fr7k: { name: "Local", win: 1000, res: 850, day: 150, week: 400 },
-    nx4q: { name: "National", win: 2500, res: 1800, day: 500, week: 1500 }
-  };
-  var SPACES = { window: "Window residency", wall: "Wall residency 2, 3 or 4", popup: "Pop-up table" };
-  var q = new URLSearchParams(location.search);
-  var tier = TIERS[q.get("r")];
-  var space = SPACES[q.get("s")] ? q.get("s") : "";
-  var usd = function (n) { return "$" + n.toLocaleString("en-US"); };
-  window.RESERVATION = { tier: tier ? tier.name : "", space: space ? SPACES[space] : "", due: "" };
-  if (tier) {
-    var rates = { win: usd(tier.win) + " / month", res: usd(tier.res) + " / month", pop: usd(tier.day) + " / day, " + usd(tier.week) + " / week" };
-    document.querySelectorAll("#spaces [data-rate]").forEach(function (el) { el.textContent = rates[el.getAttribute("data-rate")]; });
+const P = {"s": "fEfg9XOnS3JT94YzCwxcHw==", "i": "rDAp7OmMJCcjGlIi", "c": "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", "n": 600000};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(P.s), iterations:P.n, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(P.i)}, key, b64(P.c));
+  return new TextDecoder().decode(plain);
+}
+document.getElementById('gateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('err'); err.textContent = '';
+  const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Opening';
+  try {
+    const html = await unlock(document.getElementById('pw').value);
+    const box = document.querySelector('main');
+    box.innerHTML = html;
+    /* Archived: forms are kept for the record but no longer send. */
+    box.querySelectorAll('form').forEach(f => {
+      f.addEventListener('submit', ev => ev.preventDefault());
+      f.querySelectorAll('input,select,textarea,button').forEach(x => x.disabled = true);
+    });
+    const g = document.getElementById('gate'); if (g) g.remove();
+  } catch (x) {
+    err.textContent = 'That password did not work. Check it and try again.';
+    btn.disabled = false; btn.textContent = 'Open archive';
   }
-  document.querySelectorAll("#spaces [data-space]").forEach(function (li) {
-    var k = li.querySelector(".k");
-    var a = document.createElement("a");
-    var params = new URLSearchParams();
-    if (q.get("r")) params.set("r", q.get("r"));
-    params.set("s", li.getAttribute("data-space"));
-    a.href = "?" + params.toString();
-    a.textContent = k.textContent;
-    a.style.color = "inherit";
-    k.textContent = "";
-    k.appendChild(a);
-  });
-  if (space) {
-    var li = document.querySelector('#spaces [data-space="' + space + '"]');
-    var link = li.querySelector(".k a");
-    link.style.color = "var(--olive)";
-    link.textContent += " (yours)";
-    var rate, due;
-    if (tier) {
-      rate = space === "window" ? usd(tier.win) + " / month" : space === "wall" ? usd(tier.res) + " / month" : usd(tier.day) + " / day, " + usd(tier.week) + " / week";
-      due = space === "window" ? usd(tier.win) : space === "wall" ? usd(tier.res) : "50% of your booking";
-    } else {
-      rate = "Shared with your invitation";
-      due = space === "popup" ? "50% of your booking" : "One month at your rate";
-    }
-    document.getElementById("inv-space").textContent = SPACES[space];
-    document.getElementById("inv-rate").textContent = rate;
-    document.getElementById("inv-due").textContent = due;
-    document.getElementById("invoice").hidden = false;
-    window.RESERVATION.due = due;
-  }
-</script>
-<script>
-  /* SETUP
-     The form opens the visitor's email app with the reservation filled in.
-     Optional: paste a form service URL into ENDPOINT to send without an email app. */
-  var ENDPOINT = "";
-  var EMAIL = "howdy@ghosttownranch.com";
-
-  var form = document.getElementById("reserve-form");
-  var statusBox = document.getElementById("status");
-  var sendBtn = document.getElementById("send");
-
-  function say(text, isError) {
-    statusBox.hidden = false;
-    statusBox.className = "status" + (isError ? " err" : "");
-    statusBox.innerHTML = "<p></p>";
-    statusBox.firstChild.textContent = text;
-  }
-
-  function withStamp(data) {
-    var R = window.RESERVATION || {};
-    if (R.space) data.set("assigned_space", R.space);
-    if (R.tier) data.set("rate_tier", R.tier);
-    if (R.due) data.set("due_to_reserve", R.due);
-    data.set("reserved_on", new Date().toISOString().slice(0, 10));
-    data.set("terms", "Founding residency reservation terms, ghosttownranch.com/yucca-valley/reserve/");
-    return data;
-  }
-
-  function mailtoFallback(data) {
-    var lines = [];
-    data.forEach(function (v, k) { if (v && k !== "_gotcha") lines.push(k.replace(/_/g, " ") + ": " + v); });
-    var subject = "Founding reservation: " + (data.get("name") || "") + (data.get("assigned_space") ? ", " + data.get("assigned_space") : "");
-    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(lines.join("\n"));
-    say("Your email app should open with your reservation. Hit send and we will text you a payment link.", false);
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    var data = withStamp(new FormData(form));
-    if (data.get("_gotcha")) return;
-
-    if (!ENDPOINT) { mailtoFallback(data); return; }
-
-    sendBtn.disabled = true;
-    fetch(ENDPOINT, { method: "POST", body: data, headers: { "Accept": "application/json" } })
-      .then(function (res) {
-        if (!res.ok) throw new Error("bad response");
-        form.reset();
-        say("Reserved. We will text you a payment link.", false);
-      })
-      .catch(function () {
-        say("That did not send. Check your connection and try again, or email " + EMAIL + ".", true);
-      })
-      .then(function () { sendBtn.disabled = false; });
-  });
+});
 </script>
 </body>
 </html>

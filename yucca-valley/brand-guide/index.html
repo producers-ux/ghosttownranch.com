@@ -4,7 +4,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghost Town Ranch, Yucca Valley | Brand guide</title>
+<title>Ghost Town Ranch, Yucca Valley | Archive</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
   /* PP Eiko is a licensed font and is not bundled here.
@@ -145,6 +145,7 @@
   .gate button { font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; padding: 12px 22px; border: 0; background: var(--steel); color: var(--chalk); cursor: pointer; min-height: 44px; }
   .gate button:hover { background: var(--olive-dark); }
   .gate .err { color: var(--error); min-height: 1.6em; margin: 10px 0 0; }
+  .archived-note { margin-top: 28px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -154,18 +155,19 @@
 <main>
   <div class="wrap hero">
     <h1>Brand Guide</h1>
-    <p class="sub">Pop-ups and residencies for national brands at the Yucca Valley flagship.</p>
-    <p class="line">Shared by invitation.</p>
+    <p class="sub">Archived.</p>
+    <p class="line">Email <a href="mailto:howdy@ghosttownranch.com?subject=Archive%20password%3A%20Yucca%20Valley%2C%20Brand%20Guide">howdy@ghosttownranch.com</a> for the password.</p>
   </div>
   <div class="wrap">
     <section id="gate">
       <form class="gate" id="gateForm" autocomplete="off">
         <label for="pw">Password</label>
         <input id="pw" name="pw" type="password" required autocomplete="current-password">
-        <button type="submit">Open guide</button>
+        <button type="submit">Open archive</button>
         <p class="err" id="err" role="alert" aria-live="polite"></p>
       </form>
     </section>
+    <p class="archived-note" id="note">Looking for the current pop-up? <a href="/pop-up/">See it here</a>.</p>
     <div id="content"></div>
   </div>
 </main>
@@ -191,10 +193,10 @@ document.getElementById('gateForm').addEventListener('submit', async (e) => {
   try {
     const html = await unlock(document.getElementById('pw').value);
     document.getElementById('content').innerHTML = html;
-    document.getElementById('gate').remove();
+    document.getElementById('gate').remove(); document.getElementById('note').remove();
   } catch (x) {
     err.textContent = 'That password did not work. Check it and try again.';
-    btn.disabled = false; btn.textContent = 'Open guide';
+    btn.disabled = false; btn.textContent = 'Open archive';
   }
 });
 </script>
