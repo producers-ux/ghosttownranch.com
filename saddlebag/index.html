@@ -172,6 +172,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>/* Wide Light headline style */ h1.shop-title { text-transform:uppercase; letter-spacing:0.03em; font-weight:300; } h1.shop-title em { display:block; text-transform:none; letter-spacing:0.04em; font-weight:300; }</style>
 <style>
+  .sb-hero{ position:relative; height:min(62vh,620px); min-height:380px; overflow:hidden; background:#141414; margin-top:0; }
+  .sb-hero + .shop-hero{ padding-top:48px; }
+  .sb-hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
   .sb-suggest{ display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; background:#fff; border:1px solid rgba(93,100,58,0.25); padding:22px 24px; margin-bottom:40px; }
   .sb-suggest .t{ font-family:var(--serif); font-size:22px; }
   .sb-suggest .d{ font-size:13px; line-height:1.55; color:#666865; margin-top:6px; max-width:560px; }
@@ -200,6 +203,7 @@
 
   <!-- top nav injected by /nav.js -->
 
+  <div class="sb-hero"><img src="/media/travel-road.jpg" alt="Black and white Day Ride bags on the bench seat of a vintage truck, desert mountains outside the window"></div>
   <section class="shop-hero">
     <div>
       <div class="gift-eyebrow">Saddlebag</div>
