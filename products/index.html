@@ -2071,6 +2071,15 @@ async function init() {
     return;
   }
 
+  // Fulfillment-only products (unlisted; Selfnamed ships them by SKU) open their shade on the main listing.
+  const FULFILLMENT_REDIRECTS = {
+    'matte-lipstick-last-light': '/products/drawn-line-matte-lip-color/?variant=68410843431208',
+  };
+  if (FULFILLMENT_REDIRECTS[handle]) {
+    window.location.replace(FULFILLMENT_REDIRECTS[handle]);
+    return;
+  }
+
   // Territories: a single print's old address opens the one Territories page on that print.
   const TERR = window.GTR_TERRITORIES;
   if (TERR && TERR.byHandle[handle]) {
