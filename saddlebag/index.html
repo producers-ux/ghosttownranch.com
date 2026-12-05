@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saddlebag | Ghost Town Ranch · Day Ride and the Small Stuff</title>
-  <meta name="description" content="Saddlebag from Ghost Town Ranch: the Day Ride bag and what rides in it. Take the Face or Body Saddlebag or pack your own, 10% off three pieces and 15% off five. Still Air, Dry Creek, Mojave Reset, Lip Butter, Lip Liner, blotting papers and tweezers. Online only.">
+  <meta name="description" content="Saddlebag from Ghost Town Ranch: the Day Ride bag and what rides in it. Take the Face or Body Saddlebag or rig your own, 10% off three pieces and 15% off five. Still Air, Dry Creek, Mojave Reset, Lip Butter, Lip Liner, blotting papers and tweezers. Online only.">
   <link rel="canonical" href="https://ghosttownranch.com/saddlebag/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
@@ -204,7 +204,7 @@
     <div>
       <div class="gift-eyebrow">Saddlebag</div>
       <h1 class="shop-title">Saddle<em>bag.</em></h1>
-      <p class="shop-intro">The Day Ride and what rides in it. Take the Face, Shade or Body Saddlebag, or pack your own. Three pieces, 10% off. Five or more, 15% off. Taken off in the cart. Online only.</p>
+      <p class="shop-intro">The Day Ride and what rides in it. Take the Face, Shade or Body Saddlebag, or rig your own. Three pieces, 10% off. Five or more, 15% off. Taken off in the cart. Online only.</p>
     </div>
   </section>
 
@@ -213,7 +213,7 @@
       <button class="sb-preset" type="button" data-preset="face"><div class="t">Face</div><div class="d">Day Ride, Lip Liner, Matte Lip Stain, Lip Butter and Blotting Papers.</div></button>
       <button class="sb-preset" type="button" data-preset="shade"><div class="t">Shade</div><div class="d">Day Ride, Drawn Line, Long Shot, Desert Veil and Gold Rush.</div></button>
       <button class="sb-preset" type="button" data-preset="body"><div class="t">Body</div><div class="d">Day Ride, Mojave Reset, Still Air, Dry Creek and Lip Butter.</div></button>
-      <button class="sb-preset" type="button" data-preset="own"><div class="t">Pack your own</div><div class="d">Pick any three or more below. The more you pack, the more comes off.</div></button>
+      <button class="sb-preset" type="button" data-preset="own"><div class="t">Your Rig</div><div class="d">Pick any three or more below. The more you pack, the more comes off.</div></button>
     </div>
     <div class="sb-grid" id="sb-grid"></div>
     <div class="sb-bar">
@@ -257,6 +257,7 @@
     }).then(function (r) { return r.json(); }).then(function (j) {
       ITEMS.forEach(function (it, i) { var p = j.data && j.data['p' + i]; if (p) D[it.h] = p; });
       draw();
+      var want = new URLSearchParams(location.search).get('set'); var pb = want && document.querySelector('.sb-preset[data-preset="' + want + '"]'); if (pb) pb.click();
     }).catch(function () { sumEl.textContent = 'Could not load the Saddlebag. Refresh to try again.'; });
 
     function avail(h) { var p = D[h]; return p ? p.variants.nodes.filter(function (v) { return v.availableForSale; }) : []; }
