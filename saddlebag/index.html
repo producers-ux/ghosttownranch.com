@@ -176,6 +176,8 @@
   .sb-suggest .t{ font-family:var(--serif); font-size:22px; }
   .sb-suggest .d{ font-size:13px; line-height:1.55; color:#666865; margin-top:6px; max-width:560px; }
   .sb-suggest button{ background:var(--ink); color:var(--parchment); border:0; font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 22px; cursor:pointer; }
+  .sb-group{ grid-column:1/-1; font-family:var(--serif); font-size:26px; padding-top:18px; border-top:1px solid rgba(93,100,58,0.22); margin-top:8px; }
+  .sb-group:first-child{ border-top:0; padding-top:0; margin-top:0; }
   .sb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px 32px; }
   .sb-item{ display:flex; flex-direction:column; }
   .sb-item .pcard-img{ cursor:pointer; }
@@ -223,30 +225,30 @@
   <script>
   (function () {
     var ITEMS = [
-      { h: 'day-ride-bag', name: 'Day Ride', sub: 'Padded Zipper Bag', label: 'Bag' },
-      { h: 'still-air-rosemary-mint-deodorant', name: 'Still Air', sub: 'Rosemary + Mint Deodorant' },
-      { h: 'dry-creek-quick-refresh-hair-mist', name: 'Dry Creek', sub: 'Quick Refresh Hair Mist' },
-      { h: 'mojave-reset-cooling-face-mist', name: 'Mojave Reset', sub: 'Cooling Face Mist' },
-      { h: 'gtr-lip-butter', name: 'Lip Butter', sub: 'Pure Butter' },
-      { h: 'trails-end-leave-in-hair-conditioner', name: 'Trail\'s End', sub: 'Leave-In Conditioner' },
-      { h: 'last-call-plant-protein-styling-gel', name: 'Last Call', sub: 'Plant Protein Styling Gel' },
-      { h: 'rosemary-mint-revive-hair-scalp-oil', name: 'Rosemary Mint Revive', sub: 'Hair + Scalp Oil' },
-      { h: 'gtr-beard-butter', name: 'Beard Butter', sub: 'Shea + Babassu' },
-      { h: 'horn-comb', name: 'Beard + Pocket Comb', sub: 'Cow Horn, 4 inches' },
-      { h: 'the-shakedown-makeup-remover', name: 'The Shakedown', sub: 'Makeup Remover' },
-      { h: 'the-grade-peptide-anti-aging-serum', name: 'The Grade', sub: 'Peptide Serum' },
-      { h: 'desert-glow-facial-oil', name: 'Desert Glow', sub: 'Facial Oil' },
-      { h: 'moisturising-day-cream', name: 'Desert Day Cream', sub: 'Hydrating Face Cream' },
-      { h: 'dusk-till-dawn-hydration-gel', name: 'Dusk Till Dawn', sub: 'Hydration Gel' },
-      { h: 'gold-rush-hydrogel-eye-mask', name: 'Gold Rush', sub: 'Hydrogel Eye Mask' },
-      { h: 'the-kiss-lip-mask-7-pcs', name: 'The Kiss', sub: 'Hydrogel Lip Mask' },
-      { h: 'desert-veil-tone-correction-barrier-protection', name: 'Desert Veil', sub: 'CC Stick', label: 'Shade' },
-      { h: 'soft-proof-peptide-foundation', name: 'Soft Proof', sub: 'Pigment Foundation', label: 'Shade' },
-      { h: 'long-shot-peptide-mascara', name: 'Long Shot', sub: 'Peptide Mascara' },
-      { h: 'drawn-line-matte-lip-color', name: 'Drawn Line', sub: 'Matte Lip Tint', label: 'Shade' },
-      { h: 'lip-liner', name: 'Lip Liner', sub: 'Lip Pencil', label: 'Shade' },
-      { h: 'matte-lip-stain', name: 'Matte Lip Stain', sub: 'Red Eye' },
-      { h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' }
+      { g: 'The bag', h: 'day-ride-bag', name: 'Day Ride', sub: 'Padded Zipper Bag', label: 'Bag' },
+      { g: 'Hair, beard + body', h: 'still-air-rosemary-mint-deodorant', name: 'Still Air', sub: 'Rosemary + Mint Deodorant' },
+      { g: 'Hair, beard + body', h: 'dry-creek-quick-refresh-hair-mist', name: 'Dry Creek', sub: 'Quick Refresh Hair Mist' },
+      { g: 'Hair, beard + body', h: 'trails-end-leave-in-hair-conditioner', name: 'Trail\'s End', sub: 'Leave-In Conditioner' },
+      { g: 'Hair, beard + body', h: 'last-call-plant-protein-styling-gel', name: 'Last Call', sub: 'Plant Protein Styling Gel' },
+      { g: 'Hair, beard + body', h: 'rosemary-mint-revive-hair-scalp-oil', name: 'Rosemary Mint Revive', sub: 'Hair + Scalp Oil' },
+      { g: 'Hair, beard + body', h: 'gtr-beard-butter', name: 'Beard Butter', sub: 'Shea + Babassu' },
+      { g: 'Hair, beard + body', h: 'horn-comb', name: 'Beard + Pocket Comb', sub: 'Cow Horn, 4 inches' },
+      { g: 'Face', h: 'the-shakedown-makeup-remover', name: 'The Shakedown', sub: 'Makeup Remover' },
+      { g: 'Face', h: 'mojave-reset-cooling-face-mist', name: 'Mojave Reset', sub: 'Cooling Face Mist' },
+      { g: 'Face', h: 'the-grade-peptide-anti-aging-serum', name: 'The Grade', sub: 'Peptide Serum' },
+      { g: 'Face', h: 'desert-glow-facial-oil', name: 'Desert Glow', sub: 'Facial Oil' },
+      { g: 'Face', h: 'moisturising-day-cream', name: 'Desert Day Cream', sub: 'Hydrating Face Cream' },
+      { g: 'Face', h: 'dusk-till-dawn-hydration-gel', name: 'Dusk Till Dawn', sub: 'Hydration Gel' },
+      { g: 'Face', h: 'gold-rush-hydrogel-eye-mask', name: 'Gold Rush', sub: 'Hydrogel Eye Mask' },
+      { g: 'Face', h: 'the-kiss-lip-mask-7-pcs', name: 'The Kiss', sub: 'Hydrogel Lip Mask' },
+      { g: 'Skin + Shade', h: 'desert-veil-tone-correction-barrier-protection', name: 'Desert Veil', sub: 'CC Stick', label: 'Shade' },
+      { g: 'Skin + Shade', h: 'soft-proof-peptide-foundation', name: 'Soft Proof', sub: 'Pigment Foundation', label: 'Shade' },
+      { g: 'Skin + Shade', h: 'long-shot-peptide-mascara', name: 'Long Shot', sub: 'Peptide Mascara' },
+      { g: 'Skin + Shade', h: 'drawn-line-matte-lip-color', name: 'Drawn Line', sub: 'Matte Lip Tint', label: 'Shade' },
+      { g: 'Lip + Touch-Up', h: 'lip-liner', name: 'Lip Liner', sub: 'Lip Pencil', label: 'Shade' },
+      { g: 'Lip + Touch-Up', h: 'matte-lip-stain', name: 'Matte Lip Stain', sub: 'Red Eye' },
+      { g: 'Lip + Touch-Up', h: 'gtr-lip-butter', name: 'Lip Butter', sub: 'Pure Butter' },
+      { g: 'Lip + Touch-Up', h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' }
     ];
     var grid = document.getElementById('sb-grid'), sumEl = document.getElementById('sb-sum'), tierEl = document.getElementById('sb-tier'), addBtn = document.getElementById('sb-add');
     var D = {}, picked = {};
@@ -264,8 +266,10 @@
     function avail(h) { var p = D[h]; return p ? p.variants.nodes.filter(function (v) { return v.availableForSale; }) : []; }
     function draw() {
       grid.innerHTML = '';
+      var lastG = null;
       ITEMS.forEach(function (it) {
         var vs = avail(it.h); if (!vs.length) return;
+        if (it.g !== lastG) { lastG = it.g; var hd = document.createElement('div'); hd.className = 'sb-group'; hd.textContent = it.g; grid.appendChild(hd); }
         var p = D[it.h], el = document.createElement('div'); el.className = 'sb-item'; el.dataset.h = it.h;
         var img = (p.featuredImage && p.featuredImage.url) || (vs[0].image && vs[0].image.url) || '';
         var sel = vs.length > 1 ? '<select aria-label="' + it.name + ' ' + (it.label || 'option').toLowerCase() + '">' + vs.map(function (v) { return '<option value="' + v.id + '">' + vname(v.title) + '</option>'; }).join('') + '</select>' : '';
