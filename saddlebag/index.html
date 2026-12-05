@@ -223,7 +223,7 @@
   <script>
   (function () {
     var ITEMS = [
-      { h: 'day-ride-bag', name: 'Day Ride', sub: 'Padded Zipper Bag, free with 3 pieces', label: 'Bag' },
+      { h: 'day-ride-bag', name: 'Day Ride', sub: 'Padded Zipper Bag', label: 'Bag' },
       { h: 'still-air-rosemary-mint-deodorant', name: 'Still Air', sub: 'Rosemary + Mint Deodorant' },
       { h: 'dry-creek-quick-refresh-hair-mist', name: 'Dry Creek', sub: 'Quick Refresh Hair Mist' },
       { h: 'mojave-reset-cooling-face-mist', name: 'Mojave Reset', sub: 'Cooling Face Mist' },
@@ -303,7 +303,7 @@
       if (n >= 3 && !picked[BAG] && avail(BAG).length) { toggle(BAG, true); return; }
       var free = n >= 3 && bag, pay = sub - (free ? Number(bag.price.amount) : 0);
       var bagCard = grid.querySelector('[data-h="' + BAG + '"] .pcard-price');
-      if (bagCard && avail(BAG).length) bagCard.innerHTML = n >= 3 ? '<s style="opacity:.55">' + money(avail(BAG)[0].price.amount) + '</s> Free' : money(avail(BAG)[0].price.amount) + ' &middot; free with 3 pieces';
+      if (bagCard && avail(BAG).length) bagCard.innerHTML = n >= 3 ? 'Free in your Saddlebag' : 'Free with any 3 pieces';
       if (!c.length) sumEl.textContent = 'Pick three or more pieces.';
       else sumEl.innerHTML = n + (n === 1 ? ' piece' : ' pieces') + (bag ? ' + Day Ride' : '') + ' &middot; ' + (free ? '<s style="opacity:.6">' + money(sub) + '</s> <b>' + money(pay) + '</b>' : '<b>' + money(sub) + '</b>');
       tierEl.innerHTML = n >= 3 ? 'Day Ride free, taken off in the cart' : 'Add ' + (3 - n) + ' more ' + (3 - n === 1 ? 'piece' : 'pieces') + ' and the Day Ride is free';
