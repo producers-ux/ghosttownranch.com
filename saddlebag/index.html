@@ -267,7 +267,7 @@
       ITEMS.forEach(function (it) {
         var vs = avail(it.h); if (!vs.length) return;
         var p = D[it.h], el = document.createElement('div'); el.className = 'sb-item'; el.dataset.h = it.h;
-        var img = (vs[0].image && vs[0].image.url) || (p.featuredImage && p.featuredImage.url) || '';
+        var img = (p.featuredImage && p.featuredImage.url) || (vs[0].image && vs[0].image.url) || '';
         var sel = vs.length > 1 ? '<select aria-label="' + it.name + ' ' + (it.label || 'option').toLowerCase() + '">' + vs.map(function (v) { return '<option value="' + v.id + '">' + vname(v.title) + '</option>'; }).join('') + '</select>' : '';
         el.innerHTML = '<div class="pcard-img"><img src="' + (img ? img + (img.indexOf('?') < 0 ? '?' : '&') + 'width=700' : '') + '" alt="' + it.name + '" loading="lazy"><span class="sb-check" aria-hidden="true"></span></div>' +
           '<a class="pcard-name" href="/products/' + it.h + '/">' + it.name + '</a><div class="pcard-sub">' + it.sub + '</div><div class="pcard-price">' + money(vs[0].price.amount) + '</div>' + sel;
