@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saddlebag | Ghost Town Ranch · Day Ride and the Small Stuff</title>
-  <meta name="description" content="Saddlebag from Ghost Town Ranch: the Day Ride bag and what rides in it. Pack it Free Range: pick three pieces and the Day Ride is free. Still Air, Dry Creek, Mojave Reset, Lip Butter, Lip Liner, blotting papers and tweezers. Online only.">
+  <meta name="description" content="Saddlebag from Ghost Town Ranch: pack the Day Ride Free Range with any three carry-on pieces, from deodorant and hair mist to serum, mascara and lip color, and the bag comes free. Online only.">
   <link rel="canonical" href="https://ghosttownranch.com/saddlebag/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
@@ -228,10 +228,22 @@
       { h: 'dry-creek-quick-refresh-hair-mist', name: 'Dry Creek', sub: 'Quick Refresh Hair Mist' },
       { h: 'mojave-reset-cooling-face-mist', name: 'Mojave Reset', sub: 'Cooling Face Mist' },
       { h: 'gtr-lip-butter', name: 'Lip Butter', sub: 'Pure Butter' },
-      { h: 'drawn-line-matte-lip-color', name: 'Drawn Line', sub: 'Matte Lip Tint', label: 'Shade' },
-      { h: 'long-shot-peptide-mascara', name: 'Long Shot', sub: 'Peptide Mascara' },
-      { h: 'desert-veil-tone-correction-barrier-protection', name: 'Desert Veil', sub: 'CC Stick', label: 'Shade' },
+      { h: 'trails-end-leave-in-hair-conditioner', name: 'Trail\'s End', sub: 'Leave-In Conditioner' },
+      { h: 'last-call-plant-protein-styling-gel', name: 'Last Call', sub: 'Plant Protein Styling Gel' },
+      { h: 'rosemary-mint-revive-hair-scalp-oil', name: 'Rosemary Mint Revive', sub: 'Hair + Scalp Oil' },
+      { h: 'gtr-beard-butter', name: 'Beard Butter', sub: 'Shea + Babassu' },
+      { h: 'horn-comb', name: 'Pocket Comb', sub: 'Cow Horn' },
+      { h: 'the-shakedown-makeup-remover', name: 'The Shakedown', sub: 'Makeup Remover' },
+      { h: 'the-grade-peptide-anti-aging-serum', name: 'The Grade', sub: 'Peptide Serum' },
+      { h: 'desert-glow-facial-oil', name: 'Desert Glow', sub: 'Facial Oil' },
+      { h: 'moisturising-day-cream', name: 'Desert Day Cream', sub: 'Hydrating Face Cream' },
+      { h: 'dusk-till-dawn-hydration-gel', name: 'Dusk Till Dawn', sub: 'Hydration Gel' },
       { h: 'gold-rush-hydrogel-eye-mask', name: 'Gold Rush', sub: 'Hydrogel Eye Mask' },
+      { h: 'the-kiss-lip-mask-7-pcs', name: 'The Kiss', sub: 'Hydrogel Lip Mask' },
+      { h: 'desert-veil-tone-correction-barrier-protection', name: 'Desert Veil', sub: 'CC Stick', label: 'Shade' },
+      { h: 'soft-proof-peptide-foundation', name: 'Soft Proof', sub: 'Pigment Foundation', label: 'Shade' },
+      { h: 'long-shot-peptide-mascara', name: 'Long Shot', sub: 'Peptide Mascara' },
+      { h: 'drawn-line-matte-lip-color', name: 'Drawn Line', sub: 'Matte Lip Tint', label: 'Shade' },
       { h: 'lip-liner', name: 'Lip Liner', sub: 'Lip Pencil', label: 'Shade' },
       { h: 'matte-lip-stain', name: 'Matte Lip Stain', sub: 'Red Eye' },
       { h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' },
@@ -241,7 +253,7 @@
     var D = {}, picked = {};
     function money(n) { n = Number(n); return '$' + (n % 1 ? n.toFixed(2) : n.toFixed(0)); }
     function vname(t) { return t === 'Charcoal' ? 'Black' : t === 'Cloud White' ? 'White' : t; }
-    var q = 'query{' + ITEMS.map(function (it, i) { return 'p' + i + ':product(handle:' + JSON.stringify(it.h) + '){ title featuredImage{ url } variants(first:10){ nodes{ id title availableForSale price{ amount } image{ url } } } }'; }).join(' ') + '}';
+    var q = 'query{' + ITEMS.map(function (it, i) { return 'p' + i + ':product(handle:' + JSON.stringify(it.h) + '){ title featuredImage{ url } variants(first:20){ nodes{ id title availableForSale price{ amount } image{ url } } } }'; }).join(' ') + '}';
     fetch('https://muq7w3-im.myshopify.com/api/2025-01/graphql.json', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': 'c6efa00d9c5d9849c6c13d59cca6ab82' },
       body: JSON.stringify({ query: q })
