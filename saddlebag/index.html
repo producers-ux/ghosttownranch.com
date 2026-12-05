@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saddlebag | Ghost Town Ranch · Day Ride and the Small Stuff</title>
-  <meta name="description" content="Saddlebag from Ghost Town Ranch: the Day Ride bag and what rides in it. Take the Face, Shade or Body Saddlebag or go Free Range, 10% off three pieces and 15% off five. Still Air, Dry Creek, Mojave Reset, Lip Butter, Lip Liner, blotting papers and tweezers. Online only.">
+  <meta name="description" content="Saddlebag from Ghost Town Ranch: the Day Ride bag and what rides in it. Pack it Free Range: 10% off three pieces and 15% off five. Still Air, Dry Creek, Mojave Reset, Lip Butter, Lip Liner, blotting papers and tweezers. Online only.">
   <link rel="canonical" href="https://ghosttownranch.com/saddlebag/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
@@ -172,12 +172,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>/* Wide Light headline style */ h1.shop-title { text-transform:uppercase; letter-spacing:0.03em; font-weight:300; } h1.shop-title em { display:block; text-transform:none; letter-spacing:0.04em; font-weight:300; }</style>
 <style>
-  .sb-presets{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-bottom:40px; }
-  .sb-preset{ text-align:left; background:#fff; border:1px solid rgba(93,100,58,0.25); padding:22px 22px 20px; cursor:pointer; font-family:var(--sans); color:var(--ink); }
-  .sb-preset:hover{ border-color:var(--army); }
-  .sb-preset.on{ border-color:var(--ink); background:var(--ink); color:var(--parchment); }
-  .sb-preset .t{ font-family:var(--serif); font-size:22px; }
-  .sb-preset .d{ font-size:12.5px; line-height:1.55; margin-top:8px; opacity:.8; }
   .sb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px 32px; }
   .sb-item{ display:flex; flex-direction:column; }
   .sb-item .pcard-img{ cursor:pointer; }
@@ -204,17 +198,12 @@
     <div>
       <div class="gift-eyebrow">Saddlebag</div>
       <h1 class="shop-title">Saddle<em>bag.</em></h1>
-      <p class="shop-intro">The Day Ride and what rides in it. Take the Face, Shade or Body Saddlebag, or go Free Range. Three pieces, 10% off. Five or more, 15% off. Taken off in the cart. Online only.</p>
+      <p class="shop-intro">The Day Ride and what rides in it. Pack it Free Range: pick what rides with you. Three pieces, 10% off. Five or more, 15% off. Taken off in the cart. Online only.</p>
     </div>
   </section>
 
   <section class="shop-sec" id="saddlebag">
-    <div class="sb-presets">
-      <button class="sb-preset" type="button" data-preset="face"><div class="t">Face</div><div class="d">Day Ride, Lip Liner, Matte Lip Stain, Lip Butter and Blotting Papers.</div></button>
-      <button class="sb-preset" type="button" data-preset="shade"><div class="t">Shade</div><div class="d">Day Ride, Drawn Line, Long Shot, Desert Veil and Gold Rush.</div></button>
-      <button class="sb-preset" type="button" data-preset="body"><div class="t">Body</div><div class="d">Day Ride, Mojave Reset, Still Air, Dry Creek and Lip Butter.</div></button>
-      <button class="sb-preset" type="button" data-preset="own"><div class="t">Free Range</div><div class="d">Pick any three or more below. The more you pack, the more comes off.</div></button>
-    </div>
+    <div class="sec-head"><h2 class="sec-title">Free <em>Range.</em></h2><p class="sec-note">Tap what goes in your Day Ride. Three pieces, 10% off. Five or more, 15% off.</p></div>
     <div class="sb-grid" id="sb-grid"></div>
     <div class="sb-bar">
       <div><div class="sum" id="sb-sum">Pick three or more pieces.</div><div class="tier" id="sb-tier">3 pieces 10% off &middot; 5+ pieces 15% off</div></div>
@@ -240,12 +229,6 @@
       { h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' },
       { h: 'gtr-precision-tweezers', name: 'Precision Tweezers', sub: 'Stainless Steel' }
     ];
-    var PRESETS = {
-      face: ['day-ride-bag', 'lip-liner', 'matte-lip-stain', 'gtr-lip-butter', 'gtr-touch-up-blotting-paper'],
-      shade: ['day-ride-bag', 'drawn-line-matte-lip-color', 'long-shot-peptide-mascara', 'desert-veil-tone-correction-barrier-protection', 'gold-rush-hydrogel-eye-mask'],
-      body: ['day-ride-bag', 'mojave-reset-cooling-face-mist', 'still-air-rosemary-mint-deodorant', 'dry-creek-quick-refresh-hair-mist', 'gtr-lip-butter'],
-      own: []
-    };
     var grid = document.getElementById('sb-grid'), sumEl = document.getElementById('sb-sum'), tierEl = document.getElementById('sb-tier'), addBtn = document.getElementById('sb-add');
     var D = {}, picked = {};
     function money(n) { n = Number(n); return '$' + (n % 1 ? n.toFixed(2) : n.toFixed(0)); }
@@ -257,7 +240,6 @@
     }).then(function (r) { return r.json(); }).then(function (j) {
       ITEMS.forEach(function (it, i) { var p = j.data && j.data['p' + i]; if (p) D[it.h] = p; });
       draw();
-      var want = new URLSearchParams(location.search).get('set'); var pb = want && document.querySelector('.sb-preset[data-preset="' + want + '"]'); if (pb) pb.click();
     }).catch(function () { sumEl.textContent = 'Could not load the Saddlebag. Refresh to try again.'; });
 
     function avail(h) { var p = D[h]; return p ? p.variants.nodes.filter(function (v) { return v.availableForSale; }) : []; }
@@ -301,15 +283,6 @@
       tierEl.innerHTML = pct === 0.15 ? '15% off, taken in the cart' : pct ? '10% off &middot; add ' + (5 - n) + ' more for 15%' : (n ? 'Add ' + (3 - n) + ' more for 10% off' : '3 pieces 10% off &middot; 5+ pieces 15% off');
       addBtn.disabled = !n;
     }
-    [].slice.call(document.querySelectorAll('.sb-preset')).forEach(function (b) {
-      b.addEventListener('click', function () {
-        [].slice.call(document.querySelectorAll('.sb-preset')).forEach(function (x) { x.classList.toggle('on', x === b); });
-        var list = PRESETS[b.dataset.preset];
-        ITEMS.forEach(function (it) { toggle(it.h, list.indexOf(it.h) > -1); });
-        try { gtag('event', 'saddlebag_preset', { preset: b.dataset.preset }); } catch (e) {}
-        if (b.dataset.preset === 'own') grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
     addBtn.addEventListener('click', function () {
       var c = chosen(); if (!c.length || !window.GTRCart) return;
       var i = 0; addBtn.disabled = true; addBtn.textContent = 'Packing…';
