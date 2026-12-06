@@ -4,8 +4,8 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ghost Town Ranch, Yucca Valley | You're invited</title>
-<meta name="description" content="An invitation to be a founding resident at Ghost Town Ranch, Yucca Valley.">
+<title>Ghost Town Ranch, Yucca Valley | Archive</title>
+<meta name="description" content="An archived Ghost Town Ranch page.">
 <meta name="robots" content="noindex, nofollow">
 <style>
   /* PP Eiko is a licensed font and is not bundled here.
@@ -143,6 +143,14 @@
   a.button { display: inline-block; background: var(--steel); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 26px; }
   a.button:hover { background: var(--olive); }
 </style>
+<style>
+  .gate { max-width: 420px; }
+  .gate input { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--steel); background: #fff; border-radius: 0; margin: 8px 0 14px; }
+  .gate button { font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; padding: 12px 22px; border: 0; background: var(--steel); color: var(--chalk); cursor: pointer; min-height: 44px; }
+  .gate button:hover { background: var(--olive-dark); }
+  .gate .err { color: var(--error); min-height: 1.6em; margin: 10px 0 0; }
+  .archived-note { margin-top: 28px; color: var(--muted); }
+</style>
 </head>
 <body>
 
@@ -153,17 +161,20 @@
 <main>
   <div class="wrap hero">
     <h1>You're Invited</h1>
-    <p class="sub">To be a founding resident at Ghost Town Ranch, Yucca Valley.</p>
-    <p class="line">Opening is contingent on signed resident commitments.</p>
+    <p class="sub">Archived.</p>
+    <p class="line">Email <a href="mailto:howdy@ghosttownranch.com?subject=Archive%20password%3A%20Yucca%20Valley%2C%20Invite">howdy@ghosttownranch.com</a> for the password.</p>
   </div>
-
   <div class="wrap">
-    <section>
-      <p>We are planning a flagship in Old Town Yucca Valley, and we are holding a few founding spots for people whose work we love. You are one of them.</p>
-      <p>We have set aside a space for you.</p>
-      <p>Ghost</p>
-      <p style="margin-top: 32px;"><a id="go" class="button" href="../reserve/">See your space</a></p>
+    <section id="gate">
+      <form class="gate" id="gateForm" autocomplete="off">
+        <label for="pw">Password</label>
+        <input id="pw" name="pw" type="password" required autocomplete="current-password">
+        <button type="submit">Open archive</button>
+        <p class="err" id="err" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="archived-note">Looking for the current pop-up? <a href="/pop-up/">See it here</a>.</p>
     </section>
+    <div id="content"></div>
   </div>
 </main>
 
@@ -175,7 +186,33 @@
 </footer>
 
 <script>
-  document.getElementById("go").href = "../reserve/" + location.search;
+const P = {"s": "Mad0FoywRBP79wmLFGL0pw==", "i": "wo2rE/9/8H5rrbaL", "c": "BDDmN5hg/uRx5eTh+wVHIs9QhZj/i0vFq69fhSWvbH16cR6P2dkrW0fidqBE+vNaNVMyz/n8Nf/8QChAZLgN8v8FtiIgP2hxmI1CFgsh4hzgy7d2jTgQchbgPW87tSIvKTlEdZ2A/BMw2AIG62XPaMofBomXY3ykos3s9koeusJsJgkhSq/LiV6uKCFaF49EjLnRm4II/NcN7/kQMFBlXEnvb/UG73FtWCCy7NCmZRDeQEo18usVM/I03B7uhiUu/6Kojth2iO5ba7nHQu0T2TzWGvjbI7AmR3G9c/cjeiaTr5CiXBYeqoc7BZbZeLUXlHJ+1IW0zGG5CapSnzG6GBCKPk03gK8mdLmVeKtPiKWv1Myla7zdx/OnlJ7UZftCaW78j8JOdBiPd2Im53fLBJbQxrZ4ESKi3yG7BaixFDsTiwLdbSipn9orjeic22+3jYIgUnmyYkfRSq/ld9pgm9s6USTWITJDeeZYZUW1zZaRmlPO2IJZgB6ARDTDvhpZZpL260edsRuGWXVL+3PK6rRTUi4rCwF4tG5X0OGk+tk/VI8tXi/ppSjZXf19Iq5NDzAMnFfM1rr3WzKRZOXCg3rP9PlAZnnxGakIBftzlAdr6NdvNc6zh0cRje+ibSKeqmoLH9CcLBfvuqx2jsrBRBvkcGZ7Sfjpt0X6K98PO0B5d1Tdfk+/Q5gxdQ1zSeotQxQXOWkuQcoHNN693Jvl0ObaSetkSALGuegdJ3Rw40S5n0omgLO69ILw15XJ/rKJS+U/+C3wWrQKZwjRJH4Ehiz7G4Tm+1W0rUEptqlEDf6Fu7PW7HD7rrOeyeDA2t9eqH9a87w0", "n": 600000};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(P.s), iterations:P.n, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(P.i)}, key, b64(P.c));
+  return new TextDecoder().decode(plain);
+}
+document.getElementById('gateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('err'); err.textContent = '';
+  const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Opening';
+  try {
+    const html = await unlock(document.getElementById('pw').value);
+    const box = document.querySelector('main');
+    box.innerHTML = html;
+    /* Archived: forms are kept for the record but no longer send. */
+    box.querySelectorAll('form').forEach(f => {
+      f.addEventListener('submit', ev => ev.preventDefault());
+      f.querySelectorAll('input,select,textarea,button').forEach(x => x.disabled = true);
+    });
+    const g = document.getElementById('gate'); if (g) g.remove();
+  } catch (x) {
+    err.textContent = 'That password did not work. Check it and try again.';
+    btn.disabled = false; btn.textContent = 'Open archive';
+  }
+});
 </script>
 </body>
 </html>
