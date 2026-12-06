@@ -33,7 +33,7 @@
     // Horn pieces (GTR x Abbeyhorn)
     { t: 'Beard + Pocket Comb', c: '$38 · Bespoke for GTR in England', u: '/products/horn-comb/', k: 'pocket comb horn comb hair comb pocket comb beard comb grooming hair tools abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
     { t: 'Horn Hair Brush', c: 'Coming soon · Bespoke for GTR in England', u: '/dry-goods/#hornworks', k: 'horn hair brush hairbrush boar bristle brush grooming hair tools coming soon abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
-    { t: 'Boot Horn', c: '$165 · Bespoke for GTR in England', u: '/products/boot-horn/', k: 'boot horn bootjack horn shoehorn shoe horn long shoehorn boots bunkhouse abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
+    { t: 'Boot Horn', c: '$134 · Bespoke for GTR in England', u: '/products/boot-horn/', k: 'boot horn bootjack horn shoehorn shoe horn long shoehorn boots bunkhouse abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
     { t: 'Horn Bowl', c: 'Coming soon · Bespoke for GTR in England', u: '/dry-goods/#hornworks', k: 'horn bowl catchall catch-all dish ring dish valet tray keys watch rings shave bowl shaving bowl lather shave soap bunkhouse coming soon abbeyhorn horn cattle horn ox horn handmade england made in england dry goods' },
     { t: 'Shoehorn Keyring', c: 'Coming soon · Bespoke for GTR in England', u: '/dry-goods/#hornworks', k: 'horn shoehorn keyring key ring keychain key chain mini shoehorn fob gift abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
 
