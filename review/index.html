@@ -35,6 +35,16 @@
     .rv-form textarea{ min-height:120px; resize:vertical; line-height:1.5; }
     .rv-form select:focus, .rv-form input:focus, .rv-form textarea:focus{ border-color:var(--army); }
     fieldset{ border:0; }
+    .rv-hint{ letter-spacing:0.04em; text-transform:none; color:#8A8C86; margin-left:6px; }
+    .pick-group{ font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--army); margin:14px 0 8px; }
+    .rv-picks legend + .pick-group{ margin-top:4px; }
+    .picks{ display:flex; flex-wrap:wrap; gap:8px; }
+    .rv-form .pick{ display:inline-block; position:relative; margin:0; letter-spacing:0; text-transform:none; font-size:13.5px; color:var(--ink); cursor:pointer; }
+    .pick input{ position:absolute; opacity:0; width:1px; height:1px; }
+    .pick span{ display:inline-flex; align-items:center; min-height:40px; padding:8px 14px; background:var(--parchment); border:1px solid rgba(93,100,58,0.25); transition:background .15s, color .15s, border-color .15s; }
+    .pick:hover span{ border-color:var(--army); }
+    .pick input:checked + span{ background:var(--ink); color:var(--parchment); border-color:var(--ink); }
+    .pick input:focus-visible + span{ outline:2px solid var(--army); outline-offset:2px; }
     .stars{ display:flex; flex-direction:row-reverse; justify-content:flex-end; gap:4px; }
     .stars input{ position:absolute; opacity:0; width:1px; height:1px; }
     .stars label{ font-size:30px; line-height:1; color:#C9CBC4; cursor:pointer; margin:0; letter-spacing:0; text-transform:none; padding:4px; }
@@ -98,48 +108,52 @@
       <div>
         <form class="rv-form" id="rv-form" novalidate>
           <div>
-            <label for="rv-product">What did you try?</label>
-            <select id="rv-product" name="product" required>
-              <option value="">Choose a product</option>
-              <optgroup label="Wash House + Body">
-                <option>The Wash, Hand Wash</option>
-                <option>Silk Skin, Hand Cream</option>
-                <option>Golden Hour, Body Oil</option>
-                <option>Outlaw's Reserve, Hair + Body Wash</option>
-                <option>Still Air, Deodorant</option>
-                <option>The Soak, Bath Salts</option>
-                <option>The Plunge, Bath Bombs</option>
-              </optgroup>
-              <optgroup label="Hair">
-                <option>Tall Grass, Shampoo + Conditioner</option>
-                <option>Rosemary Mint Revive, Hair + Scalp Oil</option>
-                <option>Trail's End, Leave-In</option>
-                <option>Dry Creek, Hair Mist</option>
-                <option>Last Call, Styling Gel</option>
-                <option>Beard Wash or Beard Butter</option>
-              </optgroup>
-              <optgroup label="Skin + Shade">
-                <option>Rose Cut, Facial Wash</option>
-                <option>The Grade, Peptide Serum</option>
-                <option>The Hold, Day Cream</option>
-                <option>Desert Day Cream</option>
-                <option>Dusk Till Dawn</option>
-                <option>Gold Rush, Eye Mask</option>
-                <option>Drawn Line, Lip Pigment</option>
-                <option>Desert Veil, CC Stick</option>
-              </optgroup>
-              <optgroup label="Scent + Home">
-                <option>Ranch Water</option>
-                <option>The Still, Reed Diffuser</option>
-                <option>Candle</option>
-                <option>Lip Butter</option>
-              </optgroup>
-              <optgroup label="Sets + Dry Goods">
-                <option>A gift box or set</option>
-                <option>Hornworks</option>
-                <option>Something else</option>
-              </optgroup>
-            </select>
+            <fieldset class="rv-picks" id="rv-product">
+              <legend>What did you try? <span class="rv-hint">Pick all that apply</span></legend>
+              <div class="pick-group">Wash House + Body</div>
+              <div class="picks">
+                <label class="pick"><input type="checkbox" name="product" value="The Wash, Hand Wash"><span>The Wash, Hand Wash</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Silk Skin, Hand Cream"><span>Silk Skin, Hand Cream</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Golden Hour, Body Oil"><span>Golden Hour, Body Oil</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Outlaw&#x27;s Reserve, Hair + Body Wash"><span>Outlaw's Reserve, Hair + Body Wash</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Still Air, Deodorant"><span>Still Air, Deodorant</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="The Soak, Bath Salts"><span>The Soak, Bath Salts</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="The Plunge, Bath Bombs"><span>The Plunge, Bath Bombs</span></label>
+              </div>
+              <div class="pick-group">Hair</div>
+              <div class="picks">
+                <label class="pick"><input type="checkbox" name="product" value="Tall Grass, Shampoo + Conditioner"><span>Tall Grass, Shampoo + Conditioner</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Rosemary Mint Revive, Hair + Scalp Oil"><span>Rosemary Mint Revive, Hair + Scalp Oil</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Trail&#x27;s End, Leave-In"><span>Trail's End, Leave-In</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Dry Creek, Hair Mist"><span>Dry Creek, Hair Mist</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Last Call, Styling Gel"><span>Last Call, Styling Gel</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Beard Wash or Beard Butter"><span>Beard Wash or Beard Butter</span></label>
+              </div>
+              <div class="pick-group">Skin + Shade</div>
+              <div class="picks">
+                <label class="pick"><input type="checkbox" name="product" value="Rose Cut, Facial Wash"><span>Rose Cut, Facial Wash</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="The Grade, Peptide Serum"><span>The Grade, Peptide Serum</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="The Hold, Day Cream"><span>The Hold, Day Cream</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Desert Day Cream"><span>Desert Day Cream</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Dusk Till Dawn"><span>Dusk Till Dawn</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Gold Rush, Eye Mask"><span>Gold Rush, Eye Mask</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Drawn Line, Lip Pigment"><span>Drawn Line, Lip Pigment</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Desert Veil, CC Stick"><span>Desert Veil, CC Stick</span></label>
+              </div>
+              <div class="pick-group">Scent + Home</div>
+              <div class="picks">
+                <label class="pick"><input type="checkbox" name="product" value="Ranch Water"><span>Ranch Water</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="The Still, Reed Diffuser"><span>The Still, Reed Diffuser</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Candle"><span>Candle</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Lip Butter"><span>Lip Butter</span></label>
+              </div>
+              <div class="pick-group">Sets + Dry Goods</div>
+              <div class="picks">
+                <label class="pick"><input type="checkbox" name="product" value="A gift box or set"><span>A gift box or set</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Hornworks"><span>Hornworks</span></label>
+                <label class="pick"><input type="checkbox" name="product" value="Something else"><span>Something else</span></label>
+              </div>
+            </fieldset>
           </div>
           <fieldset>
             <legend>Your rating</legend>
@@ -232,14 +246,15 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); err.hidden = true;
       var f = new FormData(form), email = (f.get('email') || '').trim(), rating = f.get('rating');
-      if (!f.get('product')) return fail('Choose the product you tried.');
+      var products = f.getAll('product');
+      if (!products.length) return fail('Pick at least one product you tried.');
       if (!rating) return fail('Pick a star rating.');
       if (!(f.get('review') || '').trim()) return fail('Write a line or two about it.');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Add the email you ordered with.');
       btn.disabled = true; btn.textContent = 'Sending…';
       var params = new URLSearchParams(location.search);
       var body = { data: { type: 'event', attributes: {
-        properties: { product: f.get('product'), rating: Number(rating), review: f.get('review').trim(),
+        properties: { product: products.join('; '), products: products, product_count: products.length, rating: Number(rating), review: f.get('review').trim(),
           first_name: (f.get('name') || '').trim(), source: params.get('utm_source') || 'direct' },
         metric: { data: { type: 'metric', attributes: { name: 'Left Review' } } },
         profile: { data: { type: 'profile', attributes: { email: email, first_name: (f.get('name') || '').trim() || undefined } } }
@@ -250,7 +265,7 @@
         if (!r.ok) throw new Error(r.status);
         form.style.display = 'none';
         var d = document.getElementById('rv-done'); d.style.display = 'block'; d.focus();
-        if (window.gtag) gtag('event', 'review_submit', { rating: Number(rating), source: params.get('utm_source') || 'direct' });
+        if (window.gtag) gtag('event', 'review_submit', { rating: Number(rating), product_count: products.length, source: params.get('utm_source') || 'direct' });
       }).catch(function () {
         btn.disabled = false; btn.textContent = 'Send review';
         fail('That did not go through. Try again, or email it to howdy@ghosttownranch.com.');
