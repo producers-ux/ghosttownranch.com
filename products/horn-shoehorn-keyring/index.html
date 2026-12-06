@@ -941,11 +941,11 @@
   <link rel="stylesheet" href="/brand.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Horn Shoehorn Keyring","description":"The shoehorn, small enough for your keys.A 3-inch shoehorn in polished oxhorn, made for GTR by Abbeyhorn in England, a hornworks since 1749. It hangs on your key ring and earns its place: boots at a trailhead, loafers in a motel parking lot, the shoes you shouldn’t have worn on the drive. Every piece is cut from a single horn, so no two match.Marked with the Bull. The full-size Horn Shoehorn stays home by the door. This one goes with you.Material: Oxhorn, with a steel key ringSize: 3\"Made in: Cumbria, EnglandCare: Wipe clean with a dry cloth. Keep away from standing water and direct heat.","url":"https://ghosttownranch.com/products/horn-shoehorn-keyring/","brand":{"@type":"Brand","name":"Ghost Town Ranch"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"28.00","availability":"https://schema.org/OutOfStock","itemCondition":"https://schema.org/NewCondition","url":"https://ghosttownranch.com/products/horn-shoehorn-keyring/"},"image":["https://cdn.shopify.com/s/files/1/0984/0174/7240/files/keyringhorn.png?v=1792932286"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Horn Shoehorn Keyring","description":"The shoehorn, small enough for your keys.A 3-inch shoehorn in polished oxhorn, made for GTR by Abbeyhorn in England, a hornworks since 1749. It hangs on your key ring and earns its place: boots at a trailhead, loafers in a motel parking lot, the shoes you shouldn’t have worn on the drive. Every piece is cut from a single horn, so no two match.Nothing wasted. The horn is ethically sourced, a byproduct of the herd that would otherwise be thrown away, and no endangered species are ever used. It is fully biodegradable, so unlike plastic it leaves nothing behind.Marked with the Bull. The full-size Horn Shoehorn stays home by the door. This one goes with you.Material: Oxhorn, with a steel key ringSize: 3\"Made in: Cumbria, EnglandCare: Wipe clean with a dry cloth. Keep away from standing water and direct heat.","url":"https://ghosttownranch.com/products/horn-shoehorn-keyring/","brand":{"@type":"Brand","name":"Ghost Town Ranch"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"28.00","availability":"https://schema.org/OutOfStock","itemCondition":"https://schema.org/NewCondition","url":"https://ghosttownranch.com/products/horn-shoehorn-keyring/"},"image":["https://cdn.shopify.com/s/files/1/0984/0174/7240/files/keyringhorn.png?v=1792932286"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ghost Town Ranch","item":"https://ghosttownranch.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://ghosttownranch.com/shop/"},{"@type":"ListItem","position":3,"name":"Horn Shoehorn Keyring","item":"https://ghosttownranch.com/products/horn-shoehorn-keyring/"}]}</script>
 </head>
 <body>
-<div hidden data-seo-snapshot><p><strong>Horn Shoehorn Keyring</strong> — $28.00 · Currently unavailable</p><p>The shoehorn, small enough for your keys.A 3-inch shoehorn in polished oxhorn, made for GTR by Abbeyhorn in England, a hornworks since 1749. It hangs on your key ring and earns its place: boots at a trailhead, loafers in a motel parking lot, the shoes you shouldn’t have worn on the drive. Every piece is cut from a single horn, so no two match.Marked with the Bull. The full-size Horn Shoehorn stays home by the door. This one goes with you.Material: Oxhorn, with a steel key ringSize: 3&quot;Made in: Cumbria, EnglandCare: Wipe clean with a dry cloth. Keep away from standing water and direct heat.</p><p><a href="https://ghosttownranch.com/shop/">Shop all Ghost Town Ranch</a></p></div>
+<div hidden data-seo-snapshot><p><strong>Horn Shoehorn Keyring</strong> — $28.00 · Currently unavailable</p><p>The shoehorn, small enough for your keys.A 3-inch shoehorn in polished oxhorn, made for GTR by Abbeyhorn in England, a hornworks since 1749. It hangs on your key ring and earns its place: boots at a trailhead, loafers in a motel parking lot, the shoes you shouldn’t have worn on the drive. Every piece is cut from a single horn, so no two match.Nothing wasted. The horn is ethically sourced, a byproduct of the herd that would otherwise be thrown away, and no endangered species are ever used. It is fully biodegradable, so unlike plastic it leaves nothing behind.Marked with the Bull. The full-size Horn Shoehorn stays home by the door. This one goes with you.Material: Oxhorn, with a steel key ringSize: 3&quot;Made in: Cumbria, EnglandCare: Wipe clean with a dry cloth. Keep away from standing water and direct heat.</p><p><a href="https://ghosttownranch.com/shop/">Shop all Ghost Town Ranch</a></p></div>
 
 <!-- ── NAV ── -->
 <nav>
@@ -1119,6 +1119,7 @@
 
 <!-- ──────────────────────────────────────────────────────────────── -->
 <script src="/territories.js"></script>
+<script src="/cap-lines.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 //  CONFIG
@@ -1311,6 +1312,47 @@ async function fetchTerritories(parent) {
   });
 }
 
+// Ghost Town USA caps: one page for every line. Fetches each cap and turns it into a
+// Line option on the Night Desk product (see /cap-lines.js).
+async function fetchCapLines(parent) {
+  const C = window.GTR_CAP_LINES;
+  const q = C.lines.map((l, i) => `c${i}: product(handle: "${l.handle}") {
+      title
+      images(first: 6) { edges { node { url altText } } }
+      variants(first: 5) { edges { node { id title availableForSale price { amount } sellingPlanAllocations(first: 5) { edges { node { sellingPlan { id name } priceAdjustments { price { amount } } } } } } } }
+    }`).join('\n');
+  const data = await storefrontFetch(`{ ${q} }`);
+  const variants = [];
+  let gallery = [];
+  C.lines.forEach((l, i) => {
+    const child = data?.data?.['c' + i];
+    if (!child) return;
+    const v = child.variants.edges[0] && child.variants.edges[0].node;
+    if (!v) return;
+    const imgs = (child.images && child.images.edges) || [];
+    const first = imgs[0] ? imgs[0].node : null;
+    if (i === 0) gallery = imgs;
+    variants.push({
+      id: v.id,
+      title: l.name,
+      availableForSale: v.availableForSale,
+      price: v.price,
+      selectedOptions: [{ name: C.option, value: l.name }],
+      image: first ? { url: first.url, altText: first.altText || `${l.name} cap` } : null,
+      sellingPlanAllocations: v.sellingPlanAllocations || { edges: [] },
+      _line: l.handle,
+    });
+  });
+  if (variants.length < 2) return parent;
+  // Gallery: Night Desk's own shots, then the lead photo of each other line.
+  const extra = variants.slice(1).filter(v => v.image).map(v => ({ node: v.image }));
+  return Object.assign({}, parent, {
+    _capLines: true,
+    images: { edges: gallery.concat(extra) },
+    variants: { edges: variants.map(node => ({ node })) },
+  });
+}
+
 // Guest Ranch makers: anything not made by Ghost Town Ranch is credited to its maker
 // and never carries GTR's formula badges.
 const MAKER_BY_HANDLE_PREFIX = { 'henson-shaving': 'Henson Shaving', 'kontex-': 'Kontex', 'yoshii-': 'Yoshii', 'shinto-': 'Shinto', 'kizara-': 'Kizara', 'elisa-johnson-': 'Elisa Johnson', 'filt-': 'Filt', 'tamura-': 'Tamura' };
@@ -1467,7 +1509,10 @@ function renderProduct(product) {
   const DEFAULT_SCENT = { 'the-wash': 'Amber + Vanilla', 'ranch-water-body-room-fragrance': 'Hang Dried', 'the-still-amber-glass-reed-diffuser': 'Hang Dried' };
   // ?variant=<numeric id> (QR codes on product labels) opens that exact option, even if it is sold out.
   const urlVariantId = new URLSearchParams(window.location.search).get('variant');
-  const requestedVariant = urlVariantId ? variants.find(v => String(v.id).split('/').pop() === urlVariantId) : null;
+  // ?line=<handle> (a cap's own address) opens the cap page on that line.
+  const urlLine = new URLSearchParams(window.location.search).get('line');
+  const requestedVariant = (urlVariantId ? variants.find(v => String(v.id).split('/').pop() === urlVariantId) : null)
+    || (urlLine ? variants.find(v => v._line === urlLine) : null);
   let selectedVariant = requestedVariant
     || variants.find(v => v.title === DEFAULT_SCENT[handle] && v.availableForSale)
     || variants.find(v => v.availableForSale) || variants[0];
@@ -2083,6 +2128,13 @@ async function init() {
     return;
   }
 
+  // Caps: a single line's own address opens the one cap page on that line.
+  const CAPS = window.GTR_CAP_LINES;
+  if (CAPS && CAPS.byHandle[handle] && handle !== CAPS.handle) {
+    window.location.replace('/products/' + CAPS.handle + '/?line=' + encodeURIComponent(handle));
+    return;
+  }
+
   // Territories: a single print's old address opens the one Territories page on that print.
   const TERR = window.GTR_TERRITORIES;
   if (TERR && TERR.byHandle[handle]) {
@@ -2095,6 +2147,10 @@ async function init() {
     product = await fetchTerritories(product);
     product.title = TERR.title;
     product.productType = 'Territories · Art Print';
+  }
+  if (product && CAPS && handle === CAPS.handle) {
+    product = await fetchCapLines(product);
+    if (product._capLines) product.title = CAPS.title;
   }
 
   if (!product) {
