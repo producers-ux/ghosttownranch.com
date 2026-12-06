@@ -852,4 +852,10 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/matte-lip-stain-red-eye.jpg?v=1796495299</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/the-house-shoe/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -286,9 +286,9 @@ window.GTR_KITS = [
     "from": "gr"
    },
    {
-    "h": "the-house-slipper",
-    "name": "The House Slipper",
-    "sub": "Casamera",
+    "h": "the-house-shoe",
+    "name": "The House Shoe",
+    "sub": "Fulton · Cork footbed",
     "p": "",
     "from": "gr"
    },
