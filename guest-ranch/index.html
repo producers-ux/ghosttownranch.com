@@ -342,7 +342,7 @@
       <div class="gr-hero-eyebrow">Guest Ranch</div>
       <h1 class="gr-hero-title">Guests of the <em>house.</em></h1>
       <p class="gr-hero-lede">A short list of makers we keep company with, and the places we take them. We'd hand any of them the keys.</p>
-      <div class="gr-jump gr-jump-light"><a href="#day-trips">Day Trips &darr;</a><a href="#ranch-house">The Ranch House &darr;</a></div>
+      <div class="gr-jump gr-jump-light"><a href="#the-motel">The Motel &darr;</a><a href="#day-trips">Day Trips &darr;</a><a href="#ranch-house">The Ranch House &darr;</a></div>
     </div>
   </header>
 
@@ -357,6 +357,15 @@
       <li>For Every Body</li>
     </ol>
   </div>
+
+  <div class="st-head" id="the-motel">
+    <div>
+      <div class="st-label">The Motel</div>
+      <h2 class="st-title">Open all night.</h2>
+    </div>
+    <p class="st-lede">The rooms from our stories, and everything in them. Our own line next to a few things the guests brought with them.</p>
+  </div>
+  <div class="st-grid three" id="st-motel"></div>
 
   <div class="st-head" id="day-trips">
     <div>
@@ -486,6 +495,20 @@
         img: '/guest-ranch/jane-mini-black.jpg', video: '/guest-ranch/jane-mini-black.mp4', alt: 'Woman in a wide-brim hat and Elisa Johnson Jane in Mini Black, midday sun', pos: '50% 28%',
         copy: 'Mane Street at noon, no shade for a mile. A hat made for one head, brim pulled low, and a mist in the bag for the drive home.',
         bag: [ [null,'Bespoke Hat','SHU Atelier'], ['elisa-johnson-jane-gold-metal-amber-lens','Jane','Elisa Johnson'], ['desert-veil-tone-correction-barrier-protection','Desert Veil'], ['mojave-reset-cooling-face-mist','Mojave Reset'], ['drawn-line-matte-lip-color','Drawn Line'], ['dry-creek-quick-refresh-hair-mist','Dry Creek'], ['gtr-touch-up-blotting-paper','Blotting Papers'], ['still-air-rosemary-mint-deodorant','Still Air'], ['horn-comb','Horn Comb'], ['day-ride-bag','Day Ride'] ] };
+    var MOTEL = [
+      { id: 'room-six', label: 'In the room', no: 'Room Six', tag: 'Late checkout', name: 'Room Six', sub: 'What Lou leaves on the chair.',
+        img: '/media/boot-horn-lou.jpg', pos: '50% 16%', alt: 'Lou on the edge of a motel bed, red neon through the blinds, working a boot on with the horn Boot Horn',
+        copy: 'Neon through the blinds, boots by the bed, the slip over the back of the chair. Ranch Water on the pillow and The Monument burning down on the nightstand. Nobody knocks before noon.',
+        bag: [ ['theodora-midi-silk-bias-slip','Theodora Slip','Jasmine Chong'], ['the-bathrobe','The Bathrobe','Casamera'], ['blacksaw-peyote-reversible-throw','Peyote Throw','Blacksaw'], ['yoshii-two-tone-chambray-towel-set-black','Chambray Towel Set','Yoshii'], ['boot-horn','Boot Horn'], ['ranch-water-body-room-fragrance','Ranch Water'], ['the-monument-candle','The Monument'], ['golden-hour-body-oil','Golden Hour'], ['gold-rush-hydrogel-eye-mask','Gold Rush Eye Mask'], ['drawn-line-matte-lip-color','Drawn Line'] ] },
+      { id: 'night-desk', label: 'Behind the desk', no: 'Night Desk', tag: 'Open all night', name: 'Night Desk', sub: 'What Audra keeps behind the counter.',
+        img: '/media/night-desk.jpg', video: '/media/night-desk.mp4', pos: '50% 40%', alt: 'Lou checking in at the motel desk under a red vacancy sign while Audra waits behind the ledger',
+        copy: 'A brass bell, a ledger and a lamp that stays on. Red key tags on the counter, a pad for the calls after two, a candle for the long shift and something for the hands before the next guest rings.',
+        bag: [ ['kizara-wood-sheet-memo-pad-small','Wood Sheet Memo Pad','Kizara'], [null,'Temple Flashlight','Craighill'], [null,'Matchbook','Ghost Town Ranch'], ['night-desk-ghost-town-usa-dad-cap','Night Desk Cap'], ['trail-light-travel-soy-candle','Trail Light'], ['the-wash','The Wash'], ['hand-cream-citrus-pink-pepper','Hand Cream'], ['gtr-lip-butter','Lip Butter'], ['still-air-rosemary-mint-deodorant','Still Air'] ] },
+      { id: 'lost-and-found', label: 'Left behind', no: 'Lost & Found', tag: 'Unclaimed', name: 'Lost & Found', sub: 'What turned up after checkout.',
+        img: 'https://cdn.shopify.com/s/files/1/0984/0174/7240/files/JaneGoldMetal.png?v=1793739101&width=1200', fit: 'contain', bg: '#DAD8D3', blend: 'multiply', alt: 'Elisa Johnson Jane sunglasses, gold metal with amber lenses',
+        copy: 'Sunglasses on the ice machine. A comb in the nightstand drawer. A razor, a bag and a pair of socks nobody came back for. Ask at the desk.',
+        bag: [ ['elisa-johnson-jane-gold-metal-amber-lens','Jane','Elisa Johnson'], ['henson-shaving-al13-v2-mild-safety-razor','AL13 Safety Razor','Henson Shaving'], [null,'Organic Cotton Socks 3 Pack','Industry of All Nations'], ['horn-comb','Horn Comb'], ['horn-shoehorn-keyring','Shoehorn Keyring'], ['day-ride-bag','Day Ride'], ['gtr-beard-butter','Beard Butter'], ['dry-creek-quick-refresh-hair-mist','Dry Creek'] ] }
+    ];
     var HOUSE = [
       { id: 'cookhouse', no: 'Kitchen', name: 'The Cookhouse', img: '/guest-ranch/be-home-leo-dish-rack.jpg', alt: 'Wood and gold dish drying rack by the sink',
         copy: 'Salt-glazed French stoneware, a butter pot on the counter and a horn bowl of salt by the board. Onyx spoons in the drawer, a rack by the sink, a charcoal towel over the edge, and The Wash within reach.',
@@ -551,10 +574,11 @@
     }
     function render(live) {
       // Keep the playing video when prices load, so it plays once and doesn't restart.
-      var trips = document.getElementById('st-trips'), vids = {};
-      trips.querySelectorAll('.st-card video').forEach(function (v) { vids[v.closest('.st-card').id] = v; });
-      trips.innerHTML = TRIPS.map(function (t) { return card(t, live, 'Packed'); }).join('');
-      Object.keys(vids).forEach(function (id) { var n = trips.querySelector('#' + id + ' video'); if (n) n.replaceWith(vids[id]); });
+      var vids = {};
+      document.querySelectorAll('#st-trips .st-card video, #st-motel .st-card video').forEach(function (v) { vids[v.closest('.st-card').id] = v; });
+      document.getElementById('st-motel').innerHTML = MOTEL.map(function (m) { return card(m, live, m.label); }).join('');
+      document.getElementById('st-trips').innerHTML = TRIPS.map(function (t) { return card(t, live, 'Packed'); }).join('');
+      Object.keys(vids).forEach(function (id) { var n = document.querySelector('#' + id + ' video'); if (n) n.replaceWith(vids[id]); });
       document.getElementById('st-house').innerHTML = HOUSE.map(function (h) { return card(h, live, 'Kept here'); }).join('');
       renderLead(live);
     }
@@ -574,7 +598,7 @@
     var LIVE = {};
     document.addEventListener('click', function (ev) {
       var btn = ev.target.closest && ev.target.closest('.st-add'); if (!btn || btn.disabled || !window.GTRCart) return;
-      var st = TRIPS.concat(HOUSE).filter(function (x) { return x.id === btn.getAttribute('data-story'); })[0]; if (!st) return;
+      var st = TRIPS.concat(HOUSE, MOTEL).filter(function (x) { return x.id === btn.getAttribute('data-story'); })[0]; if (!st) return;
       var a = addable(st, LIVE), i = 0;
       btn.disabled = true; btn.textContent = 'Adding…';
       (function next() {
@@ -586,7 +610,7 @@
     render({});
 
     var handles = {};
-    TRIPS.concat(HOUSE, [LEAD]).forEach(function (st) { st.bag.forEach(function (it) { if (it[0]) handles[it[0]] = 1; }); });
+    TRIPS.concat(HOUSE, MOTEL, [LEAD]).forEach(function (st) { st.bag.forEach(function (it) { if (it[0]) handles[it[0]] = 1; }); });
     var list = Object.keys(handles);
     var q = 'query{' + list.map(function (h, i) {
       return 'p' + i + ':product(handle:' + JSON.stringify(h) + '){ handle availableForSale tags featuredImage{ url } priceRange{ minVariantPrice{ amount } maxVariantPrice{ amount } } variants(first:20){ nodes{ id availableForSale price{ amount } } } }';
