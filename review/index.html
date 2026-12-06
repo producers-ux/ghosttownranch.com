@@ -50,6 +50,9 @@
     .stars label{ font-size:30px; line-height:1; color:#C9CBC4; cursor:pointer; margin:0; letter-spacing:0; text-transform:none; padding:4px; }
     .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label{ color:var(--ink); }
     .stars input:focus-visible + label{ outline:2px solid var(--army); }
+    .rate-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:6px 0; border-bottom:1px solid rgba(93,100,58,0.12); }
+    .rate-row:last-child{ border-bottom:0; }
+    .rate-name{ font-size:13.5px; color:var(--ink); }
     .row2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
     .rv-btn{ font:inherit; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; background:var(--ink); color:var(--parchment); border:0; padding:16px 24px; cursor:pointer; min-height:48px; }
     .rv-btn[disabled]{ opacity:0.6; cursor:default; }
@@ -155,15 +158,9 @@
               </div>
             </fieldset>
           </div>
-          <fieldset>
-            <legend>Your rating</legend>
-            <div class="stars">
-              <input type="radio" id="s5" name="rating" value="5"><label for="s5" aria-label="5 stars">&#9733;</label>
-              <input type="radio" id="s4" name="rating" value="4"><label for="s4" aria-label="4 stars">&#9733;</label>
-              <input type="radio" id="s3" name="rating" value="3"><label for="s3" aria-label="3 stars">&#9733;</label>
-              <input type="radio" id="s2" name="rating" value="2"><label for="s2" aria-label="2 stars">&#9733;</label>
-              <input type="radio" id="s1" name="rating" value="1"><label for="s1" aria-label="1 star">&#9733;</label>
-            </div>
+          <fieldset id="rv-rating">
+            <legend id="rv-rating-legend">Your rating</legend>
+            <div id="rv-rate-rows"><p class="rv-fine">Pick a product above to rate it.</p></div>
           </fieldset>
           <div>
             <label for="rv-text">Your review</label>
@@ -242,19 +239,51 @@
   (function () {
     // Reviews are sent to Klaviyo as a "Left Review" event on the customer's profile.
     var form = document.getElementById('rv-form'), err = document.getElementById('rv-err'), btn = document.getElementById('rv-submit');
+    var rows = document.getElementById('rv-rate-rows'), legend = document.getElementById('rv-rating-legend');
+    var picks = Array.prototype.slice.call(form.querySelectorAll('input[name="product"]'));
+    var saved = {};   // keeps a star choice if the product is unticked and ticked again
     function fail(m) { err.textContent = m; err.hidden = false; }
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    function chosen() { return picks.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); }
+    function drawRatings() {
+      rows.querySelectorAll('input:checked').forEach(function (r) { saved[r.getAttribute('data-product')] = r.value; });
+      var list = chosen();
+      legend.textContent = list.length > 1 ? 'Rate each one' : 'Your rating';
+      if (!list.length) { rows.innerHTML = '<p class="rv-fine">Pick a product above to rate it.</p>'; return; }
+      rows.innerHTML = list.map(function (name, i) {
+        var stars = '';
+        for (var n = 5; n >= 1; n--) {
+          var id = 'r' + i + '-' + n;
+          stars += '<input type="radio" id="' + id + '" name="rating-' + i + '" value="' + n + '" data-product="' + esc(name) + '"' + (saved[name] == n ? ' checked' : '') + '>' +
+            '<label for="' + id + '" aria-label="' + esc(name) + ', ' + n + (n === 1 ? ' star' : ' stars') + '">&#9733;</label>';
+        }
+        return '<div class="rate-row">' + (list.length > 1 ? '<span class="rate-name">' + esc(name) + '</span>' : '') + '<div class="stars">' + stars + '</div></div>';
+      }).join('');
+    }
+    picks.forEach(function (c) { c.addEventListener('change', drawRatings); });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault(); err.hidden = true;
-      var f = new FormData(form), email = (f.get('email') || '').trim(), rating = f.get('rating');
-      var products = f.getAll('product');
+      var f = new FormData(form), email = (f.get('email') || '').trim();
+      var products = chosen();
       if (!products.length) return fail('Pick at least one product you tried.');
-      if (!rating) return fail('Pick a star rating.');
+      var ratings = {}, missing = [];
+      products.forEach(function (name) {
+        var r = rows.querySelector('input[data-product="' + CSS.escape(name) + '"]:checked');
+        if (r) ratings[name] = Number(r.value); else missing.push(name);
+      });
+      if (missing.length) return fail(products.length > 1 ? 'Add stars for ' + missing.join(' and ') + '.' : 'Pick a star rating.');
       if (!(f.get('review') || '').trim()) return fail('Write a line or two about it.');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Add the email you ordered with.');
+      var vals = products.map(function (n) { return ratings[n]; });
+      var rating = Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length * 10) / 10;
       btn.disabled = true; btn.textContent = 'Sending…';
       var params = new URLSearchParams(location.search);
       var body = { data: { type: 'event', attributes: {
-        properties: { product: products.join('; '), products: products, product_count: products.length, rating: Number(rating), review: f.get('review').trim(),
+        properties: { product: products.join('; '), products: products, product_count: products.length,
+          rating: rating, ratings: ratings,
+          ratings_text: products.map(function (n) { return n + ': ' + ratings[n] + '/5'; }).join('; '),
+          review: f.get('review').trim(),
           first_name: (f.get('name') || '').trim(), source: params.get('utm_source') || 'direct' },
         metric: { data: { type: 'metric', attributes: { name: 'Left Review' } } },
         profile: { data: { type: 'profile', attributes: { email: email, first_name: (f.get('name') || '').trim() || undefined } } }
@@ -265,7 +294,7 @@
         if (!r.ok) throw new Error(r.status);
         form.style.display = 'none';
         var d = document.getElementById('rv-done'); d.style.display = 'block'; d.focus();
-        if (window.gtag) gtag('event', 'review_submit', { rating: Number(rating), product_count: products.length, source: params.get('utm_source') || 'direct' });
+        if (window.gtag) gtag('event', 'review_submit', { rating: rating, product_count: products.length, source: params.get('utm_source') || 'direct' });
       }).catch(function () {
         btn.disabled = false; btn.textContent = 'Send review';
         fail('That did not go through. Try again, or email it to howdy@ghosttownranch.com.');

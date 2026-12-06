@@ -2128,7 +2128,15 @@ async function init() {
 // Approved reviews live in /reviews.json, keyed by product handle.
 function renderReviews(handle) {
   fetch('/reviews.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (all) {
-    var list = (all && all[handle]) || [];
+    // An entry is either a full review { name, rating, text } or a pointer to a shared review in _reviews:
+    // { "review": "id", "excerpt": "optional part to show here", "rating": optional override }.
+    var lib = (all && all._reviews) || {};
+    var list = ((all && all[handle]) || []).map(function (e) {
+      if (!e || !e.review) return e;
+      var f = lib[e.review]; if (!f) return null;
+      var r = e.rating != null ? e.rating : (f.ratings && f.ratings[handle] != null ? f.ratings[handle] : f.rating);
+      return { name: f.name, date: f.date, rating: r, text: e.excerpt || f.text };
+    }).filter(function (e) { return e && e.text; });
     if (!list.length) return;
     var esc = function (t) { var d = document.createElement('div'); d.textContent = String(t == null ? '' : t); return d.innerHTML; };
     var stars = function (n) { n = Math.max(0, Math.min(5, Math.round(n))); return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n); };
