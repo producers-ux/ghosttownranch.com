@@ -765,8 +765,21 @@ a { color: inherit; text-decoration: none; }
     transition: background 0.2s, transform 0.15s;
   }
   .order-btn:hover { background: #dcbb80; transform: translateY(-2px); }
+  .sheet-btn {
+    position: fixed; bottom: 32px; right: 420px; z-index: 200;
+    background: var(--cream); color: var(--dark);
+    font-family: var(--sans); font-size: 12px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 600; border: 1px solid var(--dark); cursor: pointer; text-decoration: none;
+    padding: 13px 24px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 4px 24px rgba(20,20,20,0.22);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .sheet-btn:hover { background: #fff; transform: translateY(-2px); }
   @media (max-width: 760px) {
     .order-btn { right: 20px; bottom: 84px; padding: 12px 18px; }
+    .sheet-btn { right: 20px; bottom: 148px; padding: 11px 16px; }
     .print-btn { bottom: 20px; right: 20px; }
   }
   .print-instructions {
@@ -802,7 +815,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ── PRINT STYLES ── */
 @media print {
-  .print-btn, .order-btn, .print-instructions { display: none !important; }
+  .print-btn, .order-btn, .sheet-btn, .print-instructions { display: none !important; }
   body { font-size: 13px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cover { height: 100vh; page-break-after: always; }
   .fg-spread { page-break-after: always; }
@@ -847,7 +860,7 @@ a { color: inherit; text-decoration: none; }
       <span>ghosttownranch.com</span>
       <span>howdy@ghosttownranch.com</span>
       <span>@ghosttownranch</span>
-      <span style="margin-top:6px;"><a href="/wholesale/GTR-Wholesale-Linesheet-2026.pdf" target="_blank" style="color:inherit">Linesheet + starter kits (PDF)</a> · <a href="/wholesale/order/" style="color:inherit">Order form</a></span>
+      <span style="margin-top:6px;"><a href="/wholesale/GTR-Wholesale-Linesheet-2026.pdf" target="_blank" style="color:inherit">Linesheet + wholesale prices (PDF)</a> · <a href="/wholesale/order/" style="color:inherit">Order form</a></span>
       <span style="margin-top:6px;">Skincare COSMOS/ECOCERT certified · Woman-owned</span>
     </div>
   </div>
@@ -966,7 +979,7 @@ a { color: inherit; text-decoration: none; }
         <span class="product-num">No. 04 · Deodorant</span>
         <div class="product-name">Still Air</div>
         <div class="product-sub">Rosemary + Mint Deodorant</div>
-        <p class="product-desc">The desert has its own kind of clean. Dry, open, unhurried. Made for the long day — effective odor protection without aluminum.</p>
+        <p class="product-desc">Clean like open country. Dry, fresh, unhurried. Made for the long day, with effective odor protection and no aluminum.</p>
         <div class="product-footer">
           <div class="product-footer-meta">
             <span class="product-sku">SKU: 213994</span>
@@ -1645,7 +1658,7 @@ a { color: inherit; text-decoration: none; }
       <span style="display:block;width:30px;height:30px;border-radius:50%;background:#4A6741;margin-bottom:18px;"></span>
       <div style="font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:400;color:var(--dark);letter-spacing:0.01em;margin-bottom:8px;">Graze</div>
       <span style="font-family:var(--sans);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--army);font-weight:300;display:block;margin-bottom:14px;">Sweetgrass · Sage</span>
-      <p style="font-family:var(--serif);font-size:17px;line-height:1.75;color:rgba(20,20,20,0.7);">High desert morning. River-clean and sharp. The good scrub after a long ride.</p>
+      <p style="font-family:var(--serif);font-size:17px;line-height:1.75;color:rgba(20,20,20,0.7);">Early morning in open country. River-clean and sharp. The good scrub after a long ride.</p>
     </div>
     <div style="background:#FBFBF9;padding:32px 32px 36px;">
       <span style="font-family:var(--sans);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber);font-weight:400;display:block;margin-bottom:14px;">No. 05</span>
@@ -1786,7 +1799,7 @@ a { color: inherit; text-decoration: none; }
   <div class="terms-grid">
     <div class="terms-item">
       <h4>Pricing</h4>
-      <p>All retail pricing at ghosttownranch.com. Wholesale pricing is 50% of retail (keystone). Current pricing on request.</p>
+      <p>All retail pricing at ghosttownranch.com. Wholesale pricing is 50% of retail (keystone). Every SKU, case pack and wholesale price is on the <a href="/wholesale/GTR-Wholesale-Linesheet-2026.pdf" target="_blank" style="color:inherit;text-decoration:underline;">linesheet (PDF)</a>.</p>
     </div>
     <div class="terms-item">
       <h4>Minimum Order</h4>
@@ -1822,6 +1835,7 @@ a { color: inherit; text-decoration: none; }
     <em>A Frontier Modern<br>apothecary.</em>
   </div>
   <div class="closing-links">
+    <a href="/wholesale/GTR-Wholesale-Linesheet-2026.pdf" class="closing-link" target="_blank">Linesheet + wholesale prices →</a>
     <a href="https://ghosttownranch.com/wholesale/" class="closing-link" target="_blank">Wholesale inquiry →</a>
     <a href="https://ghosttownranch.com/" class="closing-link" target="_blank">ghosttownranch.com →</a>
     <a href="mailto:howdy@ghosttownranch.com" class="closing-link">howdy@ghosttownranch.com →</a>
@@ -1843,6 +1857,11 @@ a { color: inherit; text-decoration: none; }
   <p style="margin-top:10px;font-size:14px;color:rgba(20,20,20,0.6);">Works best in Chrome or Edge. Letter or A4 size.</p>
   <span class="print-close" id="closeTip">✕ Close</span>
 </div>
+
+<a class="sheet-btn" href="/wholesale/GTR-Wholesale-Linesheet-2026.pdf" target="_blank">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>
+  Linesheet + Prices
+</a>
 
 <a class="order-btn" href="/wholesale/order/">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
