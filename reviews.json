@@ -1,5 +1,38 @@
 {
-  "_how": "Approved reviews only. Key = Shopify product handle. Newest first. Edit this file to add or remove a review.",
+  "_how": [
+    "Approved reviews only. Each product key is its Shopify handle; list reviews newest first.",
+    "A review about one product: put it straight under that product, as { name, rating, date, text }.",
+    "A review that covers several products: store it once in _reviews under a short id (e.g. jane-2026-12-10) with name, date, text and ratings (one star rating per product handle).",
+    "Then under each product it covers, add { \"review\": \"jane-2026-12-10\" } to show the whole review, or add \"excerpt\" to show only the part about that product.",
+    "In an excerpt, use ... where you trimmed, and keep the meaning the same. Only list a review under products the customer picked.",
+    "The star rating shown on each product comes from ratings[that handle]; add \"rating\" to an entry only to override it."
+  ],
+  "_example": {
+    "_reviews": {
+      "jane-2026-12-10": {
+        "name": "Jane",
+        "date": "2026-12-10",
+        "ratings": {
+          "the-wash": 5,
+          "golden-hour-body-oil": 4
+        },
+        "text": "The hand wash smells incredible. The body oil sinks right in, a little strong for me at night."
+      }
+    },
+    "the-wash": [
+      {
+        "review": "jane-2026-12-10",
+        "excerpt": "The hand wash smells incredible."
+      }
+    ],
+    "golden-hour-body-oil": [
+      {
+        "review": "jane-2026-12-10",
+        "excerpt": "The body oil sinks right in, a little strong for me at night."
+      }
+    ]
+  },
+  "_reviews": {},
   "ranch-water-body-room-fragrance": [
     {
       "name": "Shanti",
