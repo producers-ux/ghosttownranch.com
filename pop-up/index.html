@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ghost Town Ranch | Pop-up</title>
-<meta name="description" content="The Ghost Town Ranch pop-up: a traveling Frontier Modern apothecary, with room for a select few guest brands and creators.">
+<meta name="description" content="The Ghost Town Ranch pop-up: a traveling Frontier Modern apothecary, that sets up in a select few spaces.">
 <meta name="robots" content="noindex, nofollow">
 <style>
   /* PP Eiko is a licensed font and is not bundled here.
@@ -157,7 +157,7 @@
   <div class="wrap">
     <section>
       <h2>The idea</h2>
-      <p>Picture a farmstand that went to design school. Black boxes, clean lines, and a canopy of dried olive branches overhead. We skip beige. The full Ghost Town Ranch collection, plus a handful of guest brands and creators we pick by hand.</p>
+      <p>Picture a farmstand that went to design school. Black boxes, clean lines, and a canopy of dried olive branches overhead. We skip beige. The full Ghost Town Ranch collection, and only ours.</p>
       <p>It sets up where the right people already are. A gallery, a hotel lobby, a shop floor, a launch. Then it packs down and moves on.</p>
       <p>We have a hunch that people want something different.</p>
     </section>
@@ -176,16 +176,15 @@
         <li><span class="k">The set</span><span class="leader" aria-hidden="true"></span><span class="v">Black boxes and dried olive branches</span></li>
         <li><span class="k">Footprint</span><span class="leader" aria-hidden="true"></span><span class="v">A single table up to a full room</span></li>
         <li><span class="k">How long</span><span class="leader" aria-hidden="true"></span><span class="v">A day, a weekend, or a few weeks</span></li>
-        <li><span class="k">Next stop</span><span class="leader" aria-hidden="true"></span><span class="v"><a href="https://instagram.com/ghosttownranch">@ghosttownranch</a></span></li>
+        <li><span class="k">Where to find it</span><span class="leader" aria-hidden="true"></span><span class="v">Each new stop is posted on <a href="https://instagram.com/ghosttownranch">Instagram</a></span></li>
       </ul>
     </section>
 
     <section>
       <h2>Ways to be in the room</h2>
-      <p>The stand is open to a short list of spaces, brands and creators. Pick the way that fits.</p>
+      <p>We bring the stand to a short list of spaces. Pick the way that fits.</p>
       <ul class="board">
         <li><span class="k">Host the stand</span><span class="leader" aria-hidden="true"></span><span class="v">Your space, our set, for a day or a few weeks</span></li>
-        <li><span class="k">Share the table</span><span class="leader" aria-hidden="true"></span><span class="v">A spot on the stand for a guest brand or creator</span></li>
         <li><span class="k">Event</span><span class="leader" aria-hidden="true"></span><span class="v">An evening around the stand: a launch, a dinner, a screening</span></li>
         <li><span class="k">Collaboration</span><span class="leader" aria-hidden="true"></span><span class="v">Something made together for your room</span></li>
       </ul>
@@ -194,18 +193,18 @@
     <section>
       <h2>Who we have in mind</h2>
       <ul class="looks">
-        <li>New work. No vintage, no resale.</li>
-        <li>A point of view you can say in one sentence.</li>
-        <li>Galleries, shops, hospitality groups, makers, brands, artists, and filmmakers, along with experiential concepts and events.</li>
+        <li>Galleries, shops, hotels and studios with a point of view.</li>
+        <li>Launches, dinners, screenings and other evenings worth showing up for.</li>
+        <li>A room you can describe in one sentence.</li>
       </ul>
     </section>
 
     <section>
       <h2>How it could work</h2>
       <ul class="board">
-        <li><span class="k">Space</span><span class="leader" aria-hidden="true"></span><span class="v">Yours, or one we find together</span></li>
-        <li><span class="k">Sales</span><span class="leader" aria-hidden="true"></span><span class="v">Each brand runs its own</span></li>
-        <li><span class="k">Insurance</span><span class="leader" aria-hidden="true"></span><span class="v">Each brand carries its own</span></li>
+        <li><span class="k">Space</span><span class="leader" aria-hidden="true"></span><span class="v">Yours</span></li>
+        <li><span class="k">Sales</span><span class="leader" aria-hidden="true"></span><span class="v">We run our own</span></li>
+        <li><span class="k">Insurance</span><span class="leader" aria-hidden="true"></span><span class="v">We carry our own</span></li>
         <li><span class="k">Fee</span><span class="leader" aria-hidden="true"></span><span class="v">Shared once we hear from you</span></li>
         <li><span class="k">Photography</span><span class="leader" aria-hidden="true"></span><span class="v">We shoot the stand. You are credited.</span></li>
       </ul>
@@ -231,8 +230,8 @@
         </div>
 
         <div class="field">
-          <label for="studio">Brand, studio or space</label>
-          <input type="text" id="studio" name="brand_studio_or_space" required>
+          <label for="studio">Your space or company</label>
+          <input type="text" id="studio" name="space_or_company" required>
         </div>
 
         <div class="field">
@@ -251,7 +250,6 @@
           <select id="way" name="way_to_be_in_the_room">
             <option value="">Choose one</option>
             <option>Host the stand</option>
-            <option>Share the table</option>
             <option>Event</option>
             <option>Collaboration</option>
             <option>Not sure yet</option>
@@ -278,12 +276,12 @@
 
         <div class="field">
           <label for="about">Tell us about it</label>
-          <span class="hint">The space, the work, or the idea, and why it belongs with the stand.</span>
+          <span class="hint">The space, the idea, and why it fits the stand.</span>
           <textarea id="about" name="about" required></textarea>
         </div>
 
         <div class="field">
-          <label for="link">Lookbook, line sheet, or portfolio link</label>
+          <label for="link">Photos of the space, or a link</label>
           <input type="url" id="link" name="link" placeholder="https://">
         </div>
 
@@ -327,7 +325,7 @@
   function mailtoFallback(data) {
     var lines = [];
     data.forEach(function (v, k) { if (v && k !== "_gotcha") lines.push(k.replace(/_/g, " ") + ": " + v); });
-    var subject = "Ghost Town Ranch pop-up: " + (data.get("brand_studio_or_space") || "");
+    var subject = "Ghost Town Ranch pop-up: " + (data.get("space_or_company") || "");
     window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(lines.join("\n"));
     say("Your email app should open. Hit send and we will take it from there.", false);
