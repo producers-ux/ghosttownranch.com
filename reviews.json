@@ -32,7 +32,22 @@
       }
     ]
   },
-  "_reviews": {},
+  "_reviews": {
+    "jenn-2026-12-08": {
+      "name": "Jenn",
+      "date": "2026-12-08",
+      "ratings": {
+        "the-wash": 5,
+        "hand-cream-citrus-pink-pepper": 3,
+        "golden-hour-body-oil": 5,
+        "outlaws-reserve-2-in-1-hair-skin-rinse": 3,
+        "still-air-rosemary-mint-deodorant": 5,
+        "rose-cut-daily-facial-wash": 5,
+        "the-grade-peptide-anti-aging-serum": 4
+      },
+      "text": "Robust product offering. Scents range from uplifting to sublime. The iconic branding drew me in and each product delivered across the board. I love the everyday quite luxury this line embodies...score!"
+    }
+  },
   "ranch-water-body-room-fragrance": [
     {
       "name": "Shanti",
@@ -43,10 +58,33 @@
   ],
   "the-wash": [
     {
+      "review": "jenn-2026-12-08"
+    },
+    {
       "name": "Carol",
       "rating": 5,
       "date": "2026-12-01",
       "text": "I'm addicted to the Ginger & Smoky Cardamom hand wash! The scent is warm and smoky, and follows me around after using it. On my third or fourth bottle!"
+    }
+  ],
+  "golden-hour-body-oil": [
+    {
+      "review": "jenn-2026-12-08"
+    }
+  ],
+  "still-air-rosemary-mint-deodorant": [
+    {
+      "review": "jenn-2026-12-08"
+    }
+  ],
+  "rose-cut-daily-facial-wash": [
+    {
+      "review": "jenn-2026-12-08"
+    }
+  ],
+  "the-grade-peptide-anti-aging-serum": [
+    {
+      "review": "jenn-2026-12-08"
     }
   ]
 }
