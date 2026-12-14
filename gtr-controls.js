@@ -59,7 +59,6 @@
     { t: "Saddlebag", c: "Day Ride + the small stuff", u: "/saddlebag/", k: "saddlebag day ride bag makeup lip liner lip butter blotting papers small tools online only" },
     { t: "Lip Butter", c: "Pure Butter  ·  $28", u: "/products/gtr-lip-butter", k: "gtr lip butter pure butter lip balm lips tube boxed shea murumuru hyaluronic gloss" },
     { t: "Touch-up Blotting Papers", c: "Makeup Accessory  ·  $18", u: "/products/gtr-touch-up-blotting-paper", k: "touch-up blotting papers blotting paper oil shine face makeup accessories" },
-    { t: "The Face Bundle", c: "Makeup as Skincare  ·  $186", u: "/products/the-face-bundle", k: "the face bundle makeup as skincare make-up" },
     { t: "Silk Skin Hand Cream", c: "Two Scents  ·  $46", u: "/products/hand-cream-citrus-pink-pepper", k: "hand cream silk skin citrus pink pepper mesquite amber leather two scents spices sandalwood body-care wash house" },
     { t: "Day Ride", c: "Padded Zipper Bag, Black + White  ·  $30", u: "/products/day-ride-bag", k: "day ride padded zipper bag black white pouch case travel carry accessories goods" },
     { t: "Trail Light", c: "Travel Soy Candle, with Lid  ·  $28", u: "/products/trail-light-travel-soy-candle", k: "trail light travel soy candle lid small portable scent home" },
@@ -91,7 +90,18 @@
     { t: "The Plunge", c: "Bath Bomb, Single or Set of 3  ·  from $16", u: "/products/the-plunge-salt-moon-bath-bomb-set-of-3", k: "the plunge bath bomb bombs set of 3 three salt moon windbreak cedarwood bitter orange sea salt eucalyptus wild mint single bath soak tub wash house pre-order" },
     { t: "The Soak", c: "Bath Salt, Lights Out  ·  $38", u: "/products/the-soak-lights-out", k: "the soak lights out bath salt salts soak tub mineral magnesium epsom sea salt lavender lavandin cornflower eucalyptus relax relaxation wind down wash house" },
     { t: "The Wash", c: "Hand Wash, four scents  ·  $44", u: "/products/the-wash/", k: "the wash hand wash hydrating soap body amber vanilla cold-pressed grapefruit ginger smoky cardamom cold mint cedar vegan" },
-    { t: "Trail's End Leave-In Conditioner", c: "Hair Care  ·  $43", u: "/products/trails-end-leave-in-hair-conditioner", k: "trail end keratin hair mist care adds shine all skin types softening hair-care lack of glow volume shoppe-object transparent leave in" }
+    { t: "Trail's End Leave-In Conditioner", c: "Hair Care  ·  $43", u: "/products/trails-end-leave-in-hair-conditioner", k: "trail end keratin hair mist care adds shine all skin types softening hair-care lack of glow volume shoppe-object transparent leave in" },
+    { t: "Washstand", c: "Hand Care Gift Box  ·  $78", u: "/products/body-care-gift-box-1", k: "washstand hand care gift box set the wash silk skin hand cream hand wash sink gift boxed ecocert cosmos" },
+    { t: "High Meadow", c: "Hair Care Gift Box  ·  $84", u: "/products/high-meadow-hair-care-gift-box", k: "high meadow hair care gift box set tall grass shampoo rosemary mint revive scalp oil gift boxed ecocert cosmos" },
+    { t: "Sunup", c: "Face Care Gift Box  ·  $185", u: "/products/sunup-face-care-gift-box", k: "sunup face care gift box set rose cut the grade the hold morning routine skincare gift boxed ecocert cosmos" },
+    { t: "Tall Grass Duo", c: "Shampoo + Conditioner  ·  $76", u: "/products/tall-grass-duo-shampoo-conditioner", k: "tall grass duo shampoo conditioner set bundle hair care smoky green vetiver ecocert cosmos" },
+    { t: "The Face Set", c: "Five-Step Face Set  ·  $254", u: "/products/the-face-set", k: "the face set skincare set bundle rose cut the grade desert glow mojave reset routine gift ecocert cosmos" },
+    { t: "The Wash House Set", c: "Hand, Body + Bath Set  ·  $142", u: "/products/the-wash-house-set", k: "the wash house set bundle hand wash hand cream golden hour body oil bath gift ecocert cosmos" },
+    { t: "Ranch Scent Set", c: "Ranch Water + The Still  ·  $140", u: "/products/ranch-scent-set", k: "ranch scent set ranch water the still reed diffuser home fragrance room spray body mist gift bundle" },
+    { t: "GTR Bull Cap", c: "Stone  ·  $38", u: "/products/copy-of-night-desk-ghost-town-usa-dad-cap", k: "gtr bull cap stone hat dad cap ball cap baseball cap embroidered merch dry goods" },
+    { t: "GTR Bull Tee", c: "Ivory  ·  $48", u: "/products/gtr-bull-horn-graphic-t-shirt", k: "gtr bull tee ivory t-shirt tshirt shirt graphic tee merch dry goods" },
+    { t: "Horn Shoehorn Keyring", c: "Hornworks, Coming Soon  ·  $28", u: "/products/horn-shoehorn-keyring", k: "horn shoehorn keyring key ring shoe horn hornworks abbeyhorn oxhorn bespoke dry goods coming soon" },
+    { t: "Jane", c: "Elisa Johnson Eyewear  ·  $145", u: "/products/elisa-johnson-jane-gold-metal-amber-lens", k: "jane elisa johnson eyewear sunglasses shades glasses tortoise amber lens blue olive guest ranch" }
   ];
 
   // ── HELPERS ───────────────────────────────────────────────────────────────
