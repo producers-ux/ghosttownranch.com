@@ -1822,6 +1822,11 @@ function renderProduct(product) {
   const lowTags = tags.map(t => String(t).toLowerCase().trim());
   const GOODS_HANDLES = ['gtr-precision-tweezers', 'day-ride-bag', 'gtr-unisex-tee-in-black-or-bone', 'gtr-unisex-sweatshirt-in-black-french-navy-white', 'gtr-garment-dyed-long-sleeve-tee', 'sustainable-sink-tray', 'trail-light-travel-soy-candle', 'the-monument-candle', 'the-monument-ltd-edition-mega-4-wick-coconut-soy-candle-55oz', 'the-slow-hand-poured-colored-wax-candle-ltd-001'];
   const isGoods = lowTags.some(t => ['tools', 'dry-goods', 'apparel', 'goods'].includes(t)) || /^horn-/.test(handle) || GOODS_HANDLES.includes(handle);
+  // Badges that match what the Shopify listing says, in place of the line-wide formula badges.
+  const LISTED_BADGES = {
+    'solid-fragrance': ['Vegan', 'Made in North America'],
+    'bronzer': ['Vegan', 'Talc-Free · Paraben-Free', 'Made in North America']
+  };
   if (product._territories) {
     // Territories prints: art, not a formula. No badges.
   } else if (makerName(product)) {
@@ -1829,6 +1834,8 @@ function renderProduct(product) {
   } else if (isGoods) {
     // Our own tools and dry goods: no formula badges
     if (/^horn-/.test(handle)) certs.push('Handmade in England');
+  } else if (LISTED_BADGES[handle]) {
+    certs.push(...LISTED_BADGES[handle]);
   } else if (NA_MADE_HANDLES.includes(handle)) {
     certs.push('Made in North America');
   } else {
@@ -1915,6 +1922,7 @@ function isVegan(product) {
 // Home fragrance — candles, diffusers, Ranch Water mist. Hand-blended and
 // poured in the USA, so these carry a "Made in USA" claim.
 function isHomeFragrance(product) {
+  if (product.handle === 'solid-fragrance') return false; // body balm, two scents of its own, made in North America
   const type = (product.productType || '').toLowerCase();
   const title = (product.title || '').toLowerCase();
   const isFragranceSpray = title.includes('ranch water') ||
@@ -1938,7 +1946,7 @@ function buildSpecs(product, variants, ingredientsHtml) {
   const wrap = document.getElementById('specs-wrap');
   const type = (product.productType || '').toLowerCase();
   const title = (product.title || '').toLowerCase();
-  const isFragranceSpray = title.includes('ranch water') || (type.includes('fragrance') && !type.includes('skin') && !type.includes('hair'));
+  const isFragranceSpray = title.includes('ranch water') || (product.handle !== 'solid-fragrance' && type.includes('fragrance') && !type.includes('skin') && !type.includes('hair'));
   const isHomeFrag = isHomeFragrance(product);
 
   const specs = [];
@@ -1962,6 +1970,8 @@ function buildSpecs(product, variants, ingredientsHtml) {
   let formulaLines = false;
   // Gift sets: their own Details lines (certification, badges, value).
   const SET_DETAILS = {
+    'solid-fragrance': ['Pocket tin, solid balm', 'Two scents: Cedar Tobacco and Speakeasy', 'Vegan', 'Made in North America'],
+    'bronzer': ['Pressed powder, two shades: Adobe and Mesquite', 'Vegan · Talc-Free · Paraben-Free', 'Recyclable compact in a black box', 'Made in North America'],
     'sunup-face-care-gift-box': ['COSMOS NATURAL certified by ECOCERT', 'Vegan · Cruelty-Free · No Dyes · No Parabens · No Phthalates', 'Gift boxed and ready to give', '$208 if bought separately'],
     'body-care-gift-box-1': ['COSMOS NATURAL certified by ECOCERT', 'Vegan · Cruelty-Free · No Dyes · No Parabens · No Phthalates', 'Recyclable bottles, gift boxed and ready to give', '$90 if bought separately'],
     'high-meadow-hair-care-gift-box': ['COSMOS certified by ECOCERT: Tall Grass Natural, Revive Organic', 'Vegan · Cruelty-Free · No Dyes · No Parabens · No Phthalates', 'Recyclable bottles, gift boxed and ready to give', '$95 if bought separately']
