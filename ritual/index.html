@@ -303,7 +303,7 @@
     .product-grid {
       padding: 0 48px 96px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 0;
     }
     .ritual-product {
@@ -313,8 +313,8 @@
       flex-direction: column;
     }
     .ritual-product:last-child { border-right: none; }
-    .ritual-product:nth-child(4n) { border-right: none; }
-    .ritual-product:nth-child(n+5) { border-top: 1px solid var(--dust); }
+    .ritual-product:nth-child(3n) { border-right: none; }
+    .ritual-product:nth-child(n+4) { border-top: 1px solid var(--dust); }
 
     .product-img-wrap {
       position: relative;
@@ -757,7 +757,9 @@
       .product-grid { grid-template-columns: repeat(2, 1fr); padding: 0 24px 64px; }
       .ritual-product { border-right: none; padding-right: 0; border-bottom: 1px solid var(--dust); }
       .ritual-product:nth-child(odd) { border-right: 1px solid var(--dust); padding-right: 16px; }
-      .ritual-product:nth-child(n+5) { border-top: none; }
+      .ritual-product:nth-child(n+4) { border-top: none; }
+      .ritual-product:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: none; padding-right: 0; }
+      .ritual-product:last-child:nth-child(odd) .product-img-wrap { padding-bottom: 60%; }
       .featured-strip { grid-template-columns: 1fr; gap: 40px; padding: 64px 24px; }
       .featured-img-wrap { max-width: 360px; margin: 0 auto; }
       .scent-section { padding: 32px 24px 56px; }
@@ -918,7 +920,7 @@
       <div class="section-label">Fragrance + Home</div>
       <h2 class="section-title">All of it.</h2>
     </div>
-    <span class="section-count">Eight products</span>
+    <span class="section-count">Nine products</span>
   </div>
 
   <div class="product-grid">
@@ -936,6 +938,21 @@
         <span class="product-size">100ml · Six scents</span>
       </div>
       <a class="btn-cta btn-view-product" href="https://ghosttownranch.com/products/ranch-water-body-room-fragrance">View Full Product →</a>
+    </article>
+
+    <!-- Solid Scent Balm -->
+    <article class="ritual-product" data-scents="">
+      <div class="product-img-wrap" onclick="location.href='https://ghosttownranch.com/products/solid-fragrance'" style="cursor:pointer">
+        <img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/scentbalm.png?v=1797468868&amp;width=1200" alt="Solid Scent Balm in a pocket tin">
+      </div>
+      <div class="product-cat">Fragrance · Body</div>
+      <h2 class="product-name">Solid Scent Balm<br>Pocket Fragrance</h2>
+      <p class="product-desc">Scent you can carry. Warm a little on a fingertip and press it on the wrists, the neck or behind the ears. It sits close to the skin and never gets loud. Two scents of its own: Cedar Tobacco and Speakeasy.</p>
+      <div class="product-footer-row">
+        <span class="product-price">$34</span>
+        <span class="product-size">Pocket tin · Two scents</span>
+      </div>
+      <a class="btn-cta btn-view-product" href="https://ghosttownranch.com/products/solid-fragrance">View Full Product →</a>
     </article>
 
     <!-- Trail Light -->

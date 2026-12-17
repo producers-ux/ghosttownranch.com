@@ -195,6 +195,8 @@
   .sb-bar .tier{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; opacity:.75; margin-top:4px; }
   .sb-bar button{ background:var(--parchment); color:var(--ink); border:0; font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 22px; cursor:pointer; }
   .sb-bar button:disabled{ opacity:.45; cursor:default; }
+  /* Six in Lip + Touch-Up: three across on desktop so the rows fill */
+  @media (min-width:981px){ .sb-grid{ grid-template-columns:repeat(12,1fr); } .sb-item{ grid-column:span 3; } .sb-item.sb-third{ grid-column:span 4; } }
   @media (max-width:980px){ .sb-grid{ grid-template-columns:repeat(3,1fr); } .sb-presets{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:640px){ .sb-presets{ grid-template-columns:1fr; gap:12px; } .sb-grid{ grid-template-columns:repeat(2,1fr); gap:28px 16px; } .sb-bar{ padding:14px 16px; } }
 </style>
@@ -253,7 +255,9 @@
       { g: 'Lip + Touch-Up', h: 'lip-liner', name: 'Lip Liner', sub: 'Lip Pencil', label: 'Shade' },
       { g: 'Lip + Touch-Up', h: 'matte-lip-stain', name: 'Matte Lip Stain', sub: 'Three Shades' },
       { g: 'Lip + Touch-Up', h: 'gtr-lip-butter', name: 'Lip Butter', sub: 'Pure Butter' },
-      { g: 'Lip + Touch-Up', h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' }
+      { g: 'Lip + Touch-Up', h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' },
+      { g: 'Lip + Touch-Up', h: 'bronzer', name: 'Badlands', sub: 'Pressed Bronzer', label: 'Shade' },
+      { g: 'Lip + Touch-Up', h: 'solid-fragrance', name: 'Solid Scent Balm', sub: 'Pocket Fragrance', label: 'Scent' }
     ];
     var grid = document.getElementById('sb-grid'), sumEl = document.getElementById('sb-sum'), tierEl = document.getElementById('sb-tier'), addBtn = document.getElementById('sb-add');
     var D = {}, picked = {};
@@ -275,7 +279,7 @@
       ITEMS.forEach(function (it) {
         var vs = avail(it.h); if (!vs.length) return;
         if (it.g !== lastG) { lastG = it.g; var hd = document.createElement('div'); hd.className = 'sb-group'; hd.textContent = it.g; grid.appendChild(hd); }
-        var p = D[it.h], el = document.createElement('div'); el.className = 'sb-item'; el.dataset.h = it.h;
+        var p = D[it.h], el = document.createElement('div'); el.className = 'sb-item' + (it.g === 'Lip + Touch-Up' ? ' sb-third' : ''); el.dataset.h = it.h;
         var img = (p.featuredImage && p.featuredImage.url) || (vs[0].image && vs[0].image.url) || '';
         var sel = vs.length > 1 ? '<select aria-label="' + it.name + ' ' + (it.label || 'option').toLowerCase() + '">' + vs.map(function (v) { return '<option value="' + v.id + '">' + vname(v.title) + '</option>'; }).join('') + '</select>' : '';
         el.innerHTML = '<div class="pcard-img"><img src="' + (img ? img + (img.indexOf('?') < 0 ? '?' : '&') + 'width=700' : '') + '" alt="' + it.name + '" loading="lazy"><span class="sb-check" aria-hidden="true"></span></div>' +
