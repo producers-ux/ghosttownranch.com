@@ -1155,7 +1155,7 @@ const COMING_SOON_HANDLES = ['still-air-natural-deodorant', 'the-wash-house', 'l
 const LIP_BUTTER_HANDLE = 'lip-butter';
 const LIP_BUTTER_HANDLES = [LIP_BUTTER_HANDLE, 'gtr-lip-butter'];
 const PLUNGE_HANDLE = 'the-plunge-salt-moon-bath-bomb-set-of-3';
-const PREORDER_HANDLES = [...LIP_BUTTER_HANDLES, PLUNGE_HANDLE];
+const PREORDER_HANDLES = [PLUNGE_HANDLE]; // Lip Butter came off pre-order Dec 17, 2026 (in stock at Blanka)
 // Made in North America and the formula includes color additives, so the EU-formulated,
 // vegan and "no dyes" claims that the rest of the line carries must not show on these.
 const NA_MADE_HANDLES = LIP_BUTTER_HANDLES;
@@ -1824,6 +1824,7 @@ function renderProduct(product) {
   const isGoods = lowTags.some(t => ['tools', 'dry-goods', 'apparel', 'goods'].includes(t)) || /^horn-/.test(handle) || GOODS_HANDLES.includes(handle);
   // Badges that match what the Shopify listing says, in place of the line-wide formula badges.
   const LISTED_BADGES = {
+    'nourish-hand-cream': ['Cruelty-Free · Paraben-Free', 'Made in North America'],
     'solid-fragrance': ['Vegan', 'Made in North America'],
     'bronzer': ['Vegan', 'Talc-Free · Paraben-Free', 'Made in North America']
   };
@@ -1970,6 +1971,7 @@ function buildSpecs(product, variants, ingredientsHtml) {
   let formulaLines = false;
   // Gift sets: their own Details lines (certification, badges, value).
   const SET_DETAILS = {
+    'nourish-hand-cream': ['4 fl oz / 120 mL', 'Cruelty-Free · Paraben-Free', 'Recyclable tube and box', 'Made in North America'],
     'solid-fragrance': ['Pocket tin, solid balm', 'Two scents: Cedar Tobacco and Speakeasy', 'Vegan', 'Made in North America'],
     'bronzer': ['Pressed powder, two shades: Adobe and Mesquite', 'Vegan · Talc-Free · Paraben-Free', 'Recyclable compact in a black box', 'Made in North America'],
     'sunup-face-care-gift-box': ['COSMOS NATURAL certified by ECOCERT', 'Vegan · Cruelty-Free · No Dyes · No Parabens · No Phthalates', 'Gift boxed and ready to give', '$208 if bought separately'],
