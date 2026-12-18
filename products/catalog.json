@@ -304,30 +304,6 @@
   ]
  },
  {
-  "handle": "the-kiss-lip-mask-7-pcs",
-  "title": "THE KISS, Lip Mask, 7 pcs",
-  "vendor": "Ghost Town Ranch",
-  "tags": [
-   "All skin types (Skin type)",
-   "Allergen Label Free (Claims)",
-   "Aloe Juice (Active ingredients)",
-   "Anti-age (Concern)",
-   "carry-on",
-   "Dermatologically tested (Claims)",
-   "face-care",
-   "Firming",
-   "Fragrance Free (Claims)",
-   "Gluten Free (Claims)",
-   "Hyaluronic Acid (Active ingredients)",
-   "Hydrating",
-   "Niacinamide (B3) (Active ingredients)",
-   "Nut Free (Claims)",
-   "Panthenol (Active ingredients)",
-   "Refreshing",
-   "White (Packaging color)"
-  ]
- },
- {
   "handle": "day-ride-bag",
   "title": "Day Ride, Padded Zipper Bag",
   "vendor": "Ghost Town Ranch",
@@ -1335,11 +1311,52 @@
   ]
  },
  {
+  "handle": "solid-fragrance",
+  "title": "Solid Scent Balm",
+  "vendor": "Ghost Town Ranch",
+  "tags": [
+   "carry-on"
+  ]
+ },
+ {
+  "handle": "bronzer",
+  "title": "Badlands, Bronzer",
+  "vendor": "Ghost Town Ranch",
+  "tags": [
+   "carry-on",
+   "makeup"
+  ]
+ },
+ {
   "handle": "nourish-hand-cream",
   "title": "Nourish, Avocado + Jojoba Hand Treatment",
   "vendor": "Ghost Town Ranch",
   "tags": [
    "day-ride"
+  ]
+ },
+ {
+  "handle": "watering-hole-hydrogel-lip-mask",
+  "title": "Watering Hole, Hydrogel Lip Mask",
+  "vendor": "Ghost Town Ranch",
+  "tags": [
+   "carry-on",
+   "Creator / Influencer (Business type)",
+   "Dehydrated skin (Concern)",
+   "Dermatologically tested (Claims)",
+   "Dry (Skin type)",
+   "Ecommerce (Business type)",
+   "face-care",
+   "Hospitality (Business type)",
+   "Hyaluronic Acid (Active ingredients)",
+   "Hydrating",
+   "Makeup artist (Salon Types)",
+   "Normal (Skin type)",
+   "Panthenol (Active ingredients)",
+   "Patches (Type)",
+   "Plumping",
+   "Salon / Spa (Business type)",
+   "Vegan (Claims)"
   ]
  }
 ]
