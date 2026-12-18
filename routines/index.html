@@ -77,7 +77,7 @@
           { "@type": "HowToStep", "position": 3, "name": "Treat", "text": "The Grade Peptide Serum — peptides work overnight. Acetyl Hexapeptide-8 and Palmitoyl Tripeptide-1. Press in with fingertips." },
           { "@type": "HowToStep", "position": 4, "name": "Eye", "text": "Gold Rush Hydrogel Eye Mask: niacinamide and hyaluronic acid hydrate the under-eye before bed." },
           { "@type": "HowToStep", "position": 5, "name": "Restore", "text": "Dusk Till Dawn Hydration Gel — Sodium PCA draws moisture from air overnight. Sage and white tea calm. No residue. COSMOS Natural certified." },
-          { "@type": "HowToStep", "position": 6, "name": "Seal", "text": "Lip Butter: shea and murumuru butters in a tube. Apply to lips last thing before bed." }
+          { "@type": "HowToStep", "position": 6, "name": "Lip", "text": "Watering Hole Hydrogel Lip Mask: hyaluronic acid, panthenol and glycerin. Leave on clean, dry lips for 15 minutes, then pat in the rest." }
         ]
       }
     ]
@@ -136,6 +136,18 @@
     .soon-badge-below{ position:static; display:block; margin-top:6px; text-shadow:none; }
     .soon .pcard-img{ opacity:0.82; }
     .soon-text{ color:var(--army); }
+    .sb-band{ background:var(--ink); color:var(--parchment); margin:64px 0 8px; }
+    .sb-band-in{ display:grid; grid-template-columns:1fr 1fr; align-items:stretch; text-decoration:none; color:inherit; }
+    .sb-media{ position:relative; min-height:460px; overflow:hidden; }
+    .sb-media img{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:50% 58%; transition:transform .6s ease; }
+    .sb-band-in:hover .sb-media img{ transform:scale(1.03); }
+    .sb-copy{ display:flex; flex-direction:column; justify-content:center; padding:56px clamp(32px,6vw,96px); }
+    .sb-eyebrow{ font-family:var(--sans); font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:#E2E4E0; opacity:.75; }
+    .sb-title{ font-family:var(--serif); font-weight:400; font-size:clamp(32px,3.6vw,52px); line-height:1.04; margin:18px 0 0; }
+    .sb-note{ font-family:var(--sans); font-size:14px; line-height:1.7; letter-spacing:0.02em; color:#E2E4E0; max-width:420px; margin:20px 0 0; }
+    .sb-cta{ align-self:flex-start; margin-top:28px; font-family:var(--sans); font-size:12px; letter-spacing:0.18em; text-transform:uppercase; border:1px solid rgba(246,246,243,.6); padding:14px 22px; transition:background .2s,color .2s; }
+    .sb-band-in:hover .sb-cta{ background:var(--parchment); color:var(--ink); }
+    @media (max-width:760px){ .sb-band-in{ grid-template-columns:1fr; } .sb-media{ min-height:0; aspect-ratio:4/3; } .sb-copy{ padding:36px 24px 44px; } }
     .inline-link{ color:var(--army); text-decoration:underline; text-decoration-color:rgba(93,100,58,0.5); text-underline-offset:2px; }
     .inline-link:hover{ text-decoration-color:var(--army); }
     .soon-intro{ grid-column:1/-1; padding-top:28px; margin-top:8px; border-top:1px solid rgba(93,100,58,0.22); }
@@ -383,30 +395,31 @@
       </div>
     </section>
 
-    <section class="shop-sec" id="saddlebag">
-      <div class="sec-head">
-        <div class="gift-eyebrow" style="margin-bottom:8px">Saddlebag</div>
-        <h2 class="sec-title">Saddle<em>bag.</em></h2>
-        <p class="sec-note">The Day Ride, packed Free Range: pick three or more pieces and the Day Ride comes free. <a class="inline-link" href="/saddlebag/">See the Saddlebag &rarr;</a></p>
-      </div>
-      <div class="pgrid">
-        <a class="pcard" data-static href="/saddlebag/"><div class="pcard-img"><img src="/media/travel-road.jpg" style="object-position:50% 58%" alt="Black and white Day Ride bags on the bench seat of a vintage truck" loading="lazy"></div><div class="pcard-step">Saddlebag</div><div class="pcard-name">Free Range</div><div class="pcard-sub">Pick three or more pieces</div><div class="pcard-price">Day Ride free</div></a>
-      </div>
+    <section class="sb-band" id="saddlebag" aria-label="Saddlebag offer">
+      <a class="sb-band-in" href="/saddlebag/">
+        <div class="sb-media"><img src="/media/travel-road.jpg" alt="Black and white Day Ride bags on the bench seat of a vintage truck" loading="lazy"></div>
+        <div class="sb-copy">
+          <div class="sb-eyebrow">Saddlebag &middot; Free Range</div>
+          <h2 class="sb-title">Pick three.<br>The Day Ride&rsquo;s on us.</h2>
+          <p class="sb-note">Pack three or more Saddlebag pieces and the padded Day Ride bag comes free.</p>
+          <span class="sb-cta">Pack the Saddlebag &rarr;</span>
+        </div>
+      </a>
     </section>
 
-    <section class="shop-sec routine" id="evening" data-steps="the-shakedown-makeup-remover,rose-cut-daily-facial-wash,the-grade-peptide-anti-aging-serum,gold-rush-hydrogel-eye-mask,dusk-till-dawn-hydration-gel,gtr-lip-butter">
+    <section class="shop-sec routine" id="evening" data-steps="the-shakedown-makeup-remover,rose-cut-daily-facial-wash,the-grade-peptide-anti-aging-serum,gold-rush-hydrogel-eye-mask,dusk-till-dawn-hydration-gel,watering-hole-hydrogel-lip-mask">
       <div class="sec-head">
         <div class="gift-eyebrow" style="margin-bottom:8px">Routine 03</div>
         <h2 class="sec-title">Evening <em>Repair.</em></h2>
         <p class="sec-note">Take the day off, then let the peptides work overnight.</p>
       </div>
-      <div class="pgrid">
+      <div class="pgrid three">
         <a class="pcard" href="/products/the-shakedown-makeup-remover/" data-handle="the-shakedown-makeup-remover"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/shakedown.png?v=1793402916" alt="The Shakedown" loading="lazy"></div><div class="pcard-step">01 · Remove</div><div class="pcard-name">The Shakedown</div><div class="pcard-sub">Makeup Remover</div><div class="pcard-desc">Biphasic. Shake to combine. Dissolves everything. Chamomile calms.</div><div class="pcard-price" data-price>$42</div></a>
         <a class="pcard" href="/products/rose-cut-daily-facial-wash/" data-handle="rose-cut-daily-facial-wash"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/RoseCut-001.png?v=1793376358" alt="Rose Cut" loading="lazy"></div><div class="pcard-step">02 · Cleanse</div><div class="pcard-name">Rose Cut</div><div class="pcard-sub">Daily Facial Wash</div><div class="pcard-desc">Second cleanse. Removes residue. Lactic acid works through the rinse.</div><div class="pcard-price" data-price>$62</div></a>
-        <a class="pcard" href="/products/the-grade-peptide-anti-aging-serum/" data-handle="the-grade-peptide-anti-aging-serum"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/thegradebox.png?v=1793390037" alt="The Grade" loading="lazy"></div><div class="pcard-step">04 · Treat</div><div class="pcard-name">The Grade</div><div class="pcard-sub">Peptide Serum</div><div class="pcard-desc">Peptides need contact time. Press in. The work happens overnight.</div><div class="pcard-price" data-price>$72</div></a>
-        <a class="pcard" href="/products/gold-rush-hydrogel-eye-mask/" data-handle="gold-rush-hydrogel-eye-mask"><div class="pcard-img"><img src="https://or-cre.com/cdn/shop/files/goldrush1.png?v=1787957061&amp;width=1200" alt="Gold Rush Hydrogel Eye Mask" loading="lazy"></div><div class="pcard-step">05 · Eye</div><div class="pcard-name">Gold Rush</div><div class="pcard-sub">Hydrogel Eye Mask</div><div class="pcard-desc">Niacinamide and hyaluronic acid. Fifteen minutes under each eye before the night gel goes on.</div><div class="pcard-price" data-price>$62</div></a>
-        <a class="pcard" href="/products/dusk-till-dawn-hydration-gel/" data-handle="dusk-till-dawn-hydration-gel"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/duskwithbox.png?v=1793398352" alt="Dusk Till Dawn" loading="lazy"></div><div class="pcard-step">06 · Restore</div><div class="pcard-name">Dusk Till Dawn</div><div class="pcard-sub">Hydration Gel</div><div class="pcard-desc">Overnight gel. Sodium PCA draws moisture from air while you sleep.</div><div class="pcard-price" data-price>$60</div></a>
-        <a class="pcard" href="/products/gtr-lip-butter/" data-handle="gtr-lip-butter"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/lipbutter01.png?v=1796488944&amp;width=1200" alt="Lip Butter" loading="lazy"></div><div class="pcard-step">07 · Seal</div><div class="pcard-name">Lip Butter</div><div class="pcard-sub">Pure Butter</div><div class="pcard-desc">Shea and murumuru butters. Last thing before bed.</div><div class="pcard-price" data-price>$28</div></a>
+        <a class="pcard" href="/products/the-grade-peptide-anti-aging-serum/" data-handle="the-grade-peptide-anti-aging-serum"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/thegradebox.png?v=1793390037" alt="The Grade" loading="lazy"></div><div class="pcard-step">03 · Treat</div><div class="pcard-name">The Grade</div><div class="pcard-sub">Peptide Serum</div><div class="pcard-desc">Peptides need contact time. Press in. The work happens overnight.</div><div class="pcard-price" data-price>$72</div></a>
+        <a class="pcard" href="/products/gold-rush-hydrogel-eye-mask/" data-handle="gold-rush-hydrogel-eye-mask"><div class="pcard-img"><img src="https://or-cre.com/cdn/shop/files/goldrush1.png?v=1787957061&amp;width=1200" alt="Gold Rush Hydrogel Eye Mask" loading="lazy"></div><div class="pcard-step">04 · Eye</div><div class="pcard-name">Gold Rush</div><div class="pcard-sub">Hydrogel Eye Mask</div><div class="pcard-desc">Niacinamide and hyaluronic acid. Fifteen minutes under each eye before the night gel goes on.</div><div class="pcard-price" data-price>$62</div></a>
+        <a class="pcard" href="/products/dusk-till-dawn-hydration-gel/" data-handle="dusk-till-dawn-hydration-gel"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/duskwithbox.png?v=1793398352" alt="Dusk Till Dawn" loading="lazy"></div><div class="pcard-step">05 · Restore</div><div class="pcard-name">Dusk Till Dawn</div><div class="pcard-sub">Hydration Gel</div><div class="pcard-desc">Overnight gel. Sodium PCA draws moisture from air while you sleep.</div><div class="pcard-price" data-price>$60</div></a>
+        <a class="pcard" href="/products/watering-hole-hydrogel-lip-mask/" data-handle="watering-hole-hydrogel-lip-mask"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/HbMXnuaRzwxrVsAiGstChdOiMleA8PI0.jpg?v=1797600604&amp;width=1200" alt="Watering Hole" loading="lazy"></div><div class="pcard-step">06 · Lip</div><div class="pcard-name">Watering Hole</div><div class="pcard-sub">Hydrogel Lip Mask</div><div class="pcard-desc">Hyaluronic hydrogel. Fifteen minutes on, then pat in the rest.</div><div class="pcard-price" data-price>$42</div></a>
       </div>
       <div class="rt-foot"><span class="rt-total">6 steps</span><span class="rt-actions"><button class="kit-add" type="button">Add the routine</button></span></div>
     </section>
@@ -417,9 +430,8 @@
         <h2 class="sec-title">And the <em>rest.</em></h2>
         <p class="sec-note">A lighter cream for easy days, the lip mask for once a week, the puff for every morning, and Sunup boxed for giving.</p>
       </div>
-      <div class="pgrid">
+      <div class="pgrid three">
         <a class="pcard" href="/products/moisturising-day-cream/" data-handle="moisturising-day-cream"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/desertdaycream1.png?v=1781992402" alt="Desert Day Cream" loading="lazy"></div><div class="pcard-step">Lighter days</div><div class="pcard-name">Desert Day Cream</div><div class="pcard-sub">Daily Moisturizer</div><div class="pcard-price" data-price>$64</div></a>
-        <a class="pcard" href="/products/watering-hole-hydrogel-lip-mask/" data-handle="watering-hole-hydrogel-lip-mask"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/HbMXnuaRzwxrVsAiGstChdOiMleA8PI0.jpg?v=1797600604&amp;width=1200" alt="Watering Hole" loading="lazy"></div><div class="pcard-step">Once a week</div><div class="pcard-name">Watering Hole</div><div class="pcard-sub">Hydrogel Lip Mask</div><div class="pcard-desc">Hyaluronic hydrogel. Panthenol + glycerin. Fifteen minutes.</div><div class="pcard-price" data-price>$42</div></a>
         <a class="pcard" href="/products/morihata-binchotan-charcoal-facial-puff/" data-handle="morihata-binchotan-charcoal-facial-puff"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/Screenshot_2026-10-23_161549.png?v=1792797826&amp;width=900" alt="Charcoal Facial Puff" loading="lazy"></div><div class="pcard-step">Every morning</div><div class="pcard-name">Charcoal Facial Puff</div><div class="pcard-sub">Morihata · Guest Ranch</div><div class="pcard-desc">Binchotan and konjac. With Rose Cut, every morning.</div><div class="pcard-price" data-price>$18</div></a>
         <a class="pcard" href="/products/sunup-face-care-gift-box/" data-handle="sunup-face-care-gift-box"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/sunupboxset.png?v=1795119828" alt="Sunup face gift box" loading="lazy"></div><div class="pcard-step">Gift box</div><div class="pcard-name">Sunup</div><div class="pcard-sub">Rose Cut, The Grade + The Hold</div><div class="pcard-price" data-price>$185</div></a>
       </div>
