@@ -9,6 +9,7 @@
   "/products/gtr-bull-icon-unisex-sleeveless-tee-in-black/": "/products/gtr-unisex-tee-in-black-or-bone/",
   "/products/gtr-black-trucker-hat/": "/shop/",
   "/products/apothecary-cedar-and-vanilla-candle/": "/ritual/",
+  "/products/the-kiss-lip-mask-7-pcs/": "/products/watering-hole-hydrogel-lip-mask/",
   "/body-cream/": "/products/all-over-body-cream/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=body-cream",
   "/all-told/": "/products/gold-rush-hydrogel-eye-mask/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=all-told",
   "/beard-butter/": "/products/gtr-beard-butter/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=beard-butter",
@@ -42,7 +43,7 @@
   "/stock-tank/": "/hair/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=stock-tank",
   "/the-grade/": "/products/the-grade-peptide-anti-aging-serum/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=the-grade",
   "/the-hold/": "/products/the-hold-anti-age-day-cream1/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=the-hold",
-  "/the-kiss/": "/products/the-kiss-lip-mask-7-pcs/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=the-kiss",
+  "/the-kiss/": "/products/watering-hole-hydrogel-lip-mask/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=the-kiss",
   "/lookout-boom-town/": "/products/gold-rush-hydrogel-eye-mask/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=lookout-boom-town",
   "/lookout-gold-rush/": "/products/gold-rush-hydrogel-eye-mask/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=lookout-gold-rush",
   "/monument-dusk/": "/products/the-monument-candle/?variant=51730077057320&utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=monument-dusk",
@@ -110,5 +111,6 @@
   "/products/vintage-canning-jar/": "/guest-ranch/",
   "/products/still-air-lavender-lemon-deodorant/": "/products/still-air-rosemary-mint-deodorant/",
   "/products/filt-black-cotton-shopper-medium-220blkme/": "/dry-goods/",
-  "/products/dry-spell-hand-cream/": "/products/nourish-hand-cream/"
+  "/products/dry-spell-hand-cream/": "/products/nourish-hand-cream/",
+  "/watering-hole/": "/products/watering-hole-hydrogel-lip-mask/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=watering-hole"
 }

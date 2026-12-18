@@ -93,9 +93,9 @@ window.GTR_KITS = [
     "from": "gtr"
    },
    {
-    "h": "the-kiss-lip-mask-7-pcs",
-    "name": "The Kiss",
-    "sub": "Lip mask, 7 pieces",
+    "h": "watering-hole-hydrogel-lip-mask",
+    "name": "Watering Hole",
+    "sub": "Lip mask, 7 masks",
     "p": "",
     "from": "gtr"
    },

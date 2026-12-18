@@ -46,7 +46,7 @@
     { t: "Ranch Scent Set", c: "Starter set  ·  $140", u: "/ritual/#start", k: "ranch scent set starter set ranch water the still diffuser fragrance home kit bundle save" },
     { t: "Day Ride Travel Sets", c: "His or Hers  ·  from $161", u: "/travel/#start", k: "day ride travel set his hers kit carry-on travel bag dry creek still air lip butter blotting papers beard butter drawn line gift bundle" },
     { t: "Gold Rush", c: "Hydrogel Eye Mask  ·  $36", u: "/products/gold-rush-hydrogel-eye-mask", k: "gold rush hydrogel eye mask eye patches under-eye mask puffiness dark circles niacinamide hyaluronic face-care travel carry-on red-eye" },
-    { t: "The Kiss", c: "Hydrogel Lip Mask  ·  $42", u: "/products/the-kiss-lip-mask-7-pcs", k: "the kiss hyaluronic hydrogel lip mask 7 pcs lips lip care hyaluronic acid" },
+    { t: "Watering Hole", c: "Hydrogel Lip Mask  ·  $42", u: "/products/watering-hole-hydrogel-lip-mask", k: "watering hole hyaluronic hydrogel lip mask 7 masks lips lip care hyaluronic acid the kiss" },
     { t: "GTR Precision Tweezers", c: "Stainless Steel  ·  $22", u: "/products/gtr-precision-tweezers", k: "gtr precision tweezers tweezer slanted stainless steel brows brow beard grooming tools splinter room 29" },
     { t: "Beard Wash", c: "Foaming Cleanser  ·  $38", u: "/products/gtr-beard-wash", k: "gtr beard wash foaming cleanser face wash beard shampoo mens grooming shave unscented vegan wash house hair room 29" },
     { t: "Wash, Then Butter", c: "Beard Wash + Butter Set  ·  $68", u: "/products/wash-then-butter", k: "wash then butter set bundle gift beard wash beard butter grooming kit mens room 29" },
