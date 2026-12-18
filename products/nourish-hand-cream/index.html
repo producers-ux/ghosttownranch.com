@@ -2016,7 +2016,7 @@ function buildSpecs(product, variants, ingredientsHtml) {
     detailLines.push(`Made by ${guestMaker}. Part of Guest Ranch, the makers we keep company with.`);
   } else if (NA_MADE_HANDLES.includes(product.handle)) {
     detailLines.push('Net Wt. 15 g / 0.5 oz');
-    detailLines.push('Made in USA');
+    detailLines.push('Made in North America');
   } else if (!isHomeFrag && (isCosmosCertified(product) || type.includes('skin') || type.includes('body') || type.includes('hair') || type.includes('eye') || type.includes('face') || type.includes('lip') || type.includes('makeup') || type.includes('wash') || type.includes('soap') || (product.tags || []).some(t => /\bwash\b|soap/i.test(String(t))))) {
     formulaLines = true;
     detailLines.push(isVegan(product) ? 'Vegan · Cruelty-Free' : 'Cruelty-Free');
