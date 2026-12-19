@@ -113,5 +113,6 @@
   "/products/filt-black-cotton-shopper-medium-220blkme/": "/dry-goods/",
   "/products/dry-spell-hand-cream/": "/products/nourish-hand-cream/",
   "/watering-hole/": "/products/watering-hole-hydrogel-lip-mask/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=watering-hole",
-  "/the-lookout/": "/products/the-lookout-eye-booster/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=the-lookout"
+  "/the-lookout/": "/products/the-lookout-eye-serum/?utm_source=label&utm_medium=qr&utm_campaign=product_labels&utm_content=the-lookout",
+  "/products/the-lookout-eye-booster/": "/products/the-lookout-eye-serum/"
 }
