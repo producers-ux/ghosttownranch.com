@@ -1125,15 +1125,6 @@
   ]
  },
  {
-  "handle": "the-lookout-eye-booster",
-  "title": "The Lookout, Eye Booster",
-  "vendor": "Ghost Town Ranch",
-  "tags": [
-   "coming-soon",
-   "face-care"
-  ]
- },
- {
   "handle": "horn-comb",
   "title": "Beard + Pocket Comb, Bespoke Cow Horn",
   "vendor": "Ghost Town Ranch",
@@ -1357,6 +1348,31 @@
    "Plumping",
    "Salon / Spa (Business type)",
    "Vegan (Claims)"
+  ]
+ },
+ {
+  "handle": "the-lookout-eye-serum",
+  "title": "The Lookout, Eye Serum",
+  "vendor": "Ghost Town Ranch",
+  "tags": [
+   "All skin types (Skin type)",
+   "Aloe Juice (Active ingredients)",
+   "Anti-age (Concern)",
+   "carry-on",
+   "Clinic / Med spa (Salon Types)",
+   "Ecommerce (Business type)",
+   "Eye cream (Type)",
+   "Eyebrow & lash specialist (Salon Types)",
+   "face-care",
+   "Gentle retinol alternative",
+   "Hyaluronic Acid (Active ingredients)",
+   "Reduces the appearance of fine lines",
+   "Retinol Alternative (Active ingredients)",
+   "Salon / Spa (Business type)",
+   "Sodium PCA  (Active ingredients)",
+   "Under-eye fatigue (Concern)",
+   "Vitamin C (Active ingredients)",
+   "Vitamin E (Active ingredients)"
   ]
  }
 ]
