@@ -1312,40 +1312,45 @@ async function fetchTerritories(parent) {
   });
 }
 
-// Ghost Town USA caps: one page for every line. Fetches each cap and turns it into a
-// Line option on the Night Desk product (see /cap-lines.js).
+// GTR caps: one page for every line and color. Fetches each cap and turns it into a
+// Style option on the Night Desk product (see /cap-lines.js).
 async function fetchCapLines(parent) {
   const C = window.GTR_CAP_LINES;
   const q = C.lines.map((l, i) => `c${i}: product(handle: "${l.handle}") {
       title
       images(first: 6) { edges { node { url altText } } }
-      variants(first: 5) { edges { node { id title availableForSale price { amount } sellingPlanAllocations(first: 5) { edges { node { sellingPlan { id name } priceAdjustments { price { amount } } } } } } } }
+      variants(first: 10) { edges { node { id title availableForSale price { amount } selectedOptions { name value } image { url altText } sellingPlanAllocations(first: 5) { edges { node { sellingPlan { id name } priceAdjustments { price { amount } } } } } } } }
     }`).join('\n');
   const data = await storefrontFetch(`{ ${q} }`);
   const variants = [];
   let gallery = [];
+  const seen = new Set();
+  const extra = [];
   C.lines.forEach((l, i) => {
     const child = data?.data?.['c' + i];
     if (!child) return;
-    const v = child.variants.edges[0] && child.variants.edges[0].node;
-    if (!v) return;
     const imgs = (child.images && child.images.edges) || [];
     const first = imgs[0] ? imgs[0].node : null;
-    if (i === 0) gallery = imgs;
-    variants.push({
-      id: v.id,
-      title: l.name,
-      availableForSale: v.availableForSale,
-      price: v.price,
-      selectedOptions: [{ name: C.option, value: l.name }],
-      image: first ? { url: first.url, altText: first.altText || `${l.name} cap` } : null,
-      sellingPlanAllocations: v.sellingPlanAllocations || { edges: [] },
-      _line: l.handle,
+    if (i === 0) { gallery = imgs; imgs.forEach(e => seen.add(e.node.url)); }
+    else if (first && !seen.has(first.url)) { seen.add(first.url); extra.push({ node: first }); }
+    (child.variants.edges || []).forEach(e => {
+      const v = e.node;
+      const color = ((v.selectedOptions || []).find(o => /^colou?r$/i.test(o.name)) || {}).value;
+      const img = v.image || first;
+      variants.push({
+        id: v.id,
+        title: color ? `${l.name}, ${color}` : l.name,
+        availableForSale: v.availableForSale,
+        price: v.price,
+        selectedOptions: [{ name: C.option, value: color ? `${l.name}, ${color}` : l.name }],
+        image: img ? { url: img.url, altText: img.altText || `${l.name} cap` } : null,
+        sellingPlanAllocations: v.sellingPlanAllocations || { edges: [] },
+        _line: l.handle,
+      });
     });
   });
   if (variants.length < 2) return parent;
-  // Gallery: Night Desk's own shots, then the lead photo of each other line.
-  const extra = variants.slice(1).filter(v => v.image).map(v => ({ node: v.image }));
+  // Gallery: Night Desk's own shots, then the lead photo of each other line (no repeats).
   return Object.assign({}, parent, {
     _capLines: true,
     images: { edges: gallery.concat(extra) },
