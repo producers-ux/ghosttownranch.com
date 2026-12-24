@@ -278,9 +278,9 @@
   // ── STYLES ─────────────────────────────────────────────────────────────────
   var style = document.createElement('style');
   style.textContent = `
-    .gtr-cart-overlay{display:none;position:fixed;inset:0;background:rgba(20,20,20,0.4);z-index:300;backdrop-filter:blur(2px);}
+    .gtr-cart-overlay{display:none;position:fixed;inset:0;background:rgba(20,20,20,0.4);z-index:2147483647;backdrop-filter:blur(2px);}
     .gtr-cart-overlay.open{display:block;}
-    .gtr-cart-drawer{position:fixed;top:0;right:-480px;width:480px;max-width:100vw;height:100vh;height:100dvh;background:#FBFBF9;z-index:400;display:flex;flex-direction:column;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-8px 0 40px rgba(0,0,0,0.12);}
+    .gtr-cart-drawer{position:fixed;top:0;right:-480px;width:480px;max-width:100vw;height:100vh;height:100dvh;background:#FBFBF9;z-index:2147483647;display:flex;flex-direction:column;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);box-shadow:-8px 0 40px rgba(0,0,0,0.12);}
     .gtr-cart-drawer.open{right:0;}
     .gtr-cart-header{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;border-bottom:1px solid #E2E4E0;}
     .gtr-cart-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#141414;font-weight:500;}
@@ -518,7 +518,13 @@
     rerender: function() { render(); },
     open: function() {
       mount();
-      document.getElementById('gtr-drawer').classList.add('open');
+      var d = document.getElementById('gtr-drawer'), wrap = d.parentNode;
+      // Last in the page + top z-index: the open cart covers the Ranch Hand chat button.
+      if (!d.classList.contains('open') && wrap !== document.body.lastElementChild) {
+        document.body.appendChild(wrap);
+        void d.offsetWidth;   // keep the slide-in animation after the move
+      }
+      d.classList.add('open');
       document.getElementById('gtr-overlay').classList.add('open');
       document.body.style.overflow = 'hidden';
     },
