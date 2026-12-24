@@ -160,10 +160,11 @@
     'day-ride-bag':                           'drawn-line-matte-lip-color'
   };
   var FALLBACK = ['ranch-water-body-room-fragrance', 'day-ride-bag'];
-  // Short line under the suggestion. Anything not listed shows no line.
+  // Short line under the suggestion, shown only when it is true: the product in `with` is already
+  // in the cart, and there is no Day Ride (its free-bag discount does not combine with this one).
   var PAIR_NOTES = {
-    'drawn-line-matte-lip-color': 'Buy both, save $17 at checkout.',
-    'long-shot-peptide-mascara':  'Buy both, save $17 at checkout.'
+    'drawn-line-matte-lip-color': { with: 'long-shot-peptide-mascara',  text: 'Buy both, save $17 at checkout.' },
+    'long-shot-peptide-mascara':  { with: 'drawn-line-matte-lip-color', text: 'Buy both, save $17 at checkout.' }
   };
 
   // ── STATE ──────────────────────────────────────────────────────────────────
@@ -460,7 +461,7 @@
       fetchPairProduct(candidates[i]).then(function(p) {
         if (token !== pairToken) return;
         if (!p) return next(i + 1);
-        var note = PAIR_NOTES[p.handle];
+        var n = PAIR_NOTES[p.handle], note = n && inCart[n.with] && !inCart['day-ride-bag'] ? n.text : '';
         el.innerHTML =
           '<div class="gtr-pair-label">Goes with</div>' +
           '<div class="gtr-pair-row">' +
