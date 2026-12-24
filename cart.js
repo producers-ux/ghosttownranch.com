@@ -323,7 +323,7 @@
     .gtr-checkout-btn.wait{opacity:0.5;pointer-events:none;}
     .gtr-continue-btn{display:block;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#6E716C;cursor:pointer;background:none;border:none;border-bottom:1px solid #E2E4E0;padding-bottom:2px;transition:color 0.2s;}
     .gtr-continue-btn:hover{color:#141414;}
-    .gtr-cart-trigger{position:fixed;bottom:24px;right:24px;z-index:200;background:#141414;color:#FBFBF9;border:none;cursor:pointer;width:56px;height:56px;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:background 0.2s;}
+    .gtr-cart-trigger{position:fixed;bottom:104px;right:36px;/* sits above the Ranch Hand chat button */z-index:200;background:#141414;color:#FBFBF9;border:1px solid rgba(246,246,243,0.4);cursor:pointer;width:56px;height:56px;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:background 0.2s;}
     .gtr-cart-trigger:hover{background:#262725;}
     .gtr-cart-trigger.has-items{display:flex;}
     .gtr-trigger-icon{font-size:20px;line-height:1;}

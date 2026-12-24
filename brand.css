@@ -100,6 +100,7 @@ nav:has(> .nav-logo):not(#main-nav) {
 nav:has(> .nav-logo) .nav-links:not(.open) a { color: #141414 !important; }
 nav:has(> .nav-logo) .nav-hamburger:not(.open) span { background: #141414 !important; }
 nav:has(> .nav-logo) .gtrc-tools { color: #141414 !important; }
+nav:has(> .nav-logo) .nav-cart { color: #141414 !important; opacity: 1; font-weight: 400; white-space: nowrap; }
 nav:has(> .nav-logo) button svg, nav:has(> .nav-logo) .nav-right svg { stroke: #141414 !important; color: #141414 !important; }
 nav:has(> .nav-logo) .gtr-cart-count, nav:has(> .nav-logo) .cart-count { color: #F6F6F3; }
 /* One nav type style on every page */
