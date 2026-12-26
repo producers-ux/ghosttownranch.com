@@ -302,6 +302,14 @@
     .gtr-item-price{font-family:'Cormorant Garamond',serif;font-size:20px;color:#141414;white-space:nowrap;}
     .gtr-item-remove{display:block;margin-top:8px;background:none;border:none;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6E716C;cursor:pointer;padding:0;transition:color 0.2s;}
     .gtr-item-remove:hover{color:#141414;}
+    .gtr-ride{display:none;margin:0 32px;padding:16px 0;border-top:1px solid #E2E4E0;}
+    .gtr-ride.show{display:block;}
+    .gtr-ride-row{display:flex;align-items:center;gap:14px;}
+    .gtr-ride-dots{display:flex;gap:4px;flex:none;}
+    .gtr-ride-dots i{width:10px;height:10px;border:1px solid #141414;display:block;}
+    .gtr-ride-dots i.on{background:#141414;}
+    .gtr-ride-text{font-family:'Barlow',sans-serif;font-size:13px;line-height:1.45;color:#141414;}
+    .gtr-ride-text a{color:#141414;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap;}
     .gtr-pair{display:none;margin:0 32px 0;padding:20px 0;border-top:1px solid #E2E4E0;}
     .gtr-pair.show{display:block;}
     .gtr-pair-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:#6E716C;margin-bottom:12px;}
@@ -328,7 +336,7 @@
     .gtr-cart-trigger.has-items{display:flex;}
     .gtr-trigger-icon{font-size:20px;line-height:1;}
     .gtr-trigger-count{font-family:'Barlow Condensed',sans-serif;position:absolute;top:6px;right:6px;background:#B5B99A;color:#141414;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
-    @media(max-width:600px){.gtr-cart-drawer{width:100vw;right:-115vw;}.gtr-cart-header,.gtr-cart-items,.gtr-cart-footer{padding-left:20px;padding-right:20px;}.gtr-pair{margin:0 20px;}}
+    @media(max-width:600px){.gtr-cart-drawer{width:100vw;right:-115vw;}.gtr-cart-header,.gtr-cart-items,.gtr-cart-footer{padding-left:20px;padding-right:20px;}.gtr-pair,.gtr-ride{margin:0 20px;}}
   `;
   document.head.appendChild(style);
 
@@ -347,6 +355,7 @@
           <button class="gtr-cart-close" onclick="GTRCart.close()" aria-label="Close cart">×</button>
         </div>
         <div class="gtr-cart-items" id="gtr-items"></div>
+        <div class="gtr-ride" id="gtr-ride"></div>
         <div class="gtr-pair" id="gtr-pair"></div>
         <div class="gtr-cart-footer" id="gtr-footer" style="display:none">
           <div class="gtr-cart-subtotal">
@@ -424,8 +433,44 @@
       }).join('');
     }
 
+    renderRide();
     renderPair();
     try { window.dispatchEvent(new CustomEvent('gtr:cart-updated', { detail: { count: count } })); } catch (e) {}
+  }
+
+  // ── DAY RIDE NUDGE ─────────────────────────────────────────────────────────
+  // Shopify discount "Saddlebag: free Day Ride with 3+ pieces": any 3 of these, and the Day Ride is free.
+  // Keep this list in step with that discount's products in Shopify.
+  var RIDE_BAG = 'day-ride-bag';
+  var RIDE_PIECES = ['moisturising-day-cream','mojave-reset-cooling-face-mist','desert-veil-tone-correction-barrier-protection',
+    'soft-proof-peptide-foundation','drawn-line-matte-lip-color','long-shot-peptide-mascara','still-air-rosemary-mint-deodorant',
+    'the-kiss-lip-mask-7-pcs','the-grade-peptide-anti-aging-serum','rosemary-mint-revive-hair-scalp-oil','gtr-lip-butter',
+    'desert-glow-facial-oil','gtr-touch-up-blotting-paper','gtr-beard-butter','gtr-precision-tweezers','gold-rush-hydrogel-eye-mask',
+    'dry-creek-quick-refresh-hair-mist','trails-end-leave-in-hair-conditioner','dusk-till-dawn-hydration-gel',
+    'the-shakedown-makeup-remover','horn-comb','last-call-plant-protein-styling-gel','lip-liner','matte-lip-stain',
+    'solid-fragrance','bronzer','nourish-hand-cream','watering-hole-hydrogel-lip-mask'];
+  function renderRide() {
+    var el = document.getElementById('gtr-ride');
+    if (!el) return;
+    if (!cart.lines.length) { el.classList.remove('show'); return; }
+    var n = 0, hasBag = false;
+    cart.lines.forEach(function(l) {
+      var h = l.merchandise.product.handle;
+      if (h === RIDE_BAG) hasBag = true;
+      else if (RIDE_PIECES.indexOf(h) >= 0) n += l.quantity;
+    });
+    var dots = '<span class="gtr-ride-dots" aria-hidden="true">' + [0,1,2].map(function(i) { return '<i' + (i < n ? ' class="on"' : '') + '></i>'; }).join('') + '</span>';
+    var text;
+    if (n < 3) {
+      var left = 3 - n;
+      text = 'Add ' + left + ' more Saddlebag piece' + (left > 1 ? 's' : '') + ' and the Day Ride bag is free. <a href="/saddlebag/">See what counts</a>';
+    } else if (!hasBag) {
+      text = 'You picked three. The Day Ride bag is on us. <a href="/products/day-ride-bag/">Add it, black or white</a>';
+    } else {
+      text = 'Your Day Ride bag is on us. It comes off at checkout.';
+    }
+    el.innerHTML = '<div class="gtr-ride-row">' + dots + '<div class="gtr-ride-text">' + text + '</div></div>';
+    el.classList.add('show');
   }
 
   // ── PAIRING ────────────────────────────────────────────────────────────────
