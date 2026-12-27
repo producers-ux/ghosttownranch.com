@@ -414,6 +414,8 @@
         // Territories prints show as The Bull, with city and colorway underneath.
         var terr = window.GTR_TERRITORIES && v.product && window.GTR_TERRITORIES.byHandle[v.product.handle];
         if (terr) v = Object.assign({}, v, { title: terr.city + ' · ' + terr.color + ' · ' + (/″/.test(v.title || '') ? v.title : terr.size), product: Object.assign({}, v.product, { title: window.GTR_TERRITORIES.title + ', Territories' }) });
+        // Shopify calls the Day Ride colors Charcoal and Cloud White; the site says Black and White.
+        if (v.product.handle === 'day-ride-bag') v = Object.assign({}, v, { title: { 'Charcoal': 'Black', 'Cloud White': 'White' }[v.title] || v.title });
         var showVariant = v.title && v.title !== 'Default Title' && v.title !== 'Default';
         return '<div class="gtr-cart-item">' +
           '<img class="gtr-item-img" src="' + esc(v.image && v.image.url) + '" alt="' + esc(v.product.title) + '">' +
@@ -467,7 +469,7 @@
     } else if (!hasBag) {
       text = 'You picked three. The Day Ride bag is on us. <a href="/products/day-ride-bag/">Add it, black or white</a>';
     } else {
-      text = 'Your Day Ride bag is on us. It comes off at checkout.';
+      text = 'Your Day Ride bag is on us.';
     }
     el.innerHTML = '<div class="gtr-ride-row">' + dots + '<div class="gtr-ride-text">' + text + '</div></div>';
     el.classList.add('show');
