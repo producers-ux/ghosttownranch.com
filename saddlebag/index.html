@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Saddlebag | Ghost Town Ranch · Day Ride and the Small Stuff</title>
-  <meta name="description" content="Saddlebag from Ghost Town Ranch: pack the Day Ride Free Range with any three carry-on pieces, from deodorant and hair mist to serum, mascara and lip color, and the bag comes free. Online only.">
+  <meta name="description" content="Saddlebag from Ghost Town Ranch: pick any three pieces, from deodorant and hair mist to serum, mascara and lip tint, choose black or white, and the Day Ride bag is free. Online only.">
   <link rel="canonical" href="https://ghosttownranch.com/saddlebag/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
@@ -172,74 +172,140 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>/* Wide Light headline style */ h1.shop-title { text-transform:uppercase; letter-spacing:0.03em; font-weight:300; } h1.shop-title em { display:block; text-transform:none; letter-spacing:0.04em; font-weight:300; }</style>
 <style>
-  .sb-hero{ position:relative; height:min(62vh,620px); min-height:380px; overflow:hidden; background:#141414; margin-top:0; }
-  .sb-hero + .shop-hero{ padding-top:48px; }
-  .sb-hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
-  .sb-suggest{ display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; background:#fff; border:1px solid rgba(93,100,58,0.25); padding:22px 24px; margin-bottom:40px; }
-  .sb-suggest .t{ font-family:var(--serif); font-size:22px; }
-  .sb-suggest .d{ font-size:13px; line-height:1.55; color:#666865; margin-top:6px; max-width:560px; }
-  .sb-suggest button{ background:var(--ink); color:var(--parchment); border:0; font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 22px; cursor:pointer; }
-  .sb-group{ grid-column:1/-1; font-family:var(--serif); font-size:26px; padding-top:18px; border-top:1px solid rgba(93,100,58,0.22); margin-top:8px; }
-  .sb-group:first-child{ border-top:0; padding-top:0; margin-top:0; }
-  .sb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px 32px; }
-  .sb-item{ display:flex; flex-direction:column; }
+  /* Offer first: photo on one side, the three steps on the other */
+  .sb-hero{ display:grid; grid-template-columns:1fr 1fr; padding-top:88px; background:var(--ink); color:var(--parchment); }
+  .sb-photo{ position:relative; min-height:560px; overflow:hidden; }
+  .sb-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 62%; }
+  .sb-offer{ display:flex; flex-direction:column; justify-content:center; padding:48px clamp(32px,5vw,80px); }
+  .sb-offer .gift-eyebrow{ color:#B9BE8F; }
+  .sb-offer .shop-title{ font-size:clamp(36px,4.2vw,60px); line-height:1.05; }
+  .sb-steps{ list-style:none; margin:32px 0 0; display:grid; gap:14px; }
+  .sb-steps a{ display:grid; grid-template-columns:44px 1fr; align-items:baseline; color:inherit; text-decoration:none; font-size:15px; line-height:1.55; border-top:1px solid rgba(246,246,243,.2); padding-top:14px; }
+  .sb-steps b{ font-weight:400; color:#B9BE8F; }
+  .sb-go{ align-self:flex-start; margin-top:32px; }
+
+  .sb-btn{ display:inline-block; background:var(--ink); color:var(--parchment); border:1px solid var(--ink); font-family:var(--sans); font-weight:400; font-size:12px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; text-align:center; padding:15px 24px; min-height:46px; cursor:pointer; }
+  .sb-btn.light{ background:var(--parchment); color:var(--ink); border-color:var(--parchment); }
+  .sb-btn:disabled{ opacity:.45; cursor:default; }
+  .sb-offer :focus-visible,.sb-bar :focus-visible{ outline-color:var(--parchment); }
+  .sb-hero :focus-visible,.sb-wrap :focus-visible{ outline:2px solid currentColor; outline-offset:3px; }
+
+  .sb-wrap{ max-width:1500px; margin:0 auto; padding:0 48px; }
+  .sb-step{ padding:64px 0 24px; scroll-margin-top:72px; }
+  .sb-step + .sb-step{ border-top:1px solid rgba(93,100,58,.22); margin-top:40px; }
+  .sb-num{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--army); font-weight:400; margin-bottom:10px; }
+  .sb-step h2{ font-family:var(--serif); font-weight:400; font-size:clamp(28px,3vw,42px); line-height:1.1; }
+  .sb-step .note{ font-size:14px; line-height:1.6; color:#555753; margin-top:10px; max-width:600px; }
+
+  .sb-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin:28px 0; }
+  .sb-tabs button{ background:none; border:1px solid rgba(20,20,20,.3); color:var(--ink); font-family:var(--sans); font-weight:400; font-size:13px; padding:11px 16px; min-height:44px; cursor:pointer; }
+  .sb-tabs button[aria-pressed="true"]{ background:var(--ink); color:var(--parchment); border-color:var(--ink); }
+  .sb-pack{ display:flex; align-items:center; justify-content:space-between; gap:16px 32px; flex-wrap:wrap; background:#fff; border:1px solid rgba(93,100,58,.25); padding:18px 22px; margin-bottom:28px; font-size:14px; line-height:1.55; }
+  .sb-pack[hidden]{ display:none; }
+
+  .sb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px 28px; }
+  .sb-item{ display:flex; flex-direction:column; min-width:0; }
   .sb-item .pcard-img{ cursor:pointer; }
   .sb-item.on .pcard-img{ outline:2px solid var(--ink); outline-offset:-2px; }
-  .sb-check{ position:absolute; top:10px; right:10px; width:26px; height:26px; border:1px solid var(--ink); background:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; }
-  .sb-item.on .sb-check{ background:var(--ink); color:var(--parchment); }
-  .sb-item select{ margin-top:8px; font-family:var(--sans); font-size:12.5px; padding:6px 8px; border:1px solid rgba(93,100,58,0.3); background:#fff; color:var(--ink); }
   .sb-item a.pcard-name{ color:inherit; text-decoration:none; }
-  .sb-bar{ position:sticky; bottom:0; z-index:30; margin-top:48px; background:var(--ink); color:var(--parchment); display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding:18px 24px; }
-  .sb-bar .sum{ font-size:14px; letter-spacing:.02em; }
-  .sb-bar .sum b{ font-weight:500; }
-  .sb-bar .tier{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; opacity:.75; margin-top:4px; }
-  .sb-bar button{ background:var(--parchment); color:var(--ink); border:0; font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 22px; cursor:pointer; }
-  .sb-bar button:disabled{ opacity:.45; cursor:default; }
-  /* Seven in Lip + Touch-Up: three lip pieces, then four across, so every row fills. On phones the last one runs full width. */
-  @media (min-width:641px){ .sb-grid{ grid-template-columns:repeat(12,1fr); } .sb-item{ grid-column:span 3; } .sb-item.sb-third{ grid-column:span 4; } }
-  @media (max-width:980px){ .sb-grid{ gap:32px 16px; } .sb-presets{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:640px){ .sb-presets{ grid-template-columns:1fr; gap:12px; } .sb-grid{ grid-template-columns:repeat(2,1fr); gap:28px 16px; } .sb-item.sb-wide{ grid-column:1/-1; } .sb-item.sb-wide .pcard-img{ aspect-ratio:2/1; } .sb-bar{ padding:14px 16px; } }
+  .sb-item a.pcard-name:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .sb-act{ margin-top:auto; padding-top:14px; display:grid; gap:8px; }
+  .sb-act select{ width:100%; min-height:44px; font-family:var(--sans); font-size:16px; padding:8px; border:1px solid rgba(20,20,20,.3); border-radius:0; background:#fff; color:var(--ink); }
+  .sb-pick{ width:100%; min-height:44px; background:none; color:var(--ink); border:1px solid var(--ink); font-family:var(--sans); font-weight:400; font-size:13px; padding:10px; cursor:pointer; }
+  .sb-item.on .sb-pick,.sb-bag.on .sb-pick{ background:var(--ink); color:var(--parchment); }
+  .sb-item.out{ opacity:.5; } .sb-item.out .pcard-img,.sb-pick:disabled{ cursor:default; }
+
+  .sb-bags{ display:grid; grid-template-columns:repeat(2,minmax(0,340px)); gap:28px; margin-top:28px; }
+  .sb-bag .pcard-img{ cursor:pointer; }
+  .sb-bag.on .pcard-img{ outline:2px solid var(--ink); outline-offset:-2px; }
+  .sb-bag .pcard-price s{ color:#666865; margin-right:6px; }
+
+  /* Follows along through steps 1 and 2, always says what to do next */
+  .sb-bar{ position:sticky; bottom:0; z-index:30; margin-top:40px; background:var(--ink); color:var(--parchment); display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 88px 16px 24px; }
+  .sb-bar[hidden],.sb-bar [hidden]{ display:none; }
+  .sb-prog{ display:flex; align-items:center; gap:18px; font-size:15px; line-height:1.4; }
+  .sb-dots{ display:flex; gap:6px; flex:none; } .sb-dots i{ width:14px; height:14px; border:1px solid var(--parchment); } .sb-dots i.on{ background:var(--parchment); }
+
+  .sb-sum{ max-width:760px; margin-top:28px; }
+  .sb-line{ display:grid; grid-template-columns:1fr auto auto; gap:20px; align-items:center; border-top:1px solid rgba(20,20,20,.16); padding:12px 0; font-size:15px; line-height:1.45; }
+  .sb-line small{ display:block; font-size:13px; color:#555753; }
+  .sb-line button{ background:none; border:0; font-family:var(--sans); font-size:13px; color:#555753; text-decoration:underline; text-underline-offset:3px; padding:10px 0; min-height:44px; cursor:pointer; }
+  .sb-line.total{ font-weight:400; font-size:17px; grid-template-columns:1fr auto; border-top-color:var(--ink); padding:18px 0; }
+  .sb-line s{ color:#666865; margin-right:8px; }
+  .sb-fine{ font-size:13px; line-height:1.6; color:#555753; margin-top:16px; }
+
+  @media (max-width:980px){ .sb-grid{ gap:32px 16px; grid-template-columns:repeat(2,1fr); } .sb-hero{ grid-template-columns:1fr; } .sb-photo{ min-height:0; aspect-ratio:16/10; } }
+  @media (max-width:900px){ .sb-hero{ padding-top:60px; } }
+  @media (max-width:640px){
+    .sb-photo{ aspect-ratio:16/9; } .sb-offer{ padding:28px 24px 32px; } .sb-offer .shop-title{ font-size:34px; }
+    .sb-steps{ margin-top:22px; gap:10px; } .sb-steps a{ font-size:14px; padding-top:10px; grid-template-columns:36px 1fr; } .sb-go{ margin-top:24px; align-self:stretch; }
+    .sb-wrap{ padding:0 24px; } .sb-step{ padding:44px 0 16px; }
+    .sb-tabs button{ padding:10px 12px; } .sb-pack .sb-btn{ width:100%; } .sb-bags{ gap:16px; }
+    .sb-bar{ margin-left:-24px; margin-right:-24px; padding:12px 96px 14px 20px; flex-direction:column; align-items:stretch; gap:10px; } .sb-prog{ font-size:14px; gap:12px; }
+    .sb-line{ gap:12px; } .sb-final .sb-btn{ width:100%; }
+  }
 </style>
 </head>
 <body>
 
   <!-- top nav injected by /nav.js -->
 
-  <div class="sb-hero"><img src="/media/travel-road.jpg" alt="Black and white Day Ride bags on the bench seat of a vintage truck, desert mountains outside the window"></div>
-  <section class="shop-hero">
-    <div>
+  <section class="sb-hero">
+    <div class="sb-photo"><img src="/media/travel-road.jpg" alt="Black and white Day Ride bags on the bench seat of a vintage truck, desert mountains outside the window"></div>
+    <div class="sb-offer">
       <div class="gift-eyebrow">Saddlebag</div>
-      <h1 class="shop-title">Saddle<em>bag.</em></h1>
-      <p class="shop-intro">The Day Ride and what rides in it. Pack it Free Range: pick three or more pieces and the Day Ride comes free. Taken off in the cart. Online only.</p>
+      <h1 class="shop-title">Pick three.<em>The bag rides free.</em></h1>
+      <ol class="sb-steps">
+        <li><a href="#step-1"><b>01</b><span>Pick any three pieces, or more.</span></a></li>
+        <li><a href="#step-2"><b>02</b><span>Choose your Day Ride bag, black or white.</span></a></li>
+        <li><a href="#step-3"><b>03</b><span>Add it to the cart. The $30 bag is free.</span></a></li>
+      </ol>
+      <a class="sb-btn light sb-go" href="#step-1">Start packing</a>
     </div>
   </section>
 
-  <section class="shop-sec" id="saddlebag">
-    <div class="sec-head"><h2 class="sec-title">Free <em>Range.</em></h2><p class="sec-note">Tap what goes in your Day Ride. Three pieces or more and the bag is on us.</p></div>
-    <div class="sb-suggest">
-      <div><div class="gift-eyebrow" style="margin-bottom:6px">Start here</div><div class="t">The Essentials</div><div class="d">Dry Creek, Still Air, Mojave Reset and Lip Butter, with the Day Ride free. Add them, then swap or add anything below.</div></div>
-      <button type="button" id="sb-essentials">Pack the Essentials</button>
+  <main class="sb-wrap" id="saddlebag">
+    <div>
+      <section class="sb-step" id="step-1" aria-labelledby="s1">
+        <div class="sb-num">Step 1 of 3</div>
+        <h2 id="s1">Pick three or more.</h2>
+        <p class="note">Mix it up however you like. Everything here counts.</p>
+        <div class="sb-tabs" id="sb-tabs" role="group" aria-label="Show"></div>
+        <div class="sb-pack" id="sb-pack"><span>Not sure? These four cover hair, face, lips and the rest of the day.</span><button type="button" class="sb-btn" id="sb-essentials" disabled>Pick all four</button></div>
+        <div class="sb-grid" id="sb-grid"></div>
+      </section>
+      <section class="sb-step" id="step-2" aria-labelledby="s2">
+        <div class="sb-num">Step 2 of 3</div>
+        <h2 id="s2">Choose your free bag.</h2>
+        <p class="note">The Day Ride, our padded zipper bag.</p>
+        <div class="sb-bags" id="sb-bags"></div>
+      </section>
+      <div class="sb-bar" id="sb-bar" hidden>
+        <div class="sb-prog"><span class="sb-dots" id="sb-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="sb-status" role="status"></span></div>
+        <button type="button" class="sb-btn light" id="sb-next" hidden>Next</button>
+      </div>
     </div>
-    <div class="sb-grid" id="sb-grid"></div>
-    <div class="sb-bar">
-      <div><div class="sum" id="sb-sum">Pick three or more pieces.</div><div class="tier" id="sb-tier">Pick 3 pieces and the Day Ride is free</div></div>
-      <button type="button" id="sb-add" disabled>Add to cart</button>
-    </div>
-    <p class="sec-note" style="margin-top:32px">Looking for the full face? <a class="inline-link" href="/routines/#shade">Skin + Shade &rarr;</a></p>
-  </section>
+    <section class="sb-step sb-final" id="step-3" aria-labelledby="s3">
+      <div class="sb-num">Step 3 of 3</div>
+      <h2 id="s3">Add it to the cart.</h2>
+      <div class="sb-sum" id="sb-sum"></div>
+      <button type="button" class="sb-btn" id="sb-add" disabled>Add to cart</button>
+      <p class="sb-fine" id="sb-msg" role="status"></p>
+      <p class="sb-fine">Online only. One free bag per order. Does not stack with other product discounts.</p>
+    </section>
+  </main>
 
   <script>
   (function () {
     var ITEMS = [
-      { g: 'The bag', h: 'day-ride-bag', name: 'Day Ride', sub: 'Padded Zipper Bag', label: 'Bag' },
-      { g: 'Hair, beard + body', h: 'still-air-rosemary-mint-deodorant', name: 'Still Air', sub: 'Rosemary + Mint Deodorant' },
-      { g: 'Hair, beard + body', h: 'dry-creek-quick-refresh-hair-mist', name: 'Dry Creek', sub: 'Quick Refresh Hair Mist' },
-      { g: 'Hair, beard + body', h: 'trails-end-leave-in-hair-conditioner', name: 'Trail\'s End', sub: 'Leave-In Conditioner' },
-      { g: 'Hair, beard + body', h: 'last-call-plant-protein-styling-gel', name: 'Last Call', sub: 'Plant Protein Styling Gel' },
-      { g: 'Hair, beard + body', h: 'rosemary-mint-revive-hair-scalp-oil', name: 'Rosemary Mint Revive', sub: 'Hair + Scalp Oil' },
-      { g: 'Hair, beard + body', h: 'gtr-beard-butter', name: 'Beard Butter', sub: 'Shea + Babassu' },
-      { g: 'Hair, beard + body', h: 'nourish-hand-cream', name: 'Nourish', sub: 'Avocado + Jojoba Hand Treatment' },
-      { g: 'Hair, beard + body', h: 'horn-comb', name: 'Beard + Pocket Comb', sub: 'Cow Horn, 4 inches' },
+      { g: 'Hair + Body', h: 'still-air-rosemary-mint-deodorant', name: 'Still Air', sub: 'Rosemary + Mint Deodorant' },
+      { g: 'Hair + Body', h: 'dry-creek-quick-refresh-hair-mist', name: 'Dry Creek', sub: 'Quick Refresh Hair Mist' },
+      { g: 'Hair + Body', h: 'trails-end-leave-in-hair-conditioner', name: 'Trail\'s End', sub: 'Leave-In Conditioner' },
+      { g: 'Hair + Body', h: 'last-call-plant-protein-styling-gel', name: 'Last Call', sub: 'Plant Protein Styling Gel' },
+      { g: 'Hair + Body', h: 'rosemary-mint-revive-hair-scalp-oil', name: 'Rosemary Mint Revive', sub: 'Hair + Scalp Oil' },
+      { g: 'Hair + Body', h: 'gtr-beard-butter', name: 'Beard Butter', sub: 'Shea + Babassu' },
+      { g: 'Hair + Body', h: 'nourish-hand-cream', name: 'Nourish', sub: 'Avocado + Jojoba Hand Treatment' },
+      { g: 'Hair + Body', h: 'horn-comb', name: 'Beard + Pocket Comb', sub: 'Cow Horn, 4 inches' },
       { g: 'Face', h: 'the-shakedown-makeup-remover', name: 'The Shakedown', sub: 'Makeup Remover' },
       { g: 'Face', h: 'mojave-reset-cooling-face-mist', name: 'Mojave Reset', sub: 'Cooling Face Mist' },
       { g: 'Face', h: 'the-grade-peptide-anti-aging-serum', name: 'The Grade', sub: 'Peptide Serum' },
@@ -253,89 +319,165 @@
       { g: 'Skin + Shade', h: 'long-shot-peptide-mascara', name: 'Long Shot', sub: 'Peptide Mascara' },
       { g: 'Skin + Shade', h: 'drawn-line-matte-lip-color', name: 'Drawn Line', sub: 'Matte Lip Tint', label: 'Shade' },
       { g: 'Lip + Touch-Up', h: 'lip-liner', name: 'Lip Liner', sub: 'Lip Pencil', label: 'Shade' },
-      { g: 'Lip + Touch-Up', h: 'matte-lip-stain', name: 'Matte Lip Stain', sub: 'Three Shades' },
+      { g: 'Lip + Touch-Up', h: 'matte-lip-stain', name: 'Matte Lip Stain', sub: 'Lip Stain', label: 'Shade' },
       { g: 'Lip + Touch-Up', h: 'gtr-lip-butter', name: 'Lip Butter', sub: 'Pure Butter' },
       { g: 'Lip + Touch-Up', h: 'gtr-touch-up-blotting-paper', name: 'Blotting Papers', sub: 'Touch-up' },
       { g: 'Lip + Touch-Up', h: 'gtr-precision-tweezers', name: 'Precision Tweezers', sub: 'Stainless Steel' },
       { g: 'Lip + Touch-Up', h: 'bronzer', name: 'Badlands', sub: 'Pressed Bronzer', label: 'Shade' },
       { g: 'Lip + Touch-Up', h: 'solid-fragrance', name: 'Solid Scent Balm', sub: 'Pocket Fragrance', label: 'Scent' }
     ];
-    var grid = document.getElementById('sb-grid'), sumEl = document.getElementById('sb-sum'), tierEl = document.getElementById('sb-tier'), addBtn = document.getElementById('sb-add');
-    var D = {}, picked = {};
+    // The tabs. Every one holds 4 or 8 so the rows always fill. Watering Hole is a lip mask, so it shows under Face and Lip.
+    var ESS = ['dry-creek-quick-refresh-hair-mist', 'still-air-rosemary-mint-deodorant', 'mojave-reset-cooling-face-mist', 'gtr-lip-butter'];
+    var BAG = 'day-ride-bag', NEED = 3, TABS = [{ t: 'The Essentials', h: ESS }];
+    ITEMS.forEach(function (it) {
+      var tab = TABS.filter(function (x) { return x.t === it.g; })[0];
+      if (!tab) TABS.push(tab = { t: it.g, h: [] });
+      tab.h.push(it.h);
+    });
+    TABS[TABS.length - 1].h.push('watering-hole-hydrogel-lip-mask');
+
+    function $(id) { return document.getElementById(id); }
+    var grid = $('sb-grid'), tabsEl = $('sb-tabs'), bagsEl = $('sb-bags'), sumEl = $('sb-sum'), addBtn = $('sb-add'), nextBtn = $('sb-next'), msg = $('sb-msg');
+    var D = {}, BY = {}, tab = 0, picks = {}, order = [], bag = null, busy = false, packed = false;   // picks: handle -> variant id
+    ITEMS.forEach(function (it) { BY[it.h] = it; });
+
     function money(n) { n = Number(n); return '$' + (n % 1 ? n.toFixed(2) : n.toFixed(0)); }
     function vname(t) { return t === 'Charcoal' ? 'Black' : t === 'Cloud White' ? 'White' : t; }
-    var q = 'query{' + ITEMS.map(function (it, i) { return 'p' + i + ':product(handle:' + JSON.stringify(it.h) + '){ title featuredImage{ url } variants(first:20){ nodes{ id title availableForSale price{ amount } image{ url } } } }'; }).join(' ') + '}';
+    function pic(u) { return u ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'width=700' : ''; }
+    function avail(h) { var p = D[h]; return p ? p.variants.nodes.filter(function (v) { return v.availableForSale; }) : []; }
+    function find(h, id) { return avail(h).filter(function (v) { return v.id === id; })[0]; }
+    function track(n, d) { try { gtag('event', n, d || {}); } catch (e) {} }
+    function go(id) { $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+
+    var q = 'query{' + ITEMS.map(function (it) { return it.h; }).concat(BAG).map(function (h, i) { return 'p' + i + ':product(handle:' + JSON.stringify(h) + '){ handle featuredImage{ url } variants(first:20){ nodes{ id title availableForSale price{ amount } image{ url } } } }'; }).join(' ') + '}';
     fetch('https://muq7w3-im.myshopify.com/api/2025-01/graphql.json', {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': 'c6efa00d9c5d9849c6c13d59cca6ab82' },
       body: JSON.stringify({ query: q })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      ITEMS.forEach(function (it, i) { var p = j.data && j.data['p' + i]; if (p) D[it.h] = p; });
-      draw();
-    }).catch(function () { sumEl.textContent = 'Could not load the Saddlebag. Refresh to try again.'; });
+      Object.keys(j.data).forEach(function (k) { if (j.data[k]) D[j.data[k].handle] = j.data[k]; });
+      $('sb-essentials').disabled = false;
+      drawTabs(); drawGrid(); drawBags(); update();
+    }).catch(function () { grid.innerHTML = '<p class="note" style="grid-column:1/-1">Could not load the Saddlebag. Refresh to try again.</p>'; });
 
-    function avail(h) { var p = D[h]; return p ? p.variants.nodes.filter(function (v) { return v.availableForSale; }) : []; }
-    function draw() {
-      grid.innerHTML = '';
-      var lastG = null;
-      ITEMS.forEach(function (it) {
-        var vs = avail(it.h); if (!vs.length) return;
-        if (it.g !== lastG) { lastG = it.g; var hd = document.createElement('div'); hd.className = 'sb-group'; hd.textContent = it.g; grid.appendChild(hd); }
-        var p = D[it.h], el = document.createElement('div'); el.className = 'sb-item' + (['lip-liner', 'matte-lip-stain', 'gtr-lip-butter'].indexOf(it.h) >= 0 ? ' sb-third' : it.h === 'solid-fragrance' ? ' sb-wide' : ''); el.dataset.h = it.h;
-        var img = (p.featuredImage && p.featuredImage.url) || (vs[0].image && vs[0].image.url) || '';
-        var sel = vs.length > 1 ? '<select aria-label="' + it.name + ' ' + (it.label || 'option').toLowerCase() + '">' + vs.map(function (v) { return '<option value="' + v.id + '">' + vname(v.title) + '</option>'; }).join('') + '</select>' : '';
-        el.innerHTML = '<div class="pcard-img"><img src="' + (img ? img + (img.indexOf('?') < 0 ? '?' : '&') + 'width=700' : '') + '" alt="' + it.name + '" loading="lazy"><span class="sb-check" aria-hidden="true"></span></div>' +
-          '<a class="pcard-name" href="/products/' + it.h + '/">' + it.name + '</a><div class="pcard-sub">' + it.sub + '</div><div class="pcard-price">' + money(vs[0].price.amount) + '</div>' + sel;
-        el.querySelector('.pcard-img').addEventListener('click', function () { toggle(it.h); });
+    function drawTabs() {
+      tabsEl.innerHTML = '';
+      TABS.forEach(function (x, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = x.t; b.setAttribute('aria-pressed', i === tab);
+        b.addEventListener('click', function () {
+          tab = i; [].forEach.call(tabsEl.children, function (c, k) { c.setAttribute('aria-pressed', k === i); });
+          drawGrid(); update();
+        });
+        tabsEl.appendChild(b);
+      });
+    }
+    function drawGrid() {
+      grid.innerHTML = ''; $('sb-pack').hidden = tab !== 0;
+      TABS[tab].h.forEach(function (h) {
+        var it = BY[h], p = D[h]; if (!p) return;
+        var vs = avail(h), v = find(h, picks[h]) || vs[0] || p.variants.nodes[0], many = vs.length > 1, lab = (it.label || 'option').toLowerCase();
+        var el = document.createElement('div'); el.className = 'sb-item' + (vs.length ? '' : ' out'); el.dataset.h = h;
+        var img = (picks[h] && many && v.image && v.image.url) || (p.featuredImage && p.featuredImage.url) || (v.image && v.image.url);
+        el.innerHTML = '<div class="pcard-img"><img src="' + pic(img) + '" alt="' + it.name + '" loading="lazy"></div>' +
+          '<a class="pcard-name" href="/products/' + h + '/">' + it.name + '</a><div class="pcard-sub">' + it.sub + '</div><div class="pcard-price">' + money(v.price.amount) + '</div><div class="sb-act">' +
+          (many ? '<select aria-label="' + it.name + ', choose a ' + lab + '"><option value="">Choose a ' + lab + '</option>' + vs.map(function (x) { return '<option value="' + x.id + '"' + (x.id === picks[h] ? ' selected' : '') + '>' + vname(x.title) + '</option>'; }).join('') + '</select>' : '') +
+          '<button type="button" class="sb-pick"' + (vs.length ? '' : ' disabled') + '></button></div>';
         var s = el.querySelector('select');
+        function tap() {
+          if (!vs.length) return;
+          if (picks[h]) return pick(h, null);
+          if (many) { s.focus(); try { s.showPicker(); } catch (e) {} return; }   // a shade has to be chosen, never assumed
+          pick(h, vs[0].id);
+        }
+        el.querySelector('.pcard-img').addEventListener('click', tap);
+        el.querySelector('.sb-pick').addEventListener('click', tap);
         if (s) s.addEventListener('change', function () {
-          var v = vs.filter(function (x) { return x.id === s.value; })[0];
-          if (v && v.image) el.querySelector('img').src = v.image.url + (v.image.url.indexOf('?') < 0 ? '?' : '&') + 'width=700';
-          el.querySelector('.pcard-price').textContent = money(v.price.amount); total();
+          var x = find(h, s.value);
+          if (x) { if (x.image) el.querySelector('img').src = pic(x.image.url); el.querySelector('.pcard-price').textContent = money(x.price.amount); }
+          pick(h, s.value || null);
         });
         grid.appendChild(el);
       });
-      total();
     }
-    function toggle(h, on) {
-      picked[h] = on === undefined ? !picked[h] : on;
-      var el = grid.querySelector('[data-h="' + h + '"]'); if (el) el.classList.toggle('on', !!picked[h]);
-      var c = el && el.querySelector('.sb-check'); if (c) c.textContent = picked[h] ? '\u2713' : '';
-      total();
+    function drawBags() {
+      bagsEl.innerHTML = '';
+      avail(BAG).forEach(function (v) {
+        var el = document.createElement('div'), n = vname(v.title); el.className = 'sb-bag'; el.dataset.v = v.id;
+        el.innerHTML = '<div class="pcard-img"><img src="' + pic(v.image && v.image.url) + '" alt="Day Ride bag in ' + n.toLowerCase() + '" loading="lazy"></div><div class="pcard-name">' + n + '</div><div class="pcard-price"><s>' + money(v.price.amount) + '</s>Free with 3</div><div class="sb-act"><button type="button" class="sb-pick" aria-label="' + n + ' Day Ride bag"></button></div>';
+        function tap() { bag = bag === v.id ? null : v.id; packed = false; update(); }
+        el.querySelector('.pcard-img').addEventListener('click', tap); el.querySelector('.sb-pick').addEventListener('click', tap);
+        bagsEl.appendChild(el);
+      });
     }
-    function chosen() {
-      return [].slice.call(grid.querySelectorAll('.sb-item.on')).map(function (el) {
-        var vs = avail(el.dataset.h), s = el.querySelector('select');
-        return s ? vs.filter(function (v) { return v.id === s.value; })[0] : vs[0];
-      }).filter(Boolean);
+    function pick(h, id) {
+      if (busy) return;
+      packed = false; msg.textContent = '';
+      order = order.filter(function (x) { return x !== h || id; });
+      if (id) { picks[h] = id; if (order.indexOf(h) < 0) order.push(h); } else delete picks[h];
+      update();
     }
-    var BAG = 'day-ride-bag';
-    function total() {
-      var c = chosen(), bag = null, items = [];
-      [].slice.call(grid.querySelectorAll('.sb-item.on')).forEach(function (el, k) { if (el.dataset.h === BAG) bag = c[k]; else items.push(c[k]); });
-      var n = items.length, sub = c.reduce(function (t, v) { return t + Number(v.price.amount); }, 0);
-      if (n >= 3 && !picked[BAG] && avail(BAG).length) { toggle(BAG, true); return; }
-      var free = n >= 3 && bag, pay = sub - (free ? Number(bag.price.amount) : 0);
-      var bagCard = grid.querySelector('[data-h="' + BAG + '"] .pcard-price');
-      if (bagCard && avail(BAG).length) bagCard.innerHTML = n >= 3 ? 'Free in your Saddlebag' : 'Free with any 3 pieces';
-      if (!c.length) sumEl.textContent = 'Pick three or more pieces.';
-      else sumEl.innerHTML = n + (n === 1 ? ' piece' : ' pieces') + (bag ? ' + Day Ride' : '') + ' &middot; ' + (free ? '<s style="opacity:.6">' + money(sub) + '</s> <b>' + money(pay) + '</b>' : '<b>' + money(sub) + '</b>');
-      tierEl.innerHTML = n >= 3 ? 'Day Ride free, taken off in the cart' : 'Add ' + (3 - n) + ' more ' + (3 - n === 1 ? 'piece' : 'pieces') + ' and the Day Ride is free';
-      addBtn.disabled = !c.length;
+    function update() {
+      var n = order.length, left = NEED - n, ready = n >= NEED && bag;
+      [].forEach.call(grid.querySelectorAll('.sb-item'), function (el) {
+        var on = !!picks[el.dataset.h], b = el.querySelector('.sb-pick'), s = el.querySelector('select'), nm = BY[el.dataset.h].name;
+        el.classList.toggle('on', on); if (s) s.value = picks[el.dataset.h] || '';
+        b.textContent = el.classList.contains('out') ? 'Sold out' : on ? 'Picked \u2713' : 'Pick this';
+        b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', b.textContent + ': ' + nm);
+      });
+      [].forEach.call(bagsEl.children, function (el) {
+        var on = el.dataset.v === bag, b = el.querySelector('.sb-pick'); el.classList.toggle('on', on);
+        b.textContent = on ? 'Picked \u2713' : 'Pick this'; b.setAttribute('aria-pressed', on);
+      });
+      [].forEach.call($('sb-dots').children, function (d, i) { d.classList.toggle('on', packed || i < n); });
+
+      $('sb-status').textContent = packed ? 'Packed. It is in your cart.' : left > 0 ? n + ' picked. ' + left + ' more for the free bag' : bag ? n + ' picked, bag chosen' : n + ' picked. Now choose your free bag';
+      $('sb-bar').hidden = !n && !packed; nextBtn.hidden = left > 0 && !packed;
+      nextBtn.textContent = packed ? 'Open the cart' : bag ? 'Next: add to cart' : 'Next: choose your bag';
+
+      var tot = 0, html = '';
+      order.forEach(function (h) {
+        var v = find(h, picks[h]), it = BY[h]; if (!v) return; tot += Number(v.price.amount);
+        html += '<div class="sb-line"><span>' + it.name + '<small>' + (avail(h).length > 1 ? v.title : it.sub) + '</small></span><span>' + money(v.price.amount) + '</span><button type="button" data-rm="' + h + '" aria-label="Remove ' + it.name + '">Remove</button></div>';
+      });
+      var b = bag && find(BAG, bag);
+      if (n && b) html += '<div class="sb-line"><span>Day Ride bag<small>' + vname(b.title) + '</small></span><span>' + (n >= NEED ? '<s>' + money(b.price.amount) + '</s>Free' : 'Free with ' + left + ' more') + '</span><button type="button" data-go="step-2">Change</button></div>';
+      if (n) html += '<div class="sb-line total"><span>Total</span><span>' + money(tot) + '</span></div>';
+      sumEl.innerHTML = html || (packed ? '' : '<p class="note">Your picks show up here.</p>');
+      addBtn.disabled = busy || !(ready || packed);
+      addBtn.textContent = busy ? 'Packing\u2026' : packed ? 'Open the cart' : left > 0 ? 'Pick ' + left + ' more first' : !bag ? 'Choose your bag first' : 'Add to cart, ' + money(tot);
     }
-    document.getElementById('sb-essentials').addEventListener('click', function () {
-      ['dry-creek-quick-refresh-hair-mist', 'still-air-rosemary-mint-deodorant', 'mojave-reset-cooling-face-mist', 'gtr-lip-butter'].forEach(function (h) { toggle(h, true); });
-      document.querySelector('.sb-bar').scrollIntoView({ behavior: 'smooth', block: 'end' });
-      try { gtag('event', 'saddlebag_essentials'); } catch (e) {}
+    sumEl.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.rm) pick(b.dataset.rm, null); else go(b.dataset.go);
+    });
+    $('sb-essentials').addEventListener('click', function () {
+      ESS.forEach(function (h) { var v = avail(h)[0]; if (v && !picks[h]) pick(h, v.id); });
+      track('saddlebag_essentials'); if (order.length >= NEED) go('step-2');
+    });
+    nextBtn.addEventListener('click', function () {
+      if (packed) return GTRCart.open();
+      go(bag ? 'step-3' : 'step-2');
     });
     addBtn.addEventListener('click', function () {
-      var c = chosen(); if (!c.length || !window.GTRCart) return;
-      var i = 0; addBtn.disabled = true; addBtn.textContent = 'Packing…';
+      if (!window.GTRCart || busy) return;
+      if (packed) return GTRCart.open();
+      var todo = order.map(function (h) { return { h: h, id: picks[h] }; }).concat({ h: BAG, id: bag }), count = todo.length, i = 0, missed = [];
+      busy = true; msg.textContent = ''; update();
       (function next() {
-        if (i >= c.length) { addBtn.disabled = false; addBtn.textContent = 'Added. Add again'; try { GTRCart.open(); } catch (e) {} return; }
-        GTRCart.addVariant(c[i++].id.split('/').pop(), 1).then(next, next);
+        if (i >= count) {
+          busy = false;
+          // Keep only what did not make it, so trying again never doubles up.
+          picks = {}; order = []; var keepBag = null;
+          missed.forEach(function (m) { if (m.h === BAG) keepBag = m.id; else { picks[m.h] = m.id; order.push(m.h); } });
+          bag = keepBag; packed = !missed.length;
+          msg.textContent = packed ? 'Packed. The bag comes off in the cart.' : 'These did not make it into the cart: ' + missed.map(function (m) { return m.h === BAG ? 'Day Ride bag' : BY[m.h].name; }).join(', ') + '. Add them from their product pages.';
+          update(); GTRCart.open(); return;
+        }
+        var t = todo[i++];
+        GTRCart.addVariant(t.id.split('/').pop(), 1).then(function (ok) { if (!ok) missed.push(t); next(); }, function () { missed.push(t); next(); });
       })();
-      try { gtag('event', 'add_saddlebag', { items: c.length }); } catch (e) {}
+      track('add_saddlebag', { items: count });
     });
+    update();
   })();
   </script>
 
