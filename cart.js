@@ -287,8 +287,11 @@
     .gtr-cart-count{font-family:'Cormorant Garamond',serif;font-size:13px;color:#6E716C;}
     .gtr-cart-close{background:none;border:none;cursor:pointer;color:#6E716C;font-size:24px;line-height:1;padding:0;transition:color 0.2s;}
     .gtr-cart-close:hover{color:#141414;}
-    .gtr-cart-items{flex:1;overflow-y:auto;padding:24px 32px;display:flex;flex-direction:column;gap:24px;}
-    .gtr-cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#6E716C;text-align:center;}
+    /* Items, bag note and pairing scroll as one, so a swipe anywhere above the footer moves the list */
+    .gtr-cart-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;}
+    .gtr-cart-header,.gtr-cart-footer,.gtr-ride,.gtr-pair{flex:none;}
+    .gtr-cart-items{flex:1 0 auto;padding:24px 32px;display:flex;flex-direction:column;gap:24px;}
+    .gtr-cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#6E716C;text-align:center;}
     .gtr-cart-item{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:start;padding-bottom:24px;border-bottom:1px solid #E2E4E0;}
     .gtr-cart-item:last-child{border-bottom:none;padding-bottom:0;}
     .gtr-item-img{width:72px;height:96px;object-fit:cover;background:#E2E4E0;}
@@ -302,7 +305,7 @@
     .gtr-item-price{font-family:'Cormorant Garamond',serif;font-size:20px;color:#141414;white-space:nowrap;}
     .gtr-item-remove{display:block;margin-top:8px;background:none;border:none;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6E716C;cursor:pointer;padding:0;transition:color 0.2s;}
     .gtr-item-remove:hover{color:#141414;}
-    .gtr-ride{display:none;margin:0 32px;padding:16px 0;border-top:1px solid #E2E4E0;}
+    .gtr-ride{display:none;margin:0 32px;padding:16px 0;border-bottom:1px solid #E2E4E0;}
     .gtr-ride.show{display:block;}
     .gtr-ride-row{display:flex;align-items:center;gap:14px;}
     .gtr-ride-dots{display:flex;gap:4px;flex:none;}
@@ -336,7 +339,7 @@
     .gtr-cart-trigger.has-items{display:flex;}
     .gtr-trigger-icon{font-size:20px;line-height:1;}
     .gtr-trigger-count{font-family:'Barlow Condensed',sans-serif;position:absolute;top:6px;right:6px;background:#B5B99A;color:#141414;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
-    @media(max-width:600px){.gtr-cart-drawer{width:100vw;right:-115vw;}.gtr-cart-header,.gtr-cart-items,.gtr-cart-footer{padding-left:20px;padding-right:20px;}.gtr-pair,.gtr-ride{margin:0 20px;}}
+    @media(max-width:600px){.gtr-cart-drawer{width:100vw;right:-115vw;}.gtr-cart-header,.gtr-cart-items,.gtr-cart-footer{padding-left:20px;padding-right:20px;}.gtr-pair,.gtr-ride{margin:0 20px;}.gtr-cart-header{padding-top:16px;padding-bottom:16px;}.gtr-cart-close{width:44px;height:44px;margin-right:-12px;}.gtr-cart-footer{padding-top:14px;padding-bottom:14px;gap:10px;}}
   `;
   document.head.appendChild(style);
 
@@ -354,9 +357,11 @@
           </div>
           <button class="gtr-cart-close" onclick="GTRCart.close()" aria-label="Close cart">×</button>
         </div>
-        <div class="gtr-cart-items" id="gtr-items"></div>
-        <div class="gtr-ride" id="gtr-ride"></div>
-        <div class="gtr-pair" id="gtr-pair"></div>
+        <div class="gtr-cart-body" tabindex="-1">
+          <div class="gtr-ride" id="gtr-ride"></div>
+          <div class="gtr-cart-items" id="gtr-items"></div>
+          <div class="gtr-pair" id="gtr-pair"></div>
+        </div>
         <div class="gtr-cart-footer" id="gtr-footer" style="display:none">
           <div class="gtr-cart-subtotal">
             <span class="gtr-subtotal-label">Subtotal</span>

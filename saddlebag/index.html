@@ -206,25 +206,27 @@
   .sb-tabs button[aria-pressed="true"]{ background:#DDE0C8; color:var(--ink); }
   .sb-tabs button:focus-visible{ outline-offset:-4px; }
   .sb-pack{ background:#DDE0C8; padding:12px 22px; font-size:14px; line-height:1.55; }
+  .sb-pack span{ margin-right:12px; }
   .sb-pack[hidden]{ display:none; }
-  .sb-pack button{ background:none; border:0; font-family:var(--sans); font-weight:500; font-size:14px; color:var(--ink); text-decoration:underline; text-underline-offset:4px; padding:8px 0; margin-left:10px; cursor:pointer; }
+  .sb-pack button{ background:none; border:0; font-family:var(--sans); font-weight:500; font-size:14px; color:var(--ink); text-decoration:underline; text-underline-offset:4px; padding:8px 0; cursor:pointer; }
   #sb-grid{ margin-top:28px; }
 
   .sb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:40px 28px; }
   .sb-item{ display:flex; flex-direction:column; min-width:0; }
   .sb-item .pcard-img{ cursor:pointer; }
-  .sb-item.on .pcard-img{ outline:2px solid var(--ink); outline-offset:-2px; }
+  .sb-item.on .pcard-img{ outline:3px solid var(--army); outline-offset:-2px; }
+  .sb-item.on .pcard-img::after,.sb-bag.on .pcard-img::after{ content:'\2713'; position:absolute; top:12px; right:12px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:var(--army); color:#F6F6F3; font-family:var(--sans); font-size:18px; }
   .sb-item a.pcard-name{ color:inherit; text-decoration:none; }
   .sb-item a.pcard-name:hover{ text-decoration:underline; text-underline-offset:3px; }
   .sb-act{ margin-top:auto; padding-top:14px; display:grid; gap:8px; }
   .sb-act select{ width:100%; min-height:44px; font-family:var(--sans); font-size:16px; padding:8px; border:1px solid rgba(20,20,20,.3); border-radius:0; background:#fff; color:var(--ink); }
   .sb-pick{ width:100%; min-height:44px; background:none; color:var(--ink); border:1px solid var(--ink); font-family:var(--sans); font-weight:400; font-size:13px; padding:10px; cursor:pointer; }
-  .sb-item.on .sb-pick,.sb-bag.on .sb-pick{ background:var(--ink); color:var(--parchment); }
+  .sb-item.on .sb-pick,.sb-bag.on .sb-pick{ background:var(--army); border-color:var(--army); color:#F6F6F3; }
   .sb-item.out{ opacity:.5; } .sb-item.out .pcard-img,.sb-pick:disabled{ cursor:default; }
 
   .sb-bags{ display:grid; grid-template-columns:repeat(2,minmax(0,340px)); gap:28px; margin-top:28px; }
   .sb-bag .pcard-img{ cursor:pointer; }
-  .sb-bag.on .pcard-img{ outline:2px solid var(--ink); outline-offset:-2px; }
+  .sb-bag.on .pcard-img{ outline:3px solid var(--army); outline-offset:-2px; }
   .sb-bag .pcard-price s{ color:#666865; margin-right:6px; }
 
   /* Follows along through steps 1 and 2, always says what to do next */
@@ -247,7 +249,7 @@
     .sb-photo{ aspect-ratio:16/9; } .sb-offer{ padding:28px 24px 32px; } .sb-offer .shop-title{ font-size:34px; }
     .sb-steps{ margin-top:22px; gap:10px; } .sb-steps a{ font-size:14px; padding-top:10px; grid-template-columns:36px 1fr; } .sb-go{ margin-top:24px; align-self:stretch; }
     .sb-wrap{ padding:0 24px; } .sb-step{ padding:44px 0 16px; }
-    .sb-pack{ padding:8px 16px; } .sb-pack button{ margin-left:0; min-height:44px; } .sb-bags{ gap:16px; }
+    .sb-pack{ padding:8px 16px; } .sb-pack button{ min-height:44px; } .sb-bags{ gap:16px; }
     .sb-bar{ margin-left:-24px; margin-right:-24px; padding:12px 96px 14px 20px; flex-direction:column; align-items:stretch; gap:10px; } .sb-prog{ font-size:14px; gap:12px; }
     .sb-line{ gap:12px; } .sb-final .sb-btn{ width:100%; }
   }
@@ -278,7 +280,7 @@
         <h2 id="s1">Pick three or more.</h2>
         <p class="note">Mix it up however you like. Everything here counts.</p>
         <div class="sb-cats"><span class="sb-cats-h" id="sb-cats-h">Choose from</span><div class="sb-tabs" id="sb-tabs" role="group" aria-labelledby="sb-cats-h"></div></div>
-        <div class="sb-pack" id="sb-pack"><span>Not sure where to start?</span><button type="button" id="sb-essentials" disabled>Pick all four of these</button></div>
+        <div class="sb-pack" id="sb-pack"><span id="sb-pack-t">Not sure where to start?</span><button type="button" id="sb-essentials" disabled>Pick all four of these</button></div>
         <div class="sb-grid" id="sb-grid"></div>
       </section>
       <section class="sb-step" id="step-2" aria-labelledby="s2">
@@ -422,6 +424,7 @@
       if (id) { picks[h] = id; if (order.indexOf(h) < 0) order.push(h); } else delete picks[h];
       update();
     }
+    function essAll() { return ESS.every(function (h) { return picks[h] || !avail(h).length; }) && order.length > 0; }
     function update() {
       var n = order.length, left = NEED - n, ready = n >= NEED && bag;
       [].forEach.call(grid.querySelectorAll('.sb-item'), function (el) {
@@ -430,6 +433,8 @@
         b.textContent = el.classList.contains('out') ? 'Sold out' : on ? 'Picked \u2713' : 'Pick this';
         b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', b.textContent + ': ' + nm);
       });
+      $('sb-pack-t').textContent = essAll() ? 'All four picked \u2713' : 'Not sure where to start?';
+      $('sb-essentials').textContent = essAll() ? 'Clear them' : 'Pick all four of these';
       [].forEach.call(bagsEl.children, function (el) {
         var on = el.dataset.v === bag, b = el.querySelector('.sb-pick'); el.classList.toggle('on', on);
         b.textContent = on ? 'Picked \u2713' : 'Pick this'; b.setAttribute('aria-pressed', on);
@@ -457,8 +462,10 @@
       if (b.dataset.rm) pick(b.dataset.rm, null); else go(b.dataset.go);
     });
     $('sb-essentials').addEventListener('click', function () {
-      ESS.forEach(function (h) { var v = avail(h)[0]; if (v && !picks[h]) pick(h, v.id); });
-      track('saddlebag_essentials'); if (order.length >= NEED) go('step-2');
+      // Stay put so the ticks are seen landing. The bar at the bottom points to step 2.
+      var all = essAll();
+      ESS.forEach(function (h) { var v = avail(h)[0]; if (all) pick(h, null); else if (v && !picks[h]) pick(h, v.id); });
+      if (!all) track('saddlebag_essentials');
     });
     nextBtn.addEventListener('click', function () {
       if (packed) return GTRCart.open();
