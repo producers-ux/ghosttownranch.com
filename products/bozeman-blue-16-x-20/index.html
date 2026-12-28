@@ -2050,7 +2050,7 @@ function buildSpecs(product, variants, ingredientsHtml) {
   // Shipping
   specs.push({
     title: 'Shipping & Returns',
-    body: `<p>${product.handle === PLUNGE_HANDLE ? 'Sets are on pre-order and ship when stock arrives. Free U.S. shipping on orders of $150 or more.' : ORDERED_IN_HANDLES.includes(product.handle) ? `Pre-order. Allow up to 6 weeks to ship.${product.handle.startsWith('match-cloche-') ? ' Contains matches, so it ships by ground within the US only.' : ''} Free U.S. shipping on orders of $150 or more.` : PREORDER_HANDLES.includes(product.handle) ? 'Pre-order. Ships when stock arrives. Free U.S. shipping on orders of $150 or more.' : 'Free U.S. shipping on orders of $150 or more.'}</p>
+    body: `<p>${product.handle === PLUNGE_HANDLE ? 'Sets are on pre-order and ship when stock arrives. Free U.S. shipping on orders of $150 or more.' : ORDERED_IN_HANDLES.includes(product.handle) ? `Pre-order. Allow up to 6 weeks to ship.${product.handle.startsWith('match-cloche-') ? ' Contains matches, so it ships by ground to the lower 48 states only.' : ''} Free U.S. shipping on orders of $150 or more.` : PREORDER_HANDLES.includes(product.handle) ? 'Pre-order. Ships when stock arrives. Free U.S. shipping on orders of $150 or more.' : 'Free U.S. shipping on orders of $150 or more.'}</p>
            ${guestMaker ? '' : `<p>For wholesale inquiries: <a href="mailto:wholesale@ghosttownranch.com" style="color:var(--dust)">wholesale@ghosttownranch.com</a></p>
            <p>Questions: <a href="mailto:howdy@ghosttownranch.com" style="color:var(--dust)">howdy@ghosttownranch.com</a></p>`}`
   });
