@@ -220,7 +220,7 @@ window.GTR_KITS = [
   "id": "kit-shave",
   "label": "The Shave",
   "title": "For the one with the beard.",
-  "copy": "Four hundred miles on the face and one sink. Wash, butter, a clean edge, a horn bowl, and a towel that dries before the next stop.",
+  "copy": "Four hundred miles on the face and one sink. Wash, butter, a clean edge and a horn bowl to work it up in.",
   "mediaStyle": "",
   "media": "<img src=\"/media/road-beardbutter.jpg\" alt=\"A fingertip of Beard Butter at a concrete sink\" loading=\"lazy\">",
   "items": [
@@ -253,13 +253,6 @@ window.GTR_KITS = [
     "sub": "The Bull in olive",
     "p": "$22",
     "from": "gtr"
-   },
-   {
-    "h": "yoshii-two-tone-chambray-hand-towel-in-black-ghost-town-ranch",
-    "name": "Chambray Hand Towel",
-    "sub": "Yoshii · Two-tone black",
-    "p": "$22",
-    "from": "gr"
    }
   ]
  },
@@ -326,14 +319,14 @@ window.GTR_KITS = [
   "id": "kit-wash-house",
   "label": "Wash House",
   "title": "For the one who takes <em>the long bath.</em>",
-  "copy": "The Plunge to start it, The Soak to settle it, a charcoal puff for the face, a stack of Japanese chambray towels and a riverbed of a mat underfoot. The bathroom, done in one go.",
+  "copy": "The Plunge to start it, The Soak to settle it, a charcoal puff for the face, a cane caddy to carry it all and a riverbed of a mat underfoot. The bathroom, done in one go.",
   "mediaStyle": "background:#EDEDEA",
-  "media": "<img src=\"https://cdn.shopify.com/s/files/1/0984/0174/7240/files/Screenshot_2026-10-25_043151.png?v=1792928013&amp;width=1200\" alt=\"Yoshii two-tone chambray towels in black, stacked\" loading=\"lazy\" style=\"object-fit:cover\">",
+  "media": "<img src=\"/guest-ranch/be-home-cane-caddy.jpg\" alt=\"Be Home Rowan woven cane caddy basket\" loading=\"lazy\" style=\"object-fit:cover\">",
   "items": [
    {
-    "h": "yoshii-two-tone-chambray-towel-set-black",
-    "name": "Chambray Towel Set",
-    "sub": "Yoshii · Bath, hand, wash",
+    "h": "behome-pali-recycled-leather-everything-basket-copy",
+    "name": "Rowan Caddy Basket",
+    "sub": "Be Home · Woven cane",
     "p": "",
     "from": "gr"
    },
