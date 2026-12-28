@@ -1392,5 +1392,50 @@
    "Be Home",
    "Shopify Collective"
   ]
+ },
+ {
+  "handle": "match-cloche-obsidian",
+  "title": "Match Cloche, Obsidian",
+  "vendor": "Skeem",
+  "tags": [
+   "guest-ranch",
+   "home"
+  ]
+ },
+ {
+  "handle": "match-cloche-sage",
+  "title": "Match Cloche, Sage",
+  "vendor": "Skeem",
+  "tags": [
+   "guest-ranch",
+   "home"
+  ]
+ },
+ {
+  "handle": "match-cloche-amber",
+  "title": "Match Cloche, Amber",
+  "vendor": "Skeem",
+  "tags": [
+   "guest-ranch",
+   "home"
+  ]
+ },
+ {
+  "handle": "wick-trimmer-matte-gold",
+  "title": "Wick Trimmer, Matte Gold",
+  "vendor": "Skeem",
+  "tags": [
+   "guest-ranch",
+   "home"
+  ]
+ },
+ {
+  "handle": "candle-snuffer-matte-gold",
+  "title": "Candle Snuffer, Matte Gold",
+  "vendor": "Skeem",
+  "tags": [
+   "guest-ranch",
+   "home"
+  ]
  }
 ]

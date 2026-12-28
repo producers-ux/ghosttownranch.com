@@ -203,7 +203,7 @@
   </url>
   <url>
     <loc>https://ghosttownranch.com/products/still-air-rosemary-mint-deodorant/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/StillAir01.png?v=1794250612</image:loc></image:image>
@@ -560,7 +560,7 @@
   </url>
   <url>
     <loc>https://ghosttownranch.com/products/the-bathrobe/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/1_d0425bfc-3cc7-4a3c-9944-23f787112bf2.png?v=1792341449</image:loc></image:image>
@@ -928,5 +928,40 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/5300-3250.jpg?v=1797961353</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/match-cloche-obsidian/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/LM27_I.jpg?v=1798480102</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/match-cloche-sage/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/LM26_I.jpg?v=1798480103</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/match-cloche-amber/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/LM8.webp?v=1798480103</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/wick-trimmer-matte-gold/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/TRIMB-wick-trimmer-gold.webp?v=1798480274</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://ghosttownranch.com/products/candle-snuffer-matte-gold/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.shopify.com/s/files/1/0984/0174/7240/files/GSNU_Gold_Candle_Snuffer.webp?v=1798480304</image:loc></image:image>
   </url>
 </urlset>
