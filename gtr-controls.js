@@ -23,6 +23,7 @@
     { t: 'Travel',          c: 'Day Ride sets and full-size carry-ons', u: '/travel/', k: 'travel carry-on carry on tsa plane flight trip road trip travel size mini minis day ride glovebox airport 3-1-1 quart bag' },
     { t: 'Gift Guide',      c: '$30 and under, under $75, the big ones', u: '/gifts/', k: 'gift gifts guide holiday christmas present stocking stuffer for him for her under 30 under 75' },
     { t: 'Dry Goods',       c: 'Wear, carry, the ranch house', u: '/dry-goods/', k: 'dry goods apparel tee tshirt hoodie sweatshirt long sleeve bag day ride carry travel clothing' },
+    { t: 'Guest Ranch',     c: 'Makers we keep company with', u: '/guest-ranch/', k: 'guest ranch guests makers brands design objects home decor room six night desk lost and found cookhouse bunkhouse skeem elisa johnson blacksaw casamera jasmine chong be home fulton craighill morihata' },
     { t: 'Ritual',          c: 'Scent + Home',  u: '/ritual/',                k: 'candle votive diffuser fragrance scent home reed' },
     { t: 'Routines',        c: 'Skin',          u: '/routines/',              k: 'serum cream eye routine morning evening skincare face' },
     { t: 'Wash House',      c: 'At the sink',   u: '/wash-house/',            k: 'hand wash soap body cream sink bath soak bath salt bath bomb' },
@@ -35,7 +36,7 @@
     { t: 'Horn Hair Brush', c: 'Coming soon · Bespoke for GTR in England', u: '/dry-goods/#hornworks', k: 'horn hair brush hairbrush boar bristle brush grooming hair tools coming soon abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
     { t: 'Boot Horn', c: '$134 · Bespoke for GTR in England', u: '/products/boot-horn/', k: 'boot horn bootjack horn shoehorn shoe horn long shoehorn boots bunkhouse abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
     { t: 'Horn Bowl', c: 'Coming soon · Bespoke for GTR in England', u: '/dry-goods/#hornworks', k: 'horn bowl catchall catch-all dish ring dish valet tray keys watch rings shave bowl shaving bowl lather shave soap bunkhouse coming soon abbeyhorn horn cattle horn ox horn handmade england made in england dry goods' },
-    { t: 'Shoehorn Keyring', c: 'Coming soon · Bespoke for GTR in England', u: '/dry-goods/#hornworks', k: 'horn shoehorn keyring key ring keychain key chain mini shoehorn fob gift abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
+    { t: 'Shoehorn Keyring', c: 'Coming soon · Bespoke for GTR in England', u: '/products/horn-shoehorn-keyring/', k: 'hornworks oxhorn horn shoehorn keyring key ring keychain key chain mini shoehorn fob gift abbeyhorn horn cattle horn cow horn handmade england made in england dry goods' },
 
     // Territories art prints (The Bull)
     { t: "The Bull", c: "Territories Art Print  ·  $85", u: "/products/gtr-territories-collection-the-bull/", k: "the bull territories territory print prints art prints posters wall decor map maps frame framed home decor art print poster wall art bull skull olive green rust sky blue 24x36 decor gift joshua tree park city midway bozeman ketchum gig harbor los olivos santa ynez st. george st george" },
@@ -68,7 +69,7 @@
     { t: "The Still", c: "Reed Diffuser  ·  $68", u: "/products/the-still-amber-glass-reed-diffuser", k: "the still reed diffuser amber glass scent fragrance home hang dried rough hewn dusk ember graze flax" },
     { t: "Desert Day Cream", c: "Moisturizer  ·  $64", u: "/products/moisturising-day-cream", k: "desert day cream moisturizer all skin types aloe juice betaine black dehydrated face-care gluten free hyaluronic acid luxurious texture moisture boost moisturiser natural certified nut shoppe-object vegan moisturising" },
     { t: "Desert Glow Hydrating Facial Oil", c: "Facial Oil  ·  $68", u: "/products/desert-glow-facial-oil", k: "desert glow hydrating facial oil avocado hydration jojoba shoppe-object" },
-    { t: "DESERT VEIL: Available in Light", c: "Medium, Tan, and Deep  ·  $55", u: "/products/desert-veil-tone-correction-barrier-protection", k: "desert veil available in light medium tan and deep face care all skin types ceramides cocoa butter damaged barrier dark spots evens tone face-care gluten free nut shoppe-object stick supports vegan white correction protection" },
+    { t: "Desert Veil", c: "CC Stick, 4 Shades  ·  $55", u: "/products/desert-veil-tone-correction-barrier-protection", k: "desert veil available in light medium tan and deep face care all skin types ceramides cocoa butter damaged barrier dark spots evens tone face-care gluten free nut shoppe-object stick supports vegan white correction protection" },
     { t: "Drawn Line", c: "Matte Lip Pigment, 2 Shades  ·  $38", u: "/products/drawn-line-matte-lip-color", k: "drawn line last light nude mauve matte lip tint makeup all skin types cream lipstick dehydrated face-care matte finish shea butter shoppe-object velvety white color" },
     { t: "Dry Creek", c: "Quick Refresh Hair Mist  ·  $39", u: "/products/dry-creek-quick-refresh-hair-mist", k: "dry creek quick refresh hair mist dry shampoo shampoo alternative waterless non-aerosol spray refresh roots oil volume travel carry-on hair-care" },
     { t: "Last Call", c: "Plant Protein Styling Gel  ·  $42", u: "/products/last-call-plant-protein-styling-gel", k: "last call plant protein styling gel hair gel styler hold soft hold side part slick back quiff crop pomade grooming barber sweet orange aloe oat panthenol vegan travel carry-on hair-care" },
@@ -99,8 +100,25 @@
     { t: "Sunup", c: "Face Care Gift Box  ·  $185", u: "/products/sunup-face-care-gift-box", k: "sunup face care gift box set rose cut the grade the hold morning routine skincare gift boxed ecocert cosmos" },
     { t: "Tall Grass Duo", c: "Shampoo + Conditioner  ·  $76", u: "/products/tall-grass-duo-shampoo-conditioner", k: "tall grass duo shampoo conditioner set bundle hair care smoky green vetiver ecocert cosmos" },
     { t: "GTR Bull Tee", c: "Ivory  ·  $48", u: "/products/gtr-bull-horn-graphic-t-shirt", k: "gtr bull tee ivory t-shirt tshirt shirt graphic tee merch dry goods" },
-    { t: "Horn Shoehorn Keyring", c: "Hornworks, Coming Soon  ·  $28", u: "/products/horn-shoehorn-keyring", k: "horn shoehorn keyring key ring shoe horn hornworks abbeyhorn oxhorn bespoke dry goods coming soon" },
-    { t: "Jane", c: "Elisa Johnson Eyewear  ·  $145", u: "/products/elisa-johnson-jane-gold-metal-amber-lens", k: "jane elisa johnson eyewear sunglasses shades glasses tortoise amber lens blue olive guest ranch" }
+    { t: "Jane", c: "Elisa Johnson Eyewear  ·  $145", u: "/products/elisa-johnson-jane-gold-metal-amber-lens", k: "jane elisa johnson eyewear sunglasses shades glasses tortoise amber lens blue olive guest ranch", g: 1 },
+
+    // ── GUEST RANCH (curated). g: 1 keeps guests below our own products in results. When a coming-soon piece
+    //    goes live, change its c to the price and its u to the product page.
+    { t: "Peyote Throw", c: "Blacksaw  ·  $598", u: "/products/blacksaw-peyote-reversible-throw/", k: "blacksaw peyote throw reversible throw blanket baby alpaca snake wool home decor bed sofa couch textile design object guest ranch", g: 1 },
+    { t: "The Bathrobe", c: "Casamera  ·  $160", u: "/products/the-bathrobe/", k: "casamera bathrobe robe waffle cotton hooded bath spa guest ranch", g: 1 },
+    { t: "Theodora Slip", c: "Jasmine Chong  ·  $500", u: "/products/theodora-midi-silk-bias-slip/", k: "jasmine chong theodora slip dress silk bias midi powder crimson dress lingerie guest ranch", g: 1 },
+    { t: "Slouchy Kate Bow", c: "Jasmine Chong  ·  $110", u: "/products/slouchy-kate-bow-headband/", k: "jasmine chong slouchy kate bow headband velvet hair accessory guest ranch", g: 1 },
+    { t: "Match Cloche, Obsidian", c: "Skeem  ·  Coming soon", u: "/guest-ranch/#room-six", k: "skeem match cloche obsidian black glass matches matchsticks match holder striker candle accessories home decor design object gift guest ranch", g: 1 },
+    { t: "Match Cloche, Sage", c: "Skeem  ·  Coming soon", u: "/guest-ranch/#cookhouse", k: "skeem match cloche sage olive green glass matches matchsticks match holder striker candle accessories home decor design object gift guest ranch", g: 1 },
+    { t: "Match Cloche, Amber", c: "Skeem  ·  Coming soon", u: "/guest-ranch/#wash-house-room", k: "skeem match cloche amber glass matches matchsticks match holder striker candle accessories home decor design object gift guest ranch", g: 1 },
+    { t: "Wick Trimmer", c: "Skeem, Matte Gold  ·  Coming soon", u: "/guest-ranch/#no-signal", k: "skeem wick trimmer matte gold candle accessories candle tools scissors home decor design object gift guest ranch", g: 1 },
+    { t: "Candle Snuffer", c: "Skeem, Matte Gold  ·  Coming soon", u: "/guest-ranch/#no-signal", k: "skeem candle snuffer matte gold brass candle accessories candle tools home decor design object gift guest ranch", g: 1 },
+    { t: "Juliet Tray", c: "Anastasio Home, Oxblood Marble  ·  $200", u: "/products/julet-oxblood-marble-braided-rope-tray/", k: "anastasio home juliet tray oxblood marble stone braided rope vanity tray catchall dresser home decor design object guest ranch", g: 1 },
+    { t: "Pali Everything Basket", c: "Be Home  ·  $172", u: "/products/pali-recycled-leather-everything-basket/", k: "be home behome pali basket recycled leather storage blankets home decor design object guest ranch", g: 1 },
+    { t: "Rowan Caddy Basket", c: "Be Home  ·  $96", u: "/products/behome-pali-recycled-leather-everything-basket-copy/", k: "be home behome rowan caddy basket woven cane bath tub storage home decor design object guest ranch", g: 1 },
+    { t: "Vintage French Butter Pot", c: "Be Home  ·  $36", u: "/products/vintage-french-stoneware-conical-butter-pot/", k: "be home behome vintage french stoneware butter pot crock kitchen home decor design object guest ranch", g: 1 },
+    { t: "Leo Dish Drying Rack", c: "Be Home  ·  $90", u: "/products/leo-dish-drying-rack-1/", k: "be home behome leo dish drying rack wood gold kitchen sink design object guest ranch", g: 1 },
+    { t: "Brush + Dustpan Set", c: "Andrée Jardin, Black  ·  $74", u: "/products/andree-jardin-mr-mrs-clynk-black-hand-brush-dustpan-and-wall-hooks/", k: "andree jardin mr mrs clynk hand brush dustpan wall hooks black broom cleaning home design object guest ranch", g: 1 }
   ];
 
   // ── HELPERS ───────────────────────────────────────────────────────────────
@@ -265,6 +283,7 @@
       })
       .map(function (i) { return { i: i, s: score(i, q) }; })
       .sort(function (a, b) {
+        if (!a.i.g !== !b.i.g) return a.i.g ? 1 : -1;   // our own products first, guests after
         if (b.s !== a.s) return b.s - a.s;
         return a.i.t.length - b.i.t.length;   // shorter, tighter names first
       })
