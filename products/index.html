@@ -1155,7 +1155,9 @@ const COMING_SOON_HANDLES = ['still-air-natural-deodorant', 'the-wash-house', 'l
 const LIP_BUTTER_HANDLE = 'lip-butter';
 const LIP_BUTTER_HANDLES = [LIP_BUTTER_HANDLE, 'gtr-lip-butter'];
 const PLUNGE_HANDLE = 'the-plunge-salt-moon-bath-bomb-set-of-3';
-const PREORDER_HANDLES = [PLUNGE_HANDLE]; // Lip Butter came off pre-order Dec 17, 2026 (in stock at Blanka)
+// Skeem pieces are ordered from the maker as orders come in. Take a handle out of here once it is in stock.
+const ORDERED_IN_HANDLES = ['match-cloche-obsidian', 'match-cloche-sage', 'match-cloche-amber', 'wick-trimmer-matte-gold', 'candle-snuffer-matte-gold'];
+const PREORDER_HANDLES = [PLUNGE_HANDLE, ...ORDERED_IN_HANDLES]; // Lip Butter came off pre-order Dec 17, 2026 (in stock at Blanka)
 // Made in North America and the formula includes color additives, so the EU-formulated,
 // vegan and "no dyes" claims that the rest of the line carries must not show on these.
 const NA_MADE_HANDLES = LIP_BUTTER_HANDLES;
@@ -1730,7 +1732,7 @@ function renderProduct(product) {
         const pre = !(handle === PLUNGE_HANDLE && /^Single/i.test((v && v.title) || ''));
         atcBtn.textContent = pre ? 'Pre-Order' : 'Add to Cart';
         atcBtn.dataset.label = pre ? 'Pre-Order' : 'Add to Cart';
-        comingSoonNote.textContent = 'Pre-Order \u00b7 Coming Soon';
+        comingSoonNote.textContent = ORDERED_IN_HANDLES.includes(handle) ? 'Pre-Order \u00b7 Allow up to 6 weeks to ship' : 'Pre-Order \u00b7 Coming Soon';
         comingSoonNote.style.display = pre ? 'block' : 'none';
       };
       window.gtrSyncPreorder(selectedVariant);
@@ -2045,7 +2047,7 @@ function buildSpecs(product, variants, ingredientsHtml) {
   // Shipping
   specs.push({
     title: 'Shipping & Returns',
-    body: `<p>${product.handle === PLUNGE_HANDLE ? 'Sets are on pre-order and ship when stock arrives. Free U.S. shipping on orders of $150 or more.' : PREORDER_HANDLES.includes(product.handle) ? 'Pre-order. Ships when stock arrives. Free U.S. shipping on orders of $150 or more.' : 'Free U.S. shipping on orders of $150 or more.'}</p>
+    body: `<p>${product.handle === PLUNGE_HANDLE ? 'Sets are on pre-order and ship when stock arrives. Free U.S. shipping on orders of $150 or more.' : ORDERED_IN_HANDLES.includes(product.handle) ? `Pre-order. Allow up to 6 weeks to ship.${product.handle.startsWith('match-cloche-') ? ' Contains matches, so it ships by ground within the US only.' : ''} Free U.S. shipping on orders of $150 or more.` : PREORDER_HANDLES.includes(product.handle) ? 'Pre-order. Ships when stock arrives. Free U.S. shipping on orders of $150 or more.' : 'Free U.S. shipping on orders of $150 or more.'}</p>
            ${guestMaker ? '' : `<p>For wholesale inquiries: <a href="mailto:wholesale@ghosttownranch.com" style="color:var(--dust)">wholesale@ghosttownranch.com</a></p>
            <p>Questions: <a href="mailto:howdy@ghosttownranch.com" style="color:var(--dust)">howdy@ghosttownranch.com</a></p>`}`
   });
