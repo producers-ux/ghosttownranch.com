@@ -609,6 +609,18 @@
     });
     render({});
 
+    // Links like /guest-ranch/#cookhouse: rooms are drawn by script, so go to the room once drawn (unless the visitor already moved).
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) { window.addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
+    function toRoom() {
+      if (moved || location.hash.length < 2) return;
+      var r = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!r) return;
+      var bar = document.querySelector('nav, header');
+      window.scrollTo({ top: r.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 80) - 12, behavior: 'instant' });
+    }
+    toRoom();
+    window.addEventListener('load', function () { toRoom(); setTimeout(toRoom, 600); setTimeout(toRoom, 1500); });
+
     var handles = {};
     TRIPS.concat(HOUSE, MOTEL, [LEAD]).forEach(function (st) { st.bag.forEach(function (it) { if (it[0]) handles[it[0]] = 1; }); });
     var list = Object.keys(handles);
@@ -623,6 +635,7 @@
       list.forEach(function (h, i) { live[h] = (j.data && j.data['p' + i]) || null; });
       LIVE = live;
       render(live);
+      toRoom();
     }).catch(function () {});
   })();
   </script>
