@@ -220,7 +220,7 @@ window.GTR_KITS = [
   "id": "kit-shave",
   "label": "The Shave",
   "title": "For the one with the beard.",
-  "copy": "Four hundred miles on the face and one sink. Wash, butter, a clean edge and a horn bowl to work it up in.",
+  "copy": "Four hundred miles on the face and one sink. Wash, butter, tweezers for the strays and a horn bowl to work it up in.",
   "mediaStyle": "",
   "media": "<img src=\"/media/road-beardbutter.jpg\" alt=\"A fingertip of Beard Butter at a concrete sink\" loading=\"lazy\">",
   "items": [
@@ -230,13 +230,6 @@ window.GTR_KITS = [
     "sub": "Beard Wash + Beard Butter",
     "p": "$68",
     "from": "gtr"
-   },
-   {
-    "h": "henson-shaving-al13-v2-mild-safety-razor",
-    "name": "AL13 Safety Razor",
-    "sub": "Henson Shaving",
-    "p": "$69.99",
-    "from": "gr"
    },
    {
     "h": null,
