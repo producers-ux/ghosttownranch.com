@@ -120,6 +120,18 @@
       footer{ padding:40px 24px; }
     }
   
+    /* jump links land below the fixed menu and the sticky category bar */
+    .shop-sec[id], .apo-head[id], .fr[id]{ scroll-margin-top:136px; }
+    .apo-head{ max-width:1500px; margin:48px auto 0; padding:40px 48px 0; border-top:1px solid rgba(93,100,58,0.22); display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:14px 32px; }
+    .apo-title{ font-family:var(--serif); font-weight:300; font-size:clamp(38px,5vw,72px); line-height:1; text-transform:uppercase; letter-spacing:0.02em; }
+    .apo-links{ display:flex; gap:28px; }
+    .apo-links a{ font-size:13px; color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(20,20,20,0.35); padding:6px 0; }
+    .dg-rest{ margin-top:48px; }
+    @media (max-width:640px){
+      .shop-sec[id], .apo-head[id], .fr[id]{ scroll-margin-top:112px; }
+      .apo-head{ margin:32px 24px 0; padding:32px 0 0; }
+      .dg-rest{ margin-top:32px; }
+    }
     /* ── TOP NAV (injected by /nav.js) ── */
     #gtr-shared-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -188,14 +200,9 @@
 
   <nav class="chips" aria-label="Shop categories">
       <a href="#start-here">Start here</a>
-      <a href="#territories">Territories</a>
-      <a href="#routines">Face</a>
-      <a href="#saddlebag">Saddlebag</a>
-      <a href="#hair">Hair</a>
-      <a href="#wash-house">Bath + Body</a>
+      <a href="#apothecary">Apothecary</a>
       <a href="#ritual">Scent + Home</a>
       <a href="#dry-goods">Dry Goods</a>
-      <a href="/guest-ranch/#the-motel">Shop the room &rarr;</a>
       <a href="/gifts/">Gifts &rarr;</a>
   </nav>
 
@@ -206,39 +213,38 @@
         <p class="sec-note">New to the Ranch? These are the ones people reach for first.</p>
       </div>
       <div class="pgrid">
+        <a class="pcard" href="https://ghosttownranch.com/products/the-wash/"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/thewashall4.png?v=1796513419&width=800" alt="The Wash hand wash in four scents" loading="lazy"><span class="best-badge">Bestseller</span></div><div class="pcard-name">The Wash</div><div class="pcard-sub">Hydrating Hand Wash, four scents</div><div class="pcard-price">$44</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/hand-cream-citrus-pink-pepper"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/HandCream-citruspepper.png?v=1793384753" alt="Silk Skin Hand Cream" loading="lazy"><span class="best-badge">A Ranch Favorite</span></div><div class="pcard-name">Silk Skin</div><div class="pcard-sub">Hand Cream, two scents</div><div class="pcard-price">$46</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/golden-hour-body-oil"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/goldenhourbodyoil05.png?v=1793386223" alt="Golden Hour Body Oil" loading="lazy"></div><div class="pcard-name">Golden Hour</div><div class="pcard-sub">Body Oil</div><div class="pcard-price">$68</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/boot-horn"><div class="pcard-img"><img src="/media/horn-shoehorn.jpg" alt="Horn boot horn marked with the Bull in silver" loading="lazy"></div><div class="pcard-name">Boot Horn</div><div class="pcard-sub">Horn · Made for GTR in England</div><div class="pcard-price">$134</div></a>
         <a class="pcard" href="https://ghosttownranch.com/products/ranch-water-body-room-fragrance"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/Ranchwater-hangdried1.png?v=1792696497" alt="Ranch Water Body + Room Fragrance" loading="lazy"><span class="best-badge">Bestseller</span></div><div class="pcard-name">Ranch Water</div><div class="pcard-sub">Body + Room Fragrance</div><div class="pcard-price">$88</div></a>
         <a class="pcard" href="https://ghosttownranch.com/products/outlaws-reserve-2-in-1-hair-skin-rinse"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/outlawfinal.png?v=1793400721" alt="Outlaw's Reserve Hair + Body Wash" loading="lazy"><span class="best-badge">Bestseller</span></div><div class="pcard-name">Outlaw's Reserve</div><div class="pcard-sub">2-in-1 Hair + Body Wash</div><div class="pcard-price">$55</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/gtr-beard-butter"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/LongRideBB_be2611d7-276b-4778-961f-109a43e9db98.png?v=1792366233&width=1200" alt="GTR Beard Butter in a black tin with the Bull" loading="lazy"></div><div class="pcard-name">Beard Butter</div><div class="pcard-sub">Shea + Babassu, Unscented</div><div class="pcard-price">$36</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/trail-light-travel-soy-candle"><div class="pcard-img"><img src="https://or-cre.com/cdn/shop/files/Traillightmain.png?v=1789318850&width=1200" alt="Trail Light Travel Soy Candle" loading="lazy"></div><div class="pcard-name">Trail Light</div><div class="pcard-sub">Travel Soy Candle, with Lid</div><div class="pcard-price">$28</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/dry-creek-quick-refresh-hair-mist"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/drycreekquickrefresh.png?v=1793373965" alt="Dry Creek Dry Shampoo Mist" loading="lazy"></div><div class="pcard-name">Dry Creek</div><div class="pcard-sub">Quick Refresh Hair Mist</div><div class="pcard-price">$39</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/the-wash/"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/thewashall4.png?v=1796513419&width=800" alt="The Wash hand wash in four scents" loading="lazy"><span class="best-badge">Bestseller</span></div><div class="pcard-name">The Wash</div><div class="pcard-sub">Hydrating Hand Wash, three scents</div><div class="pcard-price">$44</div></a>
         <a class="pcard" href="https://ghosttownranch.com/products/drawn-line-matte-lip-color"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/Drawnlinewhitebullbox.png?v=1794434307" alt="Drawn Line Matte Lip Pigment" loading="lazy"></div><div class="pcard-name">Drawn Line</div><div class="pcard-sub">Matte Lip Pigment</div><div class="pcard-price">$38</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/golden-hour-body-oil"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/goldenhourbodyoil05.png?v=1793386223" alt="Golden Hour Body Oil" loading="lazy"></div><div class="pcard-name">Golden Hour</div><div class="pcard-sub">Body Oil</div><div class="pcard-price">$68</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/gtr-beard-butter"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/LongRideBB_be2611d7-276b-4778-961f-109a43e9db98.png?v=1792366233&width=1200" alt="GTR Beard Butter in a black tin with the Bull" loading="lazy"></div><div class="pcard-name">Beard Butter</div><div class="pcard-sub">Shea + Babassu, Unscented</div><div class="pcard-price">$36</div></a>
       </div>
     </section>
 
-  <section class="shop-sec terr-band" id="territories">
-      <div class="terr-lead">
-        <div class="terr-copy">
-          <div class="terr-eyebrow">Wall Art</div>
-          <h2 class="sec-title">Territories</h2>
-          <p class="sec-note">The Bull is our mark. For the Territories series we commissioned Tejas Country Club to set it on the places that feel like home ground, from the high desert to the mountain towns. Olive Green, Rust and Sky Blue, printed on museum-quality matte paper.</p>
-          <a class="terr-cta" href="/products/gtr-territories-collection-the-bull/">Find your town &rarr;</a>
-        </div>
-        <div class="terr-hero">
-          <a class="pcard" data-static href="/products/gtr-territories-collection-the-bull/"><div class="pcard-img"><img src="/territories-29palms-1400.jpg" alt="The Bull print, 29 Palms, framed in a hallway at the ranch" loading="lazy"><img class="alt" src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/GhostTown_JT_Skull_Olive_8affd9ea-03b5-4e2c-99a2-7911ea1adca3.jpg?v=1788474871&amp;width=800" alt="The Bull print, Joshua Tree, olive green" loading="lazy"></div><div class="pcard-name">The Bull</div><div class="pcard-sub">Art Print · Choose your city, colorway and size · 16″×20″ or 24″×36″</div><div class="pcard-price">from $45</div><span hidden>Joshua Tree 29 Palms Palm Springs Desert Hot Springs Park City Midway Bozeman Ketchum Gig Harbor Los Olivos Santa Ynez St. George Olive Green Rust Sky Blue poster wall art</span></a>
-        </div>
+
+  <div class="apo-head" id="apothecary">
+    <h2 class="apo-title">Apothecary</h2>
+    <p class="apo-links"><a href="#wash-house">Bath + Body</a><a href="#routines">Face</a><a href="#hair">Hair</a></p>
+  </div>
+
+  <section class="shop-sec" id="wash-house">
+      <div class="sec-head">
+        <h2 class="sec-title">Bath + Body</h2>
+        <p class="sec-note"><a class="inline-link" href="/wash-house/">Hands, bath and body &rarr;</a></p>
       </div>
-      <div class="terr-row" aria-label="Territories prints by town">
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=ghost-town-ranch-skull-joshua-tree-red-orange"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/4b24e0f5-13bb-4d20-a0f2-5ac5cd3491bb.jpg?v=1788474872&amp;width=600" alt="The Bull print, Joshua Tree, Rust" loading="lazy"></span><span class="terr-city">Joshua Tree</span><span class="terr-state">California</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=park-city-blue-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/dece5140-5858-4bd0-b624-ced71ddc45ef.jpg?v=1788538500&amp;width=600" alt="The Bull print, Park City, Sky Blue" loading="lazy"></span><span class="terr-city">Park City</span><span class="terr-state">Utah</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=bozeman-olive-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/c73c689d-3755-4e3a-9de8-3e0a58876891.jpg?v=1788538511&amp;width=600" alt="The Bull print, Bozeman, Olive Green" loading="lazy"></span><span class="terr-city">Bozeman</span><span class="terr-state">Montana</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=los-olivos-rust-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/d0e4cd4a-b258-4e72-872e-bd131aee2d41.jpg?v=1788538507&amp;width=600" alt="The Bull print, Los Olivos, Rust" loading="lazy"></span><span class="terr-city">Los Olivos</span><span class="terr-state">California</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=gig-harbor-blue-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/c0548a9d-9612-4e18-8395-27a85f65ddbb.jpg?v=1788538506&amp;width=600" alt="The Bull print, Gig Harbor, Sky Blue" loading="lazy"></span><span class="terr-city">Gig Harbor</span><span class="terr-state">Washington</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=ketchum-olive-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/e2c86578-0967-45b4-a6fb-35fef701864f.jpg?v=1788538509&amp;width=600" alt="The Bull print, Ketchum, Olive Green" loading="lazy"></span><span class="terr-city">Ketchum</span><span class="terr-state">Idaho</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=santa-ynez-rust-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/83d5f92f-cab4-4192-a0d2-1de1911fd6f2.jpg?v=1788538510&amp;width=600" alt="The Bull print, Santa Ynez, Rust" loading="lazy"></span><span class="terr-city">Santa Ynez</span><span class="terr-state">California</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=st-george-blue-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/85205e53-d4c6-43cc-ae41-ec132037a95d.jpg?v=1788538562&amp;width=600" alt="The Bull print, St. George, Sky Blue" loading="lazy"></span><span class="terr-city">St. George</span><span class="terr-state">Utah</span></a>
-          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=midway-rust-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/e16aed88-08c4-4622-9244-c0b46933cf22.jpg?v=1788538510&amp;width=600" alt="The Bull print, Midway, Rust" loading="lazy"></span><span class="terr-city">Midway</span><span class="terr-state">Utah</span></a>
+      <div class="pgrid three">
+        <a class="pcard" href="https://ghosttownranch.com/products/the-wash/"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/thewashall4.png?v=1796513419&width=800" alt="The Wash hand wash in four scents" loading="lazy"><span class="best-badge">Bestseller</span></div><div class="pcard-name">The Wash</div><div class="pcard-sub">Hydrating Hand Wash, four scents</div><div class="pcard-price">$44</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/hand-cream-citrus-pink-pepper"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/HandCream-citruspepper.png?v=1793384753" alt="Silk Skin Hand Cream" loading="lazy"><span class="best-badge">A Ranch Favorite</span></div><div class="pcard-name">Silk Skin</div><div class="pcard-sub">Hand Cream, two scents</div><div class="pcard-price">$46</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/nourish-hand-cream"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/nourishhandcream.png?v=1797465275&amp;width=1200" alt="Nourish hand treatment in a white tube with the Bull" loading="lazy"></div><div class="pcard-name">Nourish</div><div class="pcard-sub">Avocado + Jojoba Hand Treatment</div><div class="pcard-price">$34</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/golden-hour-body-oil"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/goldenhourbodyoil05.png?v=1793386223" alt="Golden Hour Body Oil" loading="lazy"></div><div class="pcard-name">Golden Hour</div><div class="pcard-sub">Body Oil</div><div class="pcard-price">$68</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/the-plunge-salt-moon-bath-bomb-set-of-3"><div class="pcard-img"><img src="https://or-cre.com/cdn/shop/files/GTRBathbombset.png?v=1791555469&width=1200" alt="The Plunge Bath Bomb Set of 3, Salt Moon and Windbreak" loading="lazy"></div><div class="pcard-name">The Plunge</div><div class="pcard-sub">Bath Bomb, Single or Set of 3</div><div class="pcard-price">From $16</div><span class="soon-badge soon-badge-below">Sets on Pre-Order</span></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/the-soak-lights-out"><div class="pcard-img"><img src="https://shop.ghosttownranch.com/cdn/shop/files/thesoaklightsout.png?v=1792157299&amp;width=1200" alt="The Soak Bath Salt in Lights Out, with dried lavender and cornflower" loading="lazy"></div><div class="pcard-name">The Soak</div><div class="pcard-sub">Bath Salt, Lights Out</div><div class="pcard-price">$38</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/still-air-rosemary-mint-deodorant"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/StillAir01.png?v=1794250612" alt="Still Air, Rosemary + Mint Deodorant" loading="lazy"></div><div class="pcard-name">Still Air</div><div class="pcard-sub">Rosemary + Mint Deodorant</div><div class="pcard-price">$32</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/sustainable-sink-tray"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/sinktray_1.png" alt="Sink Tray Sustainable" loading="lazy"></div><div class="pcard-name">Sink Tray</div><div class="pcard-sub">Sustainable</div><div class="pcard-price">From $37</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/body-care-gift-box-1"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/washstandgiftbox.png?v=1795118227" alt="Washstand hand gift box" loading="lazy"></div><div class="pcard-name">Washstand</div><div class="pcard-sub">Gift Box · Hand Wash + Hand Cream</div><div class="pcard-price">$78</div></a>
       </div>
     </section>
 
@@ -330,23 +336,6 @@
       </div>
     </section>
 
-  <section class="shop-sec" id="wash-house">
-      <div class="sec-head">
-        <h2 class="sec-title">Bath + Body</h2>
-        <p class="sec-note"><a class="inline-link" href="/wash-house/">Hands, bath and body &rarr;</a></p>
-      </div>
-      <div class="pgrid three">
-        <a class="pcard" href="https://ghosttownranch.com/products/the-wash/"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/thewashall4.png?v=1796513419&width=800" alt="The Wash hand wash in four scents" loading="lazy"><span class="best-badge">Bestseller</span></div><div class="pcard-name">The Wash</div><div class="pcard-sub">Hydrating Hand Wash, three scents</div><div class="pcard-price">$44</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/hand-cream-citrus-pink-pepper"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/HandCream-citruspepper.png?v=1793384753" alt="Silk Skin Hand Cream" loading="lazy"><span class="best-badge">A Ranch Favorite</span></div><div class="pcard-name">Hand Cream</div><div class="pcard-sub">Two Scents</div><div class="pcard-price">$46</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/nourish-hand-cream"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/nourishhandcream.png?v=1797465275&amp;width=1200" alt="Nourish hand treatment in a white tube with the Bull" loading="lazy"></div><div class="pcard-name">Nourish</div><div class="pcard-sub">Avocado + Jojoba Hand Treatment</div><div class="pcard-price">$34</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/golden-hour-body-oil"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/goldenhourbodyoil05.png?v=1793386223" alt="Golden Hour Body Oil" loading="lazy"></div><div class="pcard-name">Golden Hour</div><div class="pcard-sub">Body Oil</div><div class="pcard-price">$68</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/the-plunge-salt-moon-bath-bomb-set-of-3"><div class="pcard-img"><img src="https://or-cre.com/cdn/shop/files/GTRBathbombset.png?v=1791555469&width=1200" alt="The Plunge Bath Bomb Set of 3, Salt Moon and Windbreak" loading="lazy"></div><div class="pcard-name">The Plunge</div><div class="pcard-sub">Bath Bomb, Single or Set of 3</div><div class="pcard-price">From $16</div><span class="soon-badge soon-badge-below">Sets on Pre-Order</span></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/the-soak-lights-out"><div class="pcard-img"><img src="https://shop.ghosttownranch.com/cdn/shop/files/thesoaklightsout.png?v=1792157299&amp;width=1200" alt="The Soak Bath Salt in Lights Out, with dried lavender and cornflower" loading="lazy"></div><div class="pcard-name">The Soak</div><div class="pcard-sub">Bath Salt, Lights Out</div><div class="pcard-price">$38</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/still-air-rosemary-mint-deodorant"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/StillAir01.png?v=1794250612" alt="Still Air, Rosemary + Mint Deodorant" loading="lazy"></div><div class="pcard-name">Still Air</div><div class="pcard-sub">Rosemary + Mint Deodorant</div><div class="pcard-price">$32</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/sustainable-sink-tray"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/sinktray_1.png" alt="Sink Tray Sustainable" loading="lazy"></div><div class="pcard-name">Sink Tray</div><div class="pcard-sub">Sustainable</div><div class="pcard-price">From $37</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/body-care-gift-box-1"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/washstandgiftbox.png?v=1795118227" alt="Washstand hand gift box" loading="lazy"></div><div class="pcard-name">Washstand</div><div class="pcard-sub">Gift Box · Hand Wash + Hand Cream</div><div class="pcard-price">$78</div></a>
-      </div>
-    </section>
 
   <section class="shop-sec" id="ritual">
       <div class="sec-head">
@@ -370,11 +359,15 @@
         <h2 class="sec-title">Dry Goods</h2>
         <p class="sec-note">For the road, the ranch house and everything you carry. More from the makers we keep company with on <a class="inline-link" href="/guest-ranch/">Guest Ranch</a>.</p>
       </div>
-      <div class="pgrid">
+      <div class="pgrid three">
         <a class="pcard" href="https://ghosttownranch.com/products/gtr-unisex-tee-in-black-or-bone"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/GTRTees.png?v=1794860637" alt="GTR Unisex Tee in bone and black, worn on the road" loading="lazy"><img class="alt" src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/Ghost-Town-Ranch-GTR-Bull-Icon-Tee-Black.png?v=1776732807" alt="" aria-hidden="true" loading="lazy"></div><div class="pcard-name">Tee</div><div class="pcard-sub">Unisex</div><div class="pcard-price">$53</div></a>
-        <a class="pcard" href="https://ghosttownranch.com/products/night-desk-ghost-town-usa-dad-cap"><div class="pcard-img"><img src="" alt="GTR cap, black with off-white embroidery" loading="lazy"></div><div class="pcard-name">GTR Cap</div><div class="pcard-sub">Night Desk, Late Checkout, Do Not Disturb, GTR Bull · Black + Stone</div><div class="pcard-price">$38</div></a>
+        <a class="pcard" href="/products/gtr-bull-horn-graphic-t-shirt/" data-handle="gtr-bull-horn-graphic-t-shirt"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/6852203487808079212_2048_gpu.jpg?v=1796560189&amp;width=900" alt="GTR Bull Tee in ivory" loading="lazy"></div><div class="pcard-name">Bull Tee</div><div class="pcard-sub">Ivory</div><div class="pcard-price" data-price></div></a>
         <a class="pcard" href="https://ghosttownranch.com/products/gtr-garment-dyed-long-sleeve-tee"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/gtrlongsleevet_7f85fef8-7931-4035-b583-ef9469afcef5.png?v=1792423825" alt="Long-Sleeve Tee Garment-Dyed" loading="lazy"></div><div class="pcard-name">Long-Sleeve Tee</div><div class="pcard-sub">Garment-Dyed</div><div class="pcard-price">$64</div></a>
+        <a class="pcard" href="https://ghosttownranch.com/products/night-desk-ghost-town-usa-dad-cap"><div class="pcard-img"><img src="" alt="GTR cap, black with off-white embroidery" loading="lazy"></div><div class="pcard-name">GTR Cap</div><div class="pcard-sub">Night Desk, Late Checkout, Do Not Disturb, GTR Bull · Black + Stone</div><div class="pcard-price">$38</div></a>
+        <a class="pcard" href="/products/copy-of-night-desk-ghost-town-usa-dad-cap/" data-handle="copy-of-night-desk-ghost-town-usa-dad-cap"><div class="pcard-img"><img src="" alt="GTR Bull cap in stone" loading="lazy"></div><div class="pcard-name">Bull Cap</div><div class="pcard-sub">Stone</div><div class="pcard-price" data-price></div></a>
         <a class="pcard" href="https://ghosttownranch.com/products/day-ride-bag"><div class="pcard-img"><img src="https://or-cre.com/cdn/shop/files/DayRide1.png?v=1791293321&width=1200" alt="Day Ride padded zipper bag in black and white" loading="lazy"></div><div class="pcard-name">Day Ride</div><div class="pcard-sub">Padded Zipper Bag, Black + White</div><div class="pcard-price">$30</div></a>
+      </div>
+      <div class="pgrid dg-rest">
         <div class="soon-intro"><div class="soon-intro-label">Horn</div><div class="soon-intro-title">Nothing wasted</div><p class="sec-note" style="margin-top:10px;max-width:640px;">Every piece starts as cattle horn, a byproduct of the herd that would otherwise go to waste. Abbeyhorn has shaped it in England since 1749, and each one carries our Bull in silver: a ranch brand, marked on the herd's own horn. Horn doesn&#39;t snag or hold static, and it takes on a polish the more you use it. No two are the same color. Made to keep.</p></div>
         <a class="pcard" href="https://ghosttownranch.com/products/horn-comb"><div class="pcard-img"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/horncomb.png?v=1796048426" alt="Pocket comb in cow horn, marked with the Bull in silver" loading="lazy"></div><div class="pcard-name">Beard + Pocket Comb</div><div class="pcard-sub">Horn · Made for GTR in England</div><div class="pcard-price">$38</div></a>
         <a class="pcard soon" href="/#signup"><div class="pcard-img"><img src="/media/horn-brush.jpg" alt="Horn and boar bristle hairbrush marked with the Bull" loading="lazy"><span class="soon-badge">Coming Soon</span></div><div class="pcard-name">Horn Hair Brush</div><div class="pcard-sub">Horn + Boar Bristle · Made for GTR in England</div><div class="pcard-price soon-text">Join the waitlist</div></a>
@@ -401,6 +394,31 @@
         <a class="pcard" href="/products/leo-dish-drying-rack-1/"><div class="pcard-img"><img src="" alt="Be Home Leo Dish Drying Rack" loading="lazy"></div><div class="pcard-name">Leo Dish Drying Rack</div><div class="pcard-sub">Be Home</div><div class="pcard-price"></div></a>
         <a class="pcard" href="/products/theodora-midi-silk-bias-slip/"><div class="pcard-img"><img src="" alt="Jasmine Chong Theodora silk bias slip" loading="lazy"></div><div class="pcard-name">Theodora Slip</div><div class="pcard-sub">Jasmine Chong</div><div class="pcard-price"></div></a>
         <a class="pcard" href="/products/slouchy-kate-bow-headband/"><div class="pcard-img"><img src="" alt="Jasmine Chong Slouchy Kate silk velvet bow headband" loading="lazy"></div><div class="pcard-name">Slouchy Kate Bow</div><div class="pcard-sub">Jasmine Chong</div><div class="pcard-price"></div></a>
+      </div>
+    </section>
+
+  <section class="shop-sec terr-band" id="territories">
+      <div class="terr-lead">
+        <div class="terr-copy">
+          <div class="terr-eyebrow">Wall Art</div>
+          <h2 class="sec-title">Territories</h2>
+          <p class="sec-note">The Bull is our mark. For the Territories series we commissioned Tejas Country Club to set it on the places that feel like home ground, from the high desert to the mountain towns. Olive Green, Rust and Sky Blue, printed on museum-quality matte paper.</p>
+          <a class="terr-cta" href="/products/gtr-territories-collection-the-bull/">Find your town &rarr;</a>
+        </div>
+        <div class="terr-hero">
+          <a class="pcard" data-static href="/products/gtr-territories-collection-the-bull/"><div class="pcard-img"><img src="/territories-29palms-1400.jpg" alt="The Bull print, 29 Palms, framed in a hallway at the ranch" loading="lazy"><img class="alt" src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/GhostTown_JT_Skull_Olive_8affd9ea-03b5-4e2c-99a2-7911ea1adca3.jpg?v=1788474871&amp;width=800" alt="The Bull print, Joshua Tree, olive green" loading="lazy"></div><div class="pcard-name">The Bull</div><div class="pcard-sub">Art Print · Choose your city, colorway and size · 16″×20″ or 24″×36″</div><div class="pcard-price">from $45</div><span hidden>Joshua Tree 29 Palms Palm Springs Desert Hot Springs Park City Midway Bozeman Ketchum Gig Harbor Los Olivos Santa Ynez St. George Olive Green Rust Sky Blue poster wall art</span></a>
+        </div>
+      </div>
+      <div class="terr-row" aria-label="Territories prints by town">
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=ghost-town-ranch-skull-joshua-tree-red-orange"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/4b24e0f5-13bb-4d20-a0f2-5ac5cd3491bb.jpg?v=1788474872&amp;width=600" alt="The Bull print, Joshua Tree, Rust" loading="lazy"></span><span class="terr-city">Joshua Tree</span><span class="terr-state">California</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=park-city-blue-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/dece5140-5858-4bd0-b624-ced71ddc45ef.jpg?v=1788538500&amp;width=600" alt="The Bull print, Park City, Sky Blue" loading="lazy"></span><span class="terr-city">Park City</span><span class="terr-state">Utah</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=bozeman-olive-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/c73c689d-3755-4e3a-9de8-3e0a58876891.jpg?v=1788538511&amp;width=600" alt="The Bull print, Bozeman, Olive Green" loading="lazy"></span><span class="terr-city">Bozeman</span><span class="terr-state">Montana</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=los-olivos-rust-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/d0e4cd4a-b258-4e72-872e-bd131aee2d41.jpg?v=1788538507&amp;width=600" alt="The Bull print, Los Olivos, Rust" loading="lazy"></span><span class="terr-city">Los Olivos</span><span class="terr-state">California</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=gig-harbor-blue-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/c0548a9d-9612-4e18-8395-27a85f65ddbb.jpg?v=1788538506&amp;width=600" alt="The Bull print, Gig Harbor, Sky Blue" loading="lazy"></span><span class="terr-city">Gig Harbor</span><span class="terr-state">Washington</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=ketchum-olive-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/e2c86578-0967-45b4-a6fb-35fef701864f.jpg?v=1788538509&amp;width=600" alt="The Bull print, Ketchum, Olive Green" loading="lazy"></span><span class="terr-city">Ketchum</span><span class="terr-state">Idaho</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=santa-ynez-rust-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/83d5f92f-cab4-4192-a0d2-1de1911fd6f2.jpg?v=1788538510&amp;width=600" alt="The Bull print, Santa Ynez, Rust" loading="lazy"></span><span class="terr-city">Santa Ynez</span><span class="terr-state">California</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=st-george-blue-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/85205e53-d4c6-43cc-ae41-ec132037a95d.jpg?v=1788538562&amp;width=600" alt="The Bull print, St. George, Sky Blue" loading="lazy"></span><span class="terr-city">St. George</span><span class="terr-state">Utah</span></a>
+          <a class="terr-print" href="/products/gtr-territories-collection-the-bull/?print=midway-rust-24-x-36"><span class="terr-frame"><img src="https://cdn.shopify.com/s/files/1/0984/0174/7240/files/e16aed88-08c4-4622-9244-c0b46933cf22.jpg?v=1788538510&amp;width=600" alt="The Bull print, Midway, Rust" loading="lazy"></span><span class="terr-city">Midway</span><span class="terr-state">Utah</span></a>
       </div>
     </section>
 
@@ -461,6 +479,7 @@
           sec.style.display = any ? '' : 'none';
         });
         if (chips) chips.style.display = q ? 'none' : '';
+        var ah = document.querySelector('.apo-head'); if (ah) ah.style.display = q ? 'none' : '';
         note.textContent = q ? (total + (total === 1 ? ' result' : ' results') + ' for \u201c' + q + '\u201d') : '';
       }
       var q0 = new URLSearchParams(location.search).get('q');

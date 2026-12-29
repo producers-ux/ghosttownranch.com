@@ -1,11 +1,11 @@
 (function () {
+  // Four links. Each one lands on its section of the Shop page.
+  // "also" lists the older category pages that light up the same link.
   const links = [
-    { href: '/shop/', label: 'Shop' },
-    { href: '/routines/', label: 'Face' },
-    { href: '/hair/', label: 'Hair' },
-    { href: '/wash-house/', label: 'Bath + Body' },
-    { href: '/ritual/', label: 'Scent + Home' },
-    { href: '/dry-goods/', label: 'Dry Goods' },
+    { href: '/shop/', label: 'Shop', also: ['/shop/'] },
+    { href: '/shop/#apothecary', label: 'Apothecary', also: ['/routines/', '/wash-house/', '/hair/'] },
+    { href: '/shop/#ritual', label: 'Scent + Home', also: ['/ritual/'] },
+    { href: '/shop/#dry-goods', label: 'Dry Goods', also: ['/dry-goods/', '/hornworks/'] },
   ];
 
   const path = window.location.pathname;
@@ -20,7 +20,7 @@
     <div class="nav-right">
       <ul class="nav-links" id="gtr-nav-links">
         ${links.map(l => `
-          <li><a href="${l.href}"${path.startsWith(l.href) ? ' class="active"' : ''}>${l.label}</a></li>
+          <li><a href="${l.href}"${l.also.some(p => path.startsWith(p)) ? ' class="active"' : ''}>${l.label}</a></li>
         `).join('')}
       </ul>
       <button class="nav-hamburger" id="gtr-nav-btn" aria-label="Menu" aria-expanded="false">
