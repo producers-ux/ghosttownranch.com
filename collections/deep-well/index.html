@@ -250,7 +250,7 @@
     <button type="submit">Join the List</button>
   </form>
   <p class="waitlist__status" id="waitlist-status"></p>
-  <p class="waitlist__fine">No noise. We write when the well opens.</p>
+  <p class="waitlist__fine">You will join the Ranch email list too. Unsubscribe anytime.</p>
 </section>
 
 <p class="fda">Packaging shown is a preview and may change. These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease. If you are pregnant, nursing, taking medication or under a doctor's care, check with your doctor first.</p>
@@ -269,7 +269,7 @@
   // Deep Well waitlist → Klaviyo client subscription
   (function () {
     var KLAVIYO_COMPANY_ID = 'UTbZ3B';
-    var KLAVIYO_LIST_ID = 'R4zcXV';
+    var KLAVIYO_LIST_ID = 'RAAZef'; // Email List, same as the homepage form. Deep Well signups carry the source below.
 
     var form = document.getElementById('waitlist-form');
     var status = document.getElementById('waitlist-status');
@@ -289,8 +289,7 @@
               data: {
                 type: 'profile',
                 attributes: {
-                  email: email,
-                  subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } }
+                  email: email
                 }
               }
             }
@@ -303,13 +302,13 @@
 
       fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + KLAVIYO_COMPANY_ID, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'revision': '2025-10-15' },
+        headers: { 'Content-Type': 'application/json', 'revision': '2026-07-15' },
         body: JSON.stringify(payload)
       })
       .then(function (res) {
         if (res.ok) { // 202 Accepted
           form.style.display = 'none';
-          status.textContent = 'You are on the list. We will write when the well opens.';
+          status.textContent = 'Check your inbox to confirm. Then you are on the list.';
           status.style.display = 'block';
         } else {
           status.textContent = 'Something went wrong. Please try again.';
