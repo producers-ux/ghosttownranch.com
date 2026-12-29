@@ -86,7 +86,9 @@
   .dw-name, .dw-no { font-family: var(--serif); font-weight: 300; font-size: 28px; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; }
   .dw-what, .dw-line, .dw-qty { font-family: var(--label); font-size: 13px; line-height: 1.6; letter-spacing: 0; }
   .dw-what { margin-top: 10px; font-weight: 500; }
+  .dw-why { font-family: var(--label); font-size: 14px; line-height: 1.55; letter-spacing: 0; margin: 10px 0; }
   .dw-qty { color: #5F625C; }
+  .dw-fda { max-width: 860px; margin: -56px auto 0; padding: 0 48px 88px; font-family: var(--label); font-weight: 700; font-size: 13px; line-height: 1.65; text-align: center; }
   @media (max-width: 760px) {
     .dw-hero { padding: 100px 20px 30px; }
     .dw-intro { padding: 56px 20px 48px; }
@@ -94,6 +96,8 @@
     .dw-name, .dw-no { font-size: 19px; }
     .dw-row { margin-top: 12px; }
     .dw-what, .dw-line, .dw-qty { font-size: 12px; }
+    .dw-why { font-size: 13px; }
+    .dw-fda { margin-top: -30px; padding: 0 22px 60px; }
   }
 
   /* ── WAITLIST ── */
@@ -200,6 +204,7 @@
     <div class="dw-row"><h2 class="dw-name">Wake Up Call</h2><span class="dw-no">01</span></div>
     <p class="dw-what">Collagen Powder</p>
     <p class="dw-line">First thing.</p>
+    <p class="dw-why">Collagen, the main protein in your skin and bones.* Stir it into your coffee.</p>
     <p class="dw-qty">563 g · 19.9 oz</p>
   </article>
   <article class="dw-card">
@@ -207,6 +212,7 @@
     <div class="dw-row"><h2 class="dw-name">Open Swim</h2><span class="dw-no">02</span></div>
     <p class="dw-what">Omega-3 Fish Oil</p>
     <p class="dw-line">No lifeguard on duty.</p>
+    <p class="dw-why">EPA and DHA, the omega-3s your body barely makes on its own.*</p>
     <p class="dw-qty">60 softgels</p>
   </article>
   <article class="dw-card">
@@ -214,6 +220,7 @@
     <div class="dw-row"><h2 class="dw-name">No Vacancy</h2><span class="dw-no">03</span></div>
     <p class="dw-what">Probiotic 40 Billion</p>
     <p class="dw-line">Sorry, we're full.</p>
+    <p class="dw-why">Live cultures for your gut.*</p>
     <p class="dw-qty">60 capsules</p>
   </article>
   <article class="dw-card">
@@ -221,6 +228,7 @@
     <div class="dw-row"><h2 class="dw-name">Room Service</h2><span class="dw-no">04</span></div>
     <p class="dw-what">Digestive Enzymes</p>
     <p class="dw-line">Leave it by the door.</p>
+    <p class="dw-why">Enzymes that help break down your food.*</p>
     <p class="dw-qty">60 capsules</p>
   </article>
   <article class="dw-card">
@@ -228,6 +236,7 @@
     <div class="dw-row"><h2 class="dw-name">Broad Daylight</h2><span class="dw-no">05</span></div>
     <p class="dw-what">Vitamin D3 + K2</p>
     <p class="dw-line">Nothing to hide.</p>
+    <p class="dw-why">Helps your body absorb calcium.*</p>
     <p class="dw-qty">60 capsules</p>
   </article>
   <article class="dw-card">
@@ -235,9 +244,12 @@
     <div class="dw-row"><h2 class="dw-name">Late Checkout</h2><span class="dw-no">06</span></div>
     <p class="dw-what">Magnesium Glycinate</p>
     <p class="dw-line">Leave the key.</p>
+    <p class="dw-why">Supports normal muscle and nerve function.*</p>
     <p class="dw-qty">90 capsules</p>
   </article>
 </div>
+
+<p class="dw-fda">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p>
 
 <!-- WAITLIST -->
 <section class="waitlist" id="waitlist">
@@ -253,7 +265,7 @@
   <p class="waitlist__fine">No noise. We write when check-in opens.</p>
 </section>
 
-<p class="fda">Packaging shown is a preview and may change. These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease. If you are pregnant, nursing, taking medication or under a doctor's care, check with your doctor first.</p>
+<p class="fda">Packaging shown is a preview and may change. If you are pregnant, nursing, taking medication or under a doctor's care, check with your doctor first.</p>
 
 <!-- CLOSER -->
 <div class="closer">
