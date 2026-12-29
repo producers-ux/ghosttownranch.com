@@ -294,7 +294,7 @@
     <button type="submit">Join the List</button>
   </form>
   <p class="waitlist__status" id="waitlist-status"></p>
-  <p class="waitlist__fine">No noise. We write when check-in opens.</p>
+  <p class="waitlist__fine">You&rsquo;ll join the Ranch list: supplements news, new arrivals, and 10% off your first order. Unsubscribe anytime.</p>
 </section>
 
 <p class="fda">Packaging shown is a preview and may change. If you are pregnant, nursing, taking medication or under a doctor's care, check with your doctor first.</p>
@@ -313,7 +313,7 @@
   // Supplements waitlist → Klaviyo client subscription
   (function () {
     var KLAVIYO_COMPANY_ID = 'UTbZ3B';
-    var KLAVIYO_LIST_ID = 'R4zcXV';
+    var KLAVIYO_LIST_ID = 'RAAZef';
 
     var form = document.getElementById('waitlist-form');
     var status = document.getElementById('waitlist-status');
@@ -334,6 +334,7 @@
                 type: 'profile',
                 attributes: {
                   email: email,
+                  properties: { 'Supplements Waitlist': true },
                   subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } }
                 }
               }
@@ -353,7 +354,7 @@
       .then(function (res) {
         if (res.ok) { // 202 Accepted
           form.style.display = 'none';
-          status.textContent = 'You are on the list. We will write when check-in opens.';
+          status.textContent = "You're on the list. Take 10% off your first order with STAYNOTORIOUS while you wait.";
           status.style.display = 'block';
         } else {
           status.textContent = 'Something went wrong. Please try again.';
