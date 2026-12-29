@@ -87,6 +87,8 @@
     .pcard-name{ font-family:var(--serif); font-size:17px; margin-top:16px; }
     .pcard-sub{ font-size:12.5px; letter-spacing:0.04em; color:#666865; margin-top:3px; text-transform:uppercase; }
     .pcard-price{ font-size:13.5px; margin-top:10px; color:var(--ink); }
+    .pcard-rev{ font-size:13px; line-height:1.5; margin-top:6px; color:var(--ink); text-wrap:pretty; }
+    .pcard-rev b{ display:block; font-weight:400; font-size:17px; line-height:1.3; letter-spacing:.06em; white-space:nowrap; }
     .pcard-save{ font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ochre,#9B7A3F); margin-top:4px; }
     .start-sec{ padding-top:24px; }
     .pcard-desc{ font-size:12px; line-height:1.5; color:#666865; margin-top:8px; }
@@ -446,6 +448,34 @@
         var el = c.querySelector('.pcard-price'); if (!el) return;
         var mn = p.priceRange.minVariantPrice.amount, mx = p.priceRange.maxVariantPrice.amount;
         el.textContent = p.availableForSale ? (mn !== mx ? 'From ' : '') + money(mn) : 'Sold out';
+      });
+    }).catch(function () {});
+  })();
+  </script>
+
+  <script>
+  // Stars and a short quote under each product, from the approved reviews in /reviews.json
+  (function () {
+    fetch('/reviews.json').then(function (r) { return r.json(); }).then(function (R) {
+      var cards = R._cards || {}, full = R._reviews || {};
+      document.querySelectorAll('a.pcard').forEach(function (c) {
+        var m = (c.getAttribute('href') || '').match(/\/products\/([^\/?#]+)/), price = c.querySelector('.pcard-price');
+        if (!m || !price || c.classList.contains('soon')) return;
+        var h = m[1], v = cards[h];
+        if (!v) {
+          var e = (R[h] || [])[0]; if (!e) return;
+          var src = e.review ? full[e.review] : e; if (!src) return;
+          v = { name: src.name, rating: e.rating || (src.ratings || {})[h] };
+        }
+        if (!v.rating && !v.text) return;
+        var d = document.createElement('div'); d.className = 'pcard-rev';
+        if (v.rating) {
+          var b = document.createElement('b'), n = Math.round(v.rating);
+          b.setAttribute('role', 'img'); b.setAttribute('aria-label', n + ' out of 5 stars');
+          b.textContent = '\u2605'.repeat(n) + '\u2606'.repeat(5 - n); d.appendChild(b);
+        }
+        d.appendChild(document.createTextNode(v.text ? '\u201c' + v.text + '\u201d \u00b7\u00a0' + v.name : v.name));
+        price.insertAdjacentElement('afterend', d);
       });
     }).catch(function () {});
   })();

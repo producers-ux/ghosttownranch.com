@@ -32,6 +32,14 @@
       }
     ]
   },
+  "_cards": {
+    "_how": "The short line under a product on the Shop page: name, text and, if the customer gave one, rating. A product with an approved review but no line here shows its stars and the name only.",
+    "the-wash": { "name": "Carol", "rating": 5, "text": "I\u2019m addicted." },
+    "golden-hour-body-oil": { "name": "Jenn", "rating": 5, "text": "Like a fine olive oil, grassy." },
+    "ranch-water-body-room-fragrance": { "name": "Shanti", "rating": 5, "text": "Very chic and timeless." },
+    "still-air-rosemary-mint-deodorant": { "name": "Jenn", "rating": 5, "text": "Each product delivered across the board." },
+    "drawn-line-matte-lip-color": { "name": "Carol", "text": "The perfect \u2018my lips but better color\u2019!" }
+  },
   "_reviews": {
     "jenn-2026-12-08": {
       "name": "Jenn",
