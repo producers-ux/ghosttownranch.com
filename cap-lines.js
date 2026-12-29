@@ -9,7 +9,6 @@
     ['Night Desk',     'night-desk-ghost-town-usa-dad-cap'],
     ['Late Checkout',  'late-checkout-ghost-town-usa-cap'],
     ['Do Not Disturb', 'do-not-disturb-ghost-town-usa-cap'],
-    ['GTR Bull',       'copy-of-night-desk-ghost-town-usa-dad-cap'],
   ];
   var byHandle = {};
   lines.forEach(function (l) { byHandle[l[1]] = l[0]; });
