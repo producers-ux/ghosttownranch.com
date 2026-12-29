@@ -5,12 +5,13 @@
   <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deep Well — Wellness | Ghost Town Ranch</title>
-<meta name="description" content="Deep Well is Ghost Town Ranch's move into wellness. Adaptogenic tonics and skin support, drawn from the same land. Forthcoming.">
+<title>Deep Well | Ghost Town Ranch</title>
+<meta name="description" content="Deep Well from Ghost Town Ranch, a Frontier Modern apothecary. Six to start: collagen, omega-3, probiotic, digestive enzymes, vitamin D3 + K2 and magnesium. Coming soon.">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Deep Well — Wellness | Ghost Town Ranch">
-<meta property="og:description" content="Adaptogenic tonics and skin support, drawn from the same land as the rest of the ranch. Forthcoming. Join the list.">
+<meta property="og:title" content="Deep Well | Ghost Town Ranch">
+<meta property="og:description" content="Six to start, from a Frontier Modern apothecary. Coming soon. Join the list.">
+<meta property="og:image" content="https://ghosttownranch.com/media/deep-well/lineup.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ghosttownranch.com/collections/deep-well/">
 <style>
@@ -71,135 +72,45 @@
   .nav-toggle { display: none; background: none; border: 0; cursor: pointer; flex-direction: column; gap: 5px; }
   .nav-toggle span { display: block; width: 22px; height: 1px; background: #F6F6F3; }
 
-  /* ── HERO (the descent) ── */
-  .hero {
-    position: relative;
-    min-height: 88vh; display: flex; flex-direction: column; justify-content: center;
-    padding: 160px 48px 100px;
-    background:
-      linear-gradient(180deg, rgba(20,20,20,0.48) 0%, rgba(20,20,20,0.38) 45%, rgba(21,17,13,0.86) 100%),
-      url('../../deepwellhero.jpg');
-    background-size: cover;
-    background-position: center 55%;
-    background-repeat: no-repeat;
-    color: var(--parchment);
-    text-align: center;
-  }
-  .hero__label, .hero__title, .hero__tagline, .hero__sub, .hero__scroll {
-    text-shadow: 0 1px 28px rgba(0,0,0,0.55);
-  }
-  .hero__label {
-    font-family: var(--label); font-size: 11px; font-weight: 400;
-    letter-spacing: 0.32em; text-transform: uppercase; color: var(--ochre);
-    margin-bottom: 28px;
-  }
-  .hero__title {
-    font-family: var(--serif); font-weight: 300;
-    font-size: clamp(52px, 7vw, 96px); line-height: 1.0; letter-spacing: 0.01em;
-    color: var(--parchment); margin-bottom: 32px;
-  }
-  .hero__tagline {
-    font-family: var(--accent); font-style: italic; font-weight: 400;
-    font-size: clamp(20px, 2.6vw, 30px); line-height: 1.4; color: #E2E4E0;
-    max-width: 640px; margin: 0 auto 24px;
-  }
-  .hero__sub {
-    font-family: var(--label); font-weight: 300; font-size: 14px; line-height: 1.8;
-    letter-spacing: 0.04em; color: rgba(246,246,243,0.72);
-    max-width: 480px; margin: 0 auto;
-  }
-  .hero__scroll {
-    margin-top: 56px; font-family: var(--label); font-size: 10px;
-    letter-spacing: 0.25em; text-transform: uppercase; color: rgba(246,246,243,0.5);
-  }
-
-  /* ── THESIS ── */
-  .thesis { max-width: 760px; margin: 0 auto; padding: 96px 48px 72px; text-align: center; }
-  .thesis__label {
-    font-family: var(--label); font-size: 11px; font-weight: 400;
-    letter-spacing: 0.32em; text-transform: uppercase; color: var(--ochre);
-    margin-bottom: 20px;
-  }
-  .thesis p {
-    font-family: var(--serif); font-weight: 300;
-    font-size: clamp(22px, 3vw, 34px); line-height: 1.4; color: var(--warm-black);
-  }
-  .thesis p .soft { color: var(--ochre); }
-  .thesis__list {
-    font-family: var(--label) !important; font-weight: 400 !important;
-    font-size: 12px !important; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--warm-black); opacity: 0.6; margin-top: 28px !important;
-  }
-
-  /* ── SECTION HEADER ── */
-  .section-header {
-    max-width: 1320px; margin: 0 auto; padding: 24px 48px 32px;
-    border-top: 1px solid var(--dust); display: flex; align-items: baseline; gap: 20px;
-  }
-  .section-header__title {
-    font-family: var(--label); font-weight: 500; font-size: 11px;
-    letter-spacing: 0.22em; text-transform: uppercase; color: var(--warm-black);
-  }
-  .section-header__line { flex: 1; height: 1px; background: var(--dust); }
-  .section-header__desc {
-    font-family: var(--label); font-weight: 300; font-size: 12px;
-    letter-spacing: 0.06em; color: var(--ochre); text-transform: uppercase;
-  }
-
-  /* ── PRODUCT GRID ── */
-  .product-grid {
-    max-width: 1320px; margin: 0 auto; padding: 0 48px 96px;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
-  }
-  .product-card { display: flex; flex-direction: column; }
-  .card-img {
-    position: relative; aspect-ratio: 3/4; overflow: hidden; margin-bottom: 20px;
-    display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(155deg, #EDE6D7 0%, #C7CAC5 100%);
-  }
-  .card-img .mark { width: 42%; height: auto; opacity: 0.10; mix-blend-mode: multiply; }
-  .badge {
-    position: absolute; top: 14px; left: 14px;
-    font-family: var(--label); font-size: 9px; font-weight: 400;
-    letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 9px;
-    background: var(--warm-black); color: var(--parchment);
-  }
-  .card-name {
-    font-family: var(--serif); font-weight: 400; font-size: 22px;
-    letter-spacing: 0.02em; color: var(--warm-black); margin-bottom: 6px;
-  }
-  .card-sub {
-    font-family: var(--label); font-weight: 300; font-size: 12px;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ochre); margin-bottom: 14px;
-  }
-  .card-desc {
-    font-family: var(--label); font-weight: 300; font-size: 14px; line-height: 1.7;
-    color: var(--ink); opacity: 0.82; flex: 1;
-  }
-  .card-footer {
-    display: flex; align-items: center; justify-content: center;
-    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--dust);
-  }
-  .card-status {
-    font-family: var(--label); font-size: 10px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--army);
+  /* ── DEEP WELL ── */
+  .dw-hero { padding: 132px 48px 44px; text-align: center; }
+  .dw-soon { font-family: var(--label); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--army); }
+  .dw-title { font-family: var(--serif); font-weight: 300; font-size: clamp(54px, 10vw, 136px); line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; margin: 20px 0 18px; }
+  .dw-tag { font-family: var(--label); font-size: 15px; letter-spacing: 0.02em; }
+  .dw-lineup { display: block; width: 100%; height: auto; }
+  .dw-intro { max-width: 760px; margin: 0 auto; padding: 84px 48px 72px; text-align: center; }
+  .dw-lead { font-family: var(--serif); font-weight: 300; font-size: clamp(25px, 3vw, 38px); line-height: 1.3; letter-spacing: 0; margin-top: 20px; }
+  .dw-grid { max-width: 1400px; margin: 0 auto; padding: 0 48px 104px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 28px; }
+  .dw-img img { display: block; width: 100%; height: auto; aspect-ratio: 1/1; }
+  .dw-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 18px; }
+  .dw-name, .dw-no { font-family: var(--serif); font-weight: 300; font-size: 28px; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; }
+  .dw-what, .dw-line, .dw-qty { font-family: var(--label); font-size: 13px; line-height: 1.6; letter-spacing: 0; }
+  .dw-what { margin-top: 10px; font-weight: 500; }
+  .dw-qty { color: #5F625C; }
+  @media (max-width: 760px) {
+    .dw-hero { padding: 100px 20px 30px; }
+    .dw-intro { padding: 56px 20px 48px; }
+    .dw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 14px; padding: 0 16px 72px; }
+    .dw-name, .dw-no { font-size: 19px; }
+    .dw-row { margin-top: 12px; }
+    .dw-what, .dw-line, .dw-qty { font-size: 12px; }
   }
 
   /* ── WAITLIST ── */
   .waitlist {
-    background: linear-gradient(180deg, #211b16 0%, #15110d 100%);
+    background: #141414;
     color: var(--parchment); padding: 110px 48px; text-align: center;
   }
   .waitlist__label {
     font-family: var(--label); font-size: 11px; letter-spacing: 0.28em;
-    text-transform: uppercase; color: var(--ochre); margin-bottom: 24px;
+    text-transform: uppercase; color: #C7CAC5; margin-bottom: 24px;
   }
   .waitlist__title {
     font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 5vw, 60px);
     line-height: 1.0; margin-bottom: 22px;
   }
   .waitlist__sub {
-    font-family: var(--accent); font-style: italic; font-size: 20px; line-height: 1.5;
+    font-family: var(--accent); font-size: 20px; line-height: 1.5;
     color: #E2E4E0; max-width: 480px; margin: 0 auto 44px;
   }
   .waitlist-form { display: flex; gap: 0; max-width: 460px; margin: 0 auto; }
@@ -218,7 +129,7 @@
   }
   .waitlist-form button:hover { opacity: 0.85; }
   .waitlist__status {
-    display: none; font-family: var(--accent); font-style: italic; font-size: 20px;
+    display: none; font-family: var(--accent); font-size: 20px;
     color: #E2E4E0; max-width: 460px; margin: 0 auto;
   }
   .waitlist__fine {
@@ -226,12 +137,14 @@
     color: rgba(246,246,243,0.5); margin-top: 22px;
   }
 
+  .fda { max-width: 760px; margin: 0 auto; padding: 40px 48px 0; font-family: var(--label); font-weight: 300; font-size: 12px; line-height: 1.7; color: #55584F; text-align: center; }
+
   /* ── CLOSER / FOOTER ── */
   .closer {
     max-width: 1320px; margin: 0 auto; padding: 80px 48px;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
   }
-  .closer__line { font-family: var(--accent); font-style: italic; font-size: 24px; color: var(--ink); }
+  .closer__line { font-family: var(--accent); font-size: 24px; color: var(--ink); }
   .closer__link {
     font-family: var(--label); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--warm-black); text-decoration: none; border-bottom: 1px solid var(--ochre); padding-bottom: 3px;
@@ -241,10 +154,9 @@
     padding: 40px 48px; font-family: var(--label); font-weight: 300; font-size: 11px;
     letter-spacing: 0.1em;
   }
-  footer a { color: var(--ochre); text-decoration: none; }
+  footer a { color: #E2E4E0; text-decoration: none; }
 
   /* ── RESPONSIVE ── */
-  @media (max-width: 1000px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
   @media (max-width: 760px) {
     nav { padding: 14px 22px; }
     .nav-links { display: none; }
@@ -253,8 +165,7 @@
       display: flex; flex-direction: column; position: absolute; top: 56px; right: 22px;
       background: rgba(20,20,20,0.96); padding: 20px 24px; gap: 18px; border: 1px solid rgba(246,246,243,0.15);
     }
-    .hero, .thesis, .section-header, .product-grid, .waitlist, .closer { padding-left: 22px; padding-right: 22px; }
-    .product-grid { grid-template-columns: 1fr; gap: 36px; }
+    .fda, .waitlist, .closer { padding-left: 22px; padding-right: 22px; }
     .closer { flex-direction: column; text-align: center; }
     .waitlist-form { flex-direction: column; }
     .waitlist-form input[type="email"] { border-right: 1px solid rgba(246,246,243,0.35); border-bottom: 0; }
@@ -270,75 +181,69 @@
 <!-- top nav injected by /nav.js -->
 
 <!-- HERO -->
-<header class="hero">
-  <p class="hero__label">Wellness · Forthcoming</p>
-  <h1 class="hero__title">Deep Well</h1>
-  <p class="hero__tagline">The ranch, taken inward.</p>
-  <p class="hero__scroll">The line below ↓</p>
+<header class="dw-hero">
+  <p class="dw-soon">Coming Soon</p>
+  <h1 class="dw-title">Deep Well</h1>
+  <p class="dw-tag">The apothecary, taken daily.</p>
 </header>
+<img class="dw-lineup" src="/media/deep-well/lineup.jpg" alt="All six Deep Well bottles, 01 to 06, in a row" width="2200" height="790">
 
-<!-- THESIS -->
-<section class="thesis">
-  <p class="thesis__label">Wellness From The Ranch</p>
-  <p>Adaptogenic tonics and skin support, drawn from the same desert as everything else on the ranch. The modern pioneer's first move into wellness.</p>
-  <p class="thesis__list">Adaptogens · Collagen Peptides · Desert Botanicals</p>
+<section class="dw-intro">
+  <p class="dw-soon">From Our Frontier Modern Apothecary</p>
+  <p class="dw-lead">We handle the outside. This is the other half. Six to start, nothing to think about.</p>
 </section>
 
 <!-- THE LINE -->
-<div class="section-header">
-  <span class="section-header__title">The Line</span>
-  <span class="section-header__line"></span>
-  <span class="section-header__desc">Coming Soon</span>
-</div>
-
-<div class="product-grid">
-
-  <article class="product-card">
-    <div class="card-img">
-      <span class="badge">Coming Soon</span>
-      <img class="mark" src="../../ghost_town_ranch_bull_icon_filled_in_army_7c82d02c-6e27-47d3-9500-d2054537d8f0.png" alt="">
-    </div>
-    <div class="card-name">The Well</div>
-    <div class="card-sub">Skin Support Powder</div>
-    <p class="card-desc">The companion to our skincare. Collagen peptides and desert botanicals, taken daily. It works the source while the surface is handled.</p>
-    <div class="card-footer">
-      <span class="card-status">Join the list</span>
-    </div>
+<div class="dw-grid">
+  <article class="dw-card">
+    <div class="dw-img"><img src="/media/deep-well/the-well.jpg" alt="The Well, Collagen Powder, in a Deep Well bottle" width="1000" height="1000" loading="lazy"></div>
+    <div class="dw-row"><h2 class="dw-name">The Well</h2><span class="dw-no">01</span></div>
+    <p class="dw-what">Collagen Powder</p>
+    <p class="dw-line">Bottomless.</p>
+    <p class="dw-qty">563 g · 19.9 oz</p>
   </article>
-
-  <article class="product-card">
-    <div class="card-img">
-      <span class="badge">Coming Soon</span>
-      <img class="mark" src="../../ghost_town_ranch_bull_icon_filled_in_army_7c82d02c-6e27-47d3-9500-d2054537d8f0.png" alt="">
-    </div>
-    <div class="card-name">First Light</div>
-    <div class="card-sub">Morning Adaptogen Tonic</div>
-    <p class="card-desc">Rise, clarity, grounded energy. A clean lift to begin the day. The first half of a ritual built around the open West's two best hours.</p>
-    <div class="card-footer">
-      <span class="card-status">Join the list</span>
-    </div>
+  <article class="dw-card">
+    <div class="dw-img"><img src="/media/deep-well/well-oiled.jpg" alt="Well Oiled, Omega-3 Fish Oil, in a Deep Well bottle" width="1000" height="1000" loading="lazy"></div>
+    <div class="dw-row"><h2 class="dw-name">Well Oiled</h2><span class="dw-no">02</span></div>
+    <p class="dw-what">Omega-3 Fish Oil</p>
+    <p class="dw-line">Runs quiet.</p>
+    <p class="dw-qty">60 softgels</p>
   </article>
-
-  <article class="product-card">
-    <div class="card-img">
-      <span class="badge">Coming Soon</span>
-      <img class="mark" src="../../ghost_town_ranch_bull_icon_filled_in_army_7c82d02c-6e27-47d3-9500-d2054537d8f0.png" alt="">
-    </div>
-    <div class="card-name">Last Light</div>
-    <div class="card-sub">Evening Adaptogen Tonic</div>
-    <p class="card-desc">The wind down. Reishi and tart cherry for the descent into rest. The dusk bookend to First Light, named for the hour it is made for.</p>
-    <div class="card-footer">
-      <span class="card-status">Join the list</span>
-    </div>
+  <article class="dw-card">
+    <div class="dw-img"><img src="/media/deep-well/no-vacancy.jpg" alt="No Vacancy, Probiotic 40 Billion, in a Deep Well bottle" width="1000" height="1000" loading="lazy"></div>
+    <div class="dw-row"><h2 class="dw-name">No Vacancy</h2><span class="dw-no">03</span></div>
+    <p class="dw-what">Probiotic 40 Billion</p>
+    <p class="dw-line">Sorry, we're full.</p>
+    <p class="dw-qty">60 capsules</p>
   </article>
-
+  <article class="dw-card">
+    <div class="dw-img"><img src="/media/deep-well/room-service.jpg" alt="Room Service, Digestive Enzymes, in a Deep Well bottle" width="1000" height="1000" loading="lazy"></div>
+    <div class="dw-row"><h2 class="dw-name">Room Service</h2><span class="dw-no">04</span></div>
+    <p class="dw-what">Digestive Enzymes</p>
+    <p class="dw-line">Leave it by the door.</p>
+    <p class="dw-qty">60 capsules</p>
+  </article>
+  <article class="dw-card">
+    <div class="dw-img"><img src="/media/deep-well/broad-daylight.jpg" alt="Broad Daylight, Vitamin D3 + K2, in a Deep Well bottle" width="1000" height="1000" loading="lazy"></div>
+    <div class="dw-row"><h2 class="dw-name">Broad Daylight</h2><span class="dw-no">05</span></div>
+    <p class="dw-what">Vitamin D3 + K2</p>
+    <p class="dw-line">Nothing to hide.</p>
+    <p class="dw-qty">60 capsules</p>
+  </article>
+  <article class="dw-card">
+    <div class="dw-img"><img src="/media/deep-well/lights-out.jpg" alt="Lights Out, Magnesium Glycinate, in a Deep Well bottle" width="1000" height="1000" loading="lazy"></div>
+    <div class="dw-row"><h2 class="dw-name">Lights Out</h2><span class="dw-no">06</span></div>
+    <p class="dw-what">Magnesium Glycinate</p>
+    <p class="dw-line">Do not disturb.</p>
+    <p class="dw-qty">90 capsules</p>
+  </article>
 </div>
 
 <!-- WAITLIST -->
 <section class="waitlist" id="waitlist">
   <p class="waitlist__label">Be First</p>
-  <h2 class="waitlist__title">The well opens this fall.</h2>
-  <p class="waitlist__sub">Wellness from the ranch, drawn from the same land. Join the list and you will be first to know.</p>
+  <h2 class="waitlist__title">The well opens in 2027.</h2>
+  <p class="waitlist__sub">Join the list. You will hear it first.</p>
 
   <form class="waitlist-form" id="waitlist-form">
     <input type="email" name="email" id="waitlist-email" required placeholder="Email address" aria-label="Email address">
@@ -348,14 +253,16 @@
   <p class="waitlist__fine">No noise. We write when the well opens.</p>
 </section>
 
+<p class="fda">Packaging shown is a preview and may change. These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease. If you are pregnant, nursing, taking medication or under a doctor's care, check with your doctor first.</p>
+
 <!-- CLOSER -->
 <div class="closer">
-  <p class="closer__line">Born in the open West. Made for the way people live here now.</p>
+  <p class="closer__line">Elevated essentials for the ranch and the road.</p>
   <a class="closer__link" href="https://ghosttownranch.com/">Return to the Ranch →</a>
 </div>
 
 <footer>
-  Ghost Town Ranch · Palm Springs, California · <a href="mailto:wholesale@ghosttownranch.com">wholesale@ghosttownranch.com</a>
+  Ghost Town Ranch · Palm Springs, California · <a href="mailto:howdy@ghosttownranch.com">howdy@ghosttownranch.com</a>
 </footer>
 
 <script>
