@@ -972,32 +972,38 @@
   </div>
 </section>
 
-<!-- ══ COMING SOON: SUPPLEMENTS (matches the IG teaser) ══ -->
+<!-- ══ COMING SOON: SUPPLEMENTS (slim teaser band) ══ -->
 <style>
-.gf-sec.sp-sec{background:#E6DACC;color:#2A1B14}
-.gf-sec.sp-sec .st-eyebrow{color:#5E4A3C}
-.gf-sec.sp-sec .st-title{color:#2A1B14}
-.sp-sec .gf-in{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-.sp-sec .gf-copy p{color:#3F2E24}
-.sp-sec .gf-film{background:none;grid-column:2}
-.sp-sec .gf-film video{aspect-ratio:4/5;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 99.6%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent) intersect,linear-gradient(transparent,#000 3%,#000 99.6%,transparent)}
-.sp-sec .gf-go{background:#2A1B14;color:#F6EDE2}
-.sp-sec .gf-go:hover{background:#000}
-@media (max-width:900px){.sp-sec .gf-in{grid-template-columns:1fr;padding-top:24px}.sp-sec .gf-film{grid-column:1;order:-1}}
+.sp-sec{background:#E6DACC;color:#2A1B14}
+.sp-in{max-width:1440px;margin:0 auto;padding:36px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px 56px;align-items:center}
+.sp-sec .st-eyebrow{color:#5E4A3C;margin-bottom:10px}
+.sp-title{font-family:var(--serif);font-weight:300;font-size:clamp(25px,2.4vw,34px);line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.sp-go{display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:#2A1B14;color:#F6EDE2;padding:13px 22px;text-decoration:none}
+.sp-go:hover{background:#000}
+.sp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.2vw,18px);align-items:end}
+.sp-b{position:relative;display:block}
+.sp-b img{display:block;width:100%;height:auto}
+.sp-e{position:absolute;inset:0;clip-path:inset(0 0 100% 0)}
+.sp-row.sp-wait .sp-b{opacity:0;transform:translateY(-40px)}
+.sp-row.sp-wait .sp-e{clip-path:inset(0)}
+.sp-row.sp-play .sp-b{transition:opacity .15s calc(var(--i)*.28s),transform .4s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.28s)}
+.sp-row.sp-play .sp-e{transition:clip-path .5s calc(var(--i)*.28s + .3s)}
+@media (max-width:900px){.sp-in{grid-template-columns:1fr;padding:28px 20px 30px;gap:20px}.sp-row{order:-1}}
 </style>
-<section class="gf-sec sp-sec" id="supplements" aria-labelledby="sp-title">
-  <div class="gf-in">
-    <div class="gf-copy">
-      <div class="st-eyebrow">Apothecary &middot; Coming soon</div>
-      <h2 class="st-title" id="sp-title">Supplements.</h2>
-      <p>The apothecary, taken daily. Six to start. Check-in opens in 2027, and the list hears it first.</p>
-      <a class="gf-go" href="/collections/supplements/#waitlist">Get on the list</a>
+<section class="sp-sec" id="supplements" aria-labelledby="sp-title">
+  <div class="sp-in">
+    <div>
+      <div class="st-eyebrow">Supplements &middot; Coming soon</div>
+      <h2 class="sp-title" id="sp-title">Six good habits for people with a few bad ones.</h2>
+      <a class="sp-go" href="/collections/supplements/#waitlist">Get on the list</a>
     </div>
-    <figure class="gf-film">
-      <a href="/collections/supplements/"><video src="/media/supplements/teaser.mp4" poster="/media/supplements/teaser.jpg" data-inview muted loop playsinline preload="metadata" aria-label="Six Ghost Town Ranch supplements dropping in one at a time: Late Checkout, Broad Daylight, Wake Up Call, No Vacancy, Open Swim and Room Service. Coming soon."></video></a>
-    </figure>
+    <a class="sp-row" href="/collections/supplements/" aria-label="See the six supplements: Wake Up Call, Open Swim, No Vacancy, Room Service, Broad Daylight and Late Checkout"><span class="sp-b" style="--i:0"><img src="/media/supplements/row/p1.webp" width="362" height="416" alt="" loading="lazy"><img class="sp-e" src="/media/supplements/row/e1.webp" width="362" height="416" alt="" loading="lazy"></span><span class="sp-b" style="--i:1"><img src="/media/supplements/row/p2.webp" width="297" height="520" alt="" loading="lazy"><img class="sp-e" src="/media/supplements/row/e2.webp" width="297" height="520" alt="" loading="lazy"></span><span class="sp-b" style="--i:2"><img src="/media/supplements/row/p3.webp" width="297" height="520" alt="" loading="lazy"><img class="sp-e" src="/media/supplements/row/e3.webp" width="297" height="520" alt="" loading="lazy"></span><span class="sp-b" style="--i:3"><img src="/media/supplements/row/p4.webp" width="297" height="520" alt="" loading="lazy"><img class="sp-e" src="/media/supplements/row/e4.webp" width="297" height="520" alt="" loading="lazy"></span><span class="sp-b" style="--i:4"><img src="/media/supplements/row/p5.webp" width="297" height="520" alt="" loading="lazy"><img class="sp-e" src="/media/supplements/row/e5.webp" width="297" height="520" alt="" loading="lazy"></span><span class="sp-b" style="--i:5"><img src="/media/supplements/row/p6.webp" width="297" height="520" alt="" loading="lazy"><img class="sp-e" src="/media/supplements/row/e6.webp" width="297" height="520" alt="" loading="lazy"></span></a>
   </div>
 </section>
+<script>
+(function(){var r=document.querySelector('.sp-row');if(!r||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+r.classList.add('sp-wait');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();r.classList.add('sp-play');r.offsetWidth;r.classList.remove('sp-wait')}},{threshold:.35});o.observe(r)})();
+</script>
 
 <!-- ══ THE MOTEL (Guest Ranch, matches the IG series) ══ -->
 <section class="road" id="the-motel" style="--cols:3">
