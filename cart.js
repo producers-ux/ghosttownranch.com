@@ -148,6 +148,7 @@
     el.addEventListener('click', function() {
       if (ringing) return;
       ringing = true;
+      ding();
       el.classList.add('say');
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       setTimeout(function() {
@@ -158,6 +159,26 @@
       }, still ? 0 : 1150);
     });
     document.body.appendChild(el);
+  }
+  // Soft desk-bell ding, made in the browser (no sound file). Plays only on a tap.
+  function ding() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var c = new AC(), t = c.currentTime + .15, out = c.createGain();
+      out.gain.value = .09;
+      out.connect(c.destination);
+      [[2093, 1, 1.3], [4186, .35, .7], [5650, .18, .4]].forEach(function(p) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.frequency.value = p[0];
+        g.gain.setValueAtTime(.0001, t);
+        g.gain.exponentialRampToValueAtTime(p[1], t + .006);
+        g.gain.exponentialRampToValueAtTime(.0001, t + p[2]);
+        o.connect(g); g.connect(out);
+        o.start(t); o.stop(t + p[2] + .05);
+      });
+      setTimeout(function() { c.close(); }, 1800);
+    } catch (e) {}
   }
   function chatOpen() {
     return [].some.call(document.querySelectorAll('[role="dialog"][aria-label="Chat"]'), function(d) {
