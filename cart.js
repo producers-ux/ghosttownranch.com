@@ -118,6 +118,7 @@
   var KL = 'button[aria-label="Open chat"]', SAID = 'gtr_desk_said', el = null;
   var st = document.createElement('style');
   st.textContent = KL + '{opacity:0!important;pointer-events:none!important}' +
+    '[data-gtr-quiet],[data-gtr-quiet] *{pointer-events:none!important}' +
     '.gtr-desk{position:fixed;right:12px;bottom:12px;z-index:90;width:62px;height:62px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.gtr-desk[hidden]{display:none}' +
     '.gtr-desk:focus-visible{outline:2px solid #5D643A;outline-offset:3px;border-radius:14px}' +
@@ -147,6 +148,7 @@
     el.addEventListener('click', function() {
       var k = document.querySelector(KL);
       el.classList.remove('say');
+      quiet(null);
       if (k) k.click();
       setTimeout(sync, 60);
     });
@@ -158,12 +160,21 @@
       return r.width > 40 && r.height > 40 && r.top < innerHeight && r.left < innerWidth && c.visibility !== 'hidden' && c.opacity !== '0';
     });
   }
+  // Klaviyo's launcher sits in a wrapper that would catch taps meant for our button.
+  // Let taps fall through that wrapper, but only while the chat is closed.
+  function quiet(k) {
+    var top = k;
+    while (top && top.parentElement && top.parentElement !== document.body) top = top.parentElement;
+    [].forEach.call(document.querySelectorAll('[data-gtr-quiet]'), function(n) { if (n !== top) n.removeAttribute('data-gtr-quiet'); });
+    if (top && !top.hasAttribute('data-gtr-quiet')) top.setAttribute('data-gtr-quiet', '');
+  }
   function sync() {
     var k = document.querySelector(KL);
     if (!k && !el) return;
     if (!el) build();
     if (k && k.tabIndex !== -1) { k.tabIndex = -1; k.setAttribute('aria-hidden', 'true'); }
     var show = !!k && !chatOpen();
+    quiet(show ? k : null);
     if (show && el.hidden) {
       var said = true;
       try { said = sessionStorage.getItem(SAID); sessionStorage.setItem(SAID, '1'); } catch (e) {}
