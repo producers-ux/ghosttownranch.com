@@ -111,24 +111,67 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
-// Ranch Hand button on phones: Klaviyo floats it well in from the corner, where it sits on
-// top of right-hand buttons. Tuck it into the corner. (The cart lives in the top nav.)
+// Ranch Hand button. Klaviyo's own launcher stays on the page but unseen; ours sits in the
+// corner and taps it. First page of a visit it says "Ring the desk", then folds down to the
+// Bull in a chat bubble. It only shows once Klaviyo's chat is ready, and hides while chat is open.
 (function() {
-  var GAP = 12, mq = window.matchMedia('(max-width: 600px)');
-  function tuck() {
-    var b = document.querySelector('button[aria-label="Open chat"]');
-    if (!b) return;
-    if (!mq.matches) { b.style.removeProperty('translate'); b.removeAttribute('data-gtr-tuck'); return; }
-    if (b.getAttribute('data-gtr-tuck')) return;
-    var r = b.getBoundingClientRect();
-    if (!r.width || r.width > 80) return;   // wait until the greeting has folded into the button
-    var dx = document.documentElement.clientWidth - GAP - r.right, dy = window.innerHeight - GAP - r.bottom;
-    if (dx < 0 || dy < 0 || dx > 80 || dy > 80) return;
-    b.style.setProperty('translate', dx + 'px ' + dy + 'px', 'important');
-    b.setAttribute('data-gtr-tuck', '1');
+  var KL = 'button[aria-label="Open chat"]', SAID = 'gtr_desk_said', el = null;
+  var st = document.createElement('style');
+  st.textContent = KL + '{opacity:0!important;pointer-events:none!important}' +
+    '.gtr-desk{position:fixed;right:12px;bottom:12px;z-index:90;width:62px;height:62px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.gtr-desk[hidden]{display:none}' +
+    '.gtr-desk:focus-visible{outline:2px solid #5D643A;outline-offset:3px;border-radius:14px}' +
+    '.gtr-desk-bub{position:absolute;inset:0;transition:opacity .35s,transform .35s cubic-bezier(.3,1.4,.6,1);transform-origin:80% 85%}' +
+    '.gtr-desk-bub svg{width:62px;height:62px;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}' +
+    '.gtr-desk-bub img{position:absolute;left:50%;top:45%;width:34px;height:34px;transform:translate(-50%,-50%)}' +
+    '.gtr-desk-pill{position:absolute;right:0;bottom:6px;display:flex;align-items:center;gap:10px;height:50px;padding:0 18px 0 13px;border-radius:25px;border:1px solid rgba(255,252,243,.35);background:#0A0A0A;color:#FFFCF3;' +
+      "font:400 12px/1 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);" +
+      'opacity:0;transform:scale(.6);transform-origin:calc(100% - 30px) 60%;pointer-events:none;transition:opacity .3s,transform .35s}' +
+    '.gtr-desk.say .gtr-desk-pill{opacity:1;transform:none;pointer-events:auto}' +
+    '.gtr-desk.say .gtr-desk-bub{opacity:0;transform:scale(.6)}' +
+    '.gtr-desk.say .gtr-desk-pill svg{animation:gtr-ring .5s ease .5s 2;transform-origin:50% 85%}' +
+    '@keyframes gtr-ring{0%,100%{transform:none}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}' +
+    '@media (min-width:901px){.gtr-desk{right:24px;bottom:24px}}' +
+    '@media (prefers-reduced-motion:reduce){.gtr-desk *{transition:none!important;animation:none!important}}';
+  document.head.appendChild(st);
+
+  function build() {
+    el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'gtr-desk';
+    el.hidden = true;
+    el.setAttribute('aria-label', 'Ring the desk. Chat with the Ranch Hand');
+    el.innerHTML = '<span class="gtr-desk-bub" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 3C14.500 3 3 13.500 3 27s11.500 24 27 24c2.600 0 5.100-.3 7.500-.9L51 57l-3.200-12.600C53.500 40 57 34 57 27 57 13.500 45.500 3 30 3z" fill="#0A0A0A" stroke="#FFFCF3" stroke-opacity=".35"/></svg>' +
+      '<img src="/ghost_town_ranch_bull_icon_filled_in_white.png" alt=""></span>' +
+      '<span class="gtr-desk-pill" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#FFFCF3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22a11 11 0 0 1 22 0z"/><path d="M3.500 26h25"/><path d="M16 11V8.200M13.600 7.600h4.800"/><path d="M4.500 11.500 2.600 9.800M8.500 7 7.400 4.700M27.500 11.500l1.900-1.700M23.500 7l1.100-2.300" stroke="#C9CF8E"/></svg>Ring the desk</span>';
+    el.addEventListener('click', function() {
+      var k = document.querySelector(KL);
+      el.classList.remove('say');
+      if (k) k.click();
+      setTimeout(sync, 60);
+    });
+    document.body.appendChild(el);
   }
-  setInterval(tuck, 700);
-  window.addEventListener('resize', tuck);
+  function chatOpen() {
+    return [].some.call(document.querySelectorAll('[role="dialog"][aria-label="Chat"]'), function(d) {
+      var r = d.getBoundingClientRect(), c = getComputedStyle(d);
+      return r.width > 40 && r.height > 40 && r.top < innerHeight && r.left < innerWidth && c.visibility !== 'hidden' && c.opacity !== '0';
+    });
+  }
+  function sync() {
+    var k = document.querySelector(KL);
+    if (!k && !el) return;
+    if (!el) build();
+    if (k && k.tabIndex !== -1) { k.tabIndex = -1; k.setAttribute('aria-hidden', 'true'); }
+    var show = !!k && !chatOpen();
+    if (show && el.hidden) {
+      var said = true;
+      try { said = sessionStorage.getItem(SAID); sessionStorage.setItem(SAID, '1'); } catch (e) {}
+      if (!said) { el.classList.add('say'); setTimeout(function() { el.classList.remove('say'); }, 6000); }
+    }
+    if (el.hidden === show) el.hidden = !show;
+  }
+  setInterval(sync, 400);
 })();
 
 // Territories print names for the cart (loaded once, on pages that don't already have them).
