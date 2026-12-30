@@ -372,7 +372,7 @@
     // (sample an actual link, not the nav element, whose default color may differ).
     try {
       var navForColor = (mount.closest && mount.closest('nav')) || document.querySelector('nav') || mount;
-      var sample = navForColor.querySelector('.nav-links a, .nav-link, a') || navForColor;
+      var sample = navForColor.querySelector('.nav-links a') || navForColor.querySelector('.nav-link') || navForColor;
       var c = getComputedStyle(sample).color;
       if (c) tools.style.color = c;
     } catch (e) {}

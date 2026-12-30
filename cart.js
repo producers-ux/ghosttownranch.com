@@ -111,6 +111,26 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
+// Ranch Hand button on phones: Klaviyo floats it well in from the corner, where it sits on
+// top of right-hand buttons. Tuck it into the corner. (The cart lives in the top nav.)
+(function() {
+  var GAP = 12, mq = window.matchMedia('(max-width: 600px)');
+  function tuck() {
+    var b = document.querySelector('button[aria-label="Open chat"]');
+    if (!b) return;
+    if (!mq.matches) { b.style.removeProperty('translate'); b.removeAttribute('data-gtr-tuck'); return; }
+    if (b.getAttribute('data-gtr-tuck')) return;
+    var r = b.getBoundingClientRect();
+    if (!r.width || r.width > 80) return;   // wait until the greeting has folded into the button
+    var dx = document.documentElement.clientWidth - GAP - r.right, dy = window.innerHeight - GAP - r.bottom;
+    if (dx < 0 || dy < 0 || dx > 80 || dy > 80) return;
+    b.style.setProperty('translate', dx + 'px ' + dy + 'px', 'important');
+    b.setAttribute('data-gtr-tuck', '1');
+  }
+  setInterval(tuck, 700);
+  window.addEventListener('resize', tuck);
+})();
+
 // Territories print names for the cart (loaded once, on pages that don't already have them).
 (function() {
   if (window.GTR_TERRITORIES || document.querySelector('script[src="/territories.js"]')) return;
@@ -334,11 +354,6 @@
     .gtr-checkout-btn.wait{opacity:0.5;pointer-events:none;}
     .gtr-continue-btn{display:block;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#6E716C;cursor:pointer;background:none;border:none;border-bottom:1px solid #E2E4E0;padding-bottom:2px;transition:color 0.2s;}
     .gtr-continue-btn:hover{color:#141414;}
-    .gtr-cart-trigger{position:fixed;bottom:104px;right:36px;/* sits above the Ranch Hand chat button */z-index:200;background:#141414;color:#FBFBF9;border:1px solid rgba(246,246,243,0.4);cursor:pointer;width:56px;height:56px;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:background 0.2s;}
-    .gtr-cart-trigger:hover{background:#262725;}
-    .gtr-cart-trigger.has-items{display:flex;}
-    .gtr-trigger-icon{font-size:20px;line-height:1;}
-    .gtr-trigger-count{font-family:'Barlow Condensed',sans-serif;position:absolute;top:6px;right:6px;background:#B5B99A;color:#141414;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
     @media(max-width:600px){.gtr-cart-drawer{width:100vw;right:-115vw;}.gtr-cart-header,.gtr-cart-items,.gtr-cart-footer{padding-left:20px;padding-right:20px;}.gtr-pair,.gtr-ride{margin:0 20px;}.gtr-cart-header{padding-top:16px;padding-bottom:16px;}.gtr-cart-close{width:44px;height:44px;margin-right:-12px;}.gtr-cart-footer{padding-top:14px;padding-bottom:14px;gap:10px;}}
   `;
   document.head.appendChild(style);
@@ -372,10 +387,6 @@
           <button class="gtr-continue-btn" onclick="GTRCart.close()">Continue Shopping</button>
         </div>
       </div>
-      <button class="gtr-cart-trigger" id="gtr-trigger" onclick="GTRCart.open()" aria-label="Open cart">
-        <span class="gtr-trigger-icon">🛒</span>
-        <span class="gtr-trigger-count" id="gtr-trigger-count">0</span>
-      </button>
     `;
     document.body.appendChild(div);
     document.getElementById('gtr-checkout-btn').addEventListener('click', function(e) {
@@ -396,7 +407,6 @@
     if (!itemsEl) return;
     var footerEl  = document.getElementById('gtr-footer');
     var countEl   = document.getElementById('gtr-item-count');
-    var triggerEl = document.getElementById('gtr-trigger');
 
     var total = 0, count = 0;
     cart.lines.forEach(function(l) {
@@ -406,8 +416,6 @@
 
     countEl.textContent = count + ' item' + (count !== 1 ? 's' : '');
     document.getElementById('gtr-subtotal').textContent = money(total);
-    document.getElementById('gtr-trigger-count').textContent = count;
-    triggerEl.classList.toggle('has-items', count > 0);
 
     if (!cart.lines.length) {
       itemsEl.innerHTML = '<div class="gtr-cart-empty"><p>Your cart is empty.</p><p style="font-size:14px;font-style:normal;font-family:\'Barlow Condensed\',sans-serif;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px;">Something belongs here.</p></div>';
