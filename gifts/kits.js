@@ -49,7 +49,7 @@ window.GTR_KITS = [
     "name": "Horn Hair Comb",
     "sub": "Horn · Made for GTR in England",
     "p": "Soon",
-    "img": "/media/horn-comb.jpg",
+    "img": "/media/horn-hair-comb.jpg",
     "soon": true,
     "from": "gtr"
    },
@@ -157,7 +157,7 @@ window.GTR_KITS = [
     "name": "Horn Hair Comb",
     "sub": "Horn · Made for GTR in England",
     "p": "Soon",
-    "img": "/media/horn-comb.jpg",
+    "img": "/media/horn-hair-comb.jpg",
     "soon": true,
     "from": "gtr"
    },
