@@ -2214,18 +2214,19 @@ function renderReviews(handle) {
     var esc = function (t) { var d = document.createElement('div'); d.textContent = String(t == null ? '' : t); return d.innerHTML; };
     var stars = function (n) { n = Math.max(0, Math.min(5, Math.round(n))); return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n); };
     document.getElementById('reviews-grid').innerHTML = list.map(function (rv) {
-      return '<figure class="review-card" style="margin:0"><div class="review-stars" aria-label="' + rv.rating + ' out of 5 stars">' + stars(rv.rating) + '</div>' +
+      return '<figure class="review-card" style="margin:0">' + (rv.rating ? '<div class="review-stars" role="img" aria-label="' + rv.rating + ' out of 5 stars">' + stars(rv.rating) + '</div>' : '') +
         '<blockquote class="review-text" style="margin:0">' + esc(rv.text) + '</blockquote>' +
         '<figcaption class="review-name">' + esc(rv.name) + '</figcaption></figure>';
     }).join('');
     document.getElementById('reviews').style.display = 'block';
-    var avg = list.reduce(function (a, b) { return a + Number(b.rating || 0); }, 0) / list.length;
+    var rated = list.filter(function (e) { return e.rating; });
+    var avg = rated.length ? rated.reduce(function (a, b) { return a + Number(b.rating); }, 0) / rated.length : 0;
     var t = document.getElementById('product-title');
     if (t && !document.getElementById('review-summary')) {
       var a = document.createElement('a');
       a.id = 'review-summary'; a.className = 'review-summary'; a.href = '#reviews';
-      a.innerHTML = '<span aria-hidden="true">' + stars(avg) + '</span><span>' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span>';
-      a.setAttribute('aria-label', avg.toFixed(1) + ' out of 5 stars, ' + list.length + (list.length === 1 ? ' review' : ' reviews'));
+      a.innerHTML = (avg ? '<span aria-hidden="true">' + stars(avg) + '</span>' : '') + '<span>' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span>';
+      a.setAttribute('aria-label', (avg ? avg.toFixed(1) + ' out of 5 stars, ' : '') + list.length + (list.length === 1 ? ' review' : ' reviews'));
       t.insertAdjacentElement('afterend', a);
     }
   }).catch(function () {});
