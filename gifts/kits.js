@@ -45,11 +45,12 @@ window.GTR_KITS = [
     "from": "gtr"
    },
    {
-    "h": "horn-comb",
-    "name": "Beard + Pocket Comb",
+    "h": null,
+    "name": "Horn Hair Comb",
     "sub": "Horn · Made for GTR in England",
-    "p": "",
-    "img": "https://cdn.shopify.com/s/files/1/0984/0174/7240/files/horncomb.png?v=1796048426",
+    "p": "Soon",
+    "img": "/media/horn-comb.jpg",
+    "soon": true,
     "from": "gtr"
    },
    {
@@ -152,11 +153,12 @@ window.GTR_KITS = [
     "from": "gtr"
    },
    {
-    "h": "horn-comb",
-    "name": "Beard + Pocket Comb",
+    "h": null,
+    "name": "Horn Hair Comb",
     "sub": "Horn · Made for GTR in England",
-    "p": "",
-    "img": "https://cdn.shopify.com/s/files/1/0984/0174/7240/files/horncomb.png?v=1796048426",
+    "p": "Soon",
+    "img": "/media/horn-comb.jpg",
+    "soon": true,
     "from": "gtr"
    },
    {

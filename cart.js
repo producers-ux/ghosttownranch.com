@@ -450,6 +450,7 @@
         </div>
         <div class="gtr-cart-body" tabindex="-1">
           <div class="gtr-ride" id="gtr-ride"></div>
+          <div class="gtr-ride" id="gtr-comb"></div>
           <div class="gtr-cart-items" id="gtr-items"></div>
           <div class="gtr-pair" id="gtr-pair"></div>
         </div>
@@ -525,6 +526,7 @@
     }
 
     renderRide();
+    renderComb();
     renderPair();
     try { window.dispatchEvent(new CustomEvent('gtr:cart-updated', { detail: { count: count } })); } catch (e) {}
   }
@@ -538,7 +540,7 @@
     'the-kiss-lip-mask-7-pcs','the-grade-peptide-anti-aging-serum','rosemary-mint-revive-hair-scalp-oil','gtr-lip-butter',
     'desert-glow-facial-oil','gtr-touch-up-blotting-paper','gtr-beard-butter','gtr-precision-tweezers','gold-rush-hydrogel-eye-mask',
     'dry-creek-quick-refresh-hair-mist','trails-end-leave-in-hair-conditioner','dusk-till-dawn-hydration-gel',
-    'the-shakedown-makeup-remover','horn-comb','last-call-plant-protein-styling-gel','lip-liner','matte-lip-stain',
+    'the-shakedown-makeup-remover','gtr-beard-wash','last-call-plant-protein-styling-gel','lip-liner','matte-lip-stain',
     'solid-fragrance','bronzer','nourish-hand-cream','watering-hole-hydrogel-lip-mask'];
   function renderRide() {
     var el = document.getElementById('gtr-ride');
@@ -562,6 +564,57 @@
     }
     el.innerHTML = '<div class="gtr-ride-row">' + dots + '<div class="gtr-ride-text">' + text + '</div></div>';
     el.classList.add('show');
+  }
+
+  // ── HORN COMB GIFT ─────────────────────────────────────────────────────────
+  // Shopify discounts "Free horn comb with any two" and "Free horn comb with Wash, Then Butter".
+  // The numbers are how many men's pieces each one counts as. Keep in step with those discounts.
+  // When the combs run out, Shopify marks the comb unavailable and every mention here goes away.
+  var COMB = 'horn-comb';
+  var COMB_PIECES = { 'outlaws-reserve-2-in-1-hair-skin-rinse': 1, 'gtr-beard-wash': 1, 'gtr-beard-butter': 1, 'wash-then-butter': 2 };
+  var combToken = 0;
+  function renderComb() {
+    var token = ++combToken;
+    var el = document.getElementById('gtr-comb'), ride = document.getElementById('gtr-ride');
+    if (!el) return;
+    var n = 0, hasComb = false, hasBag = false, rideN = 0;
+    cart.lines.forEach(function(l) {
+      var h = l.merchandise.product.handle;
+      if (h === COMB) hasComb = true;
+      if (h === RIDE_BAG) hasBag = true;
+      if (RIDE_PIECES.indexOf(h) >= 0) rideN += l.quantity;
+      n += (COMB_PIECES[h] || 0) * l.quantity;
+    });
+    el.classList.remove('show');
+    // One gift at a time: the Day Ride offer keeps the spot once three Saddlebag pieces are in.
+    if (!n || hasBag || (!hasComb && rideN >= 3)) return;
+    fetchPairProduct(COMB).then(function(p) {
+      if (token !== combToken || (!p && !hasComb)) return;
+      var text;
+      if (n < 2) text = 'Add one more from Outlaw\u2019s Reserve, Beard Wash or Beard Butter and the horn comb is free.';
+      else if (!hasComb) text = 'The horn comb is on us. Ships separately. <a href="#" id="gtr-comb-add">Add it</a>';
+      else text = 'Your horn comb is on us. Ships separately.';
+      el.innerHTML = '<div class="gtr-ride-row"><div class="gtr-ride-text">' + text + '</div></div>';
+      el.classList.add('show');
+      if (ride) ride.classList.remove('show');
+      var add = document.getElementById('gtr-comb-add');
+      if (add) add.onclick = function(e) { e.preventDefault(); add.textContent = 'Adding\u2026'; add.onclick = null; addLine(p.variantId, 1); };
+    });
+  }
+  // The same offer, under the Add to Cart button on the men's product pages.
+  function combNote() {
+    var m = location.pathname.match(/^\/products\/([^\/]+)/), btn = document.getElementById('atc-btn');
+    if (!m || !btn || !COMB_PIECES[m[1]]) return;
+    fetchPairProduct(COMB).then(function(p) {
+      if (!p || document.getElementById('gtr-comb-note')) return;
+      var d = document.createElement('p');
+      d.id = 'gtr-comb-note';
+      d.style.cssText = 'margin:0 0 16px;font-size:13px;line-height:1.5;text-align:center';
+      d.textContent = COMB_PIECES[m[1]] > 1
+        ? 'The 4-inch horn comb is on us with this set. Add it in the cart. While they last. Ships separately.'
+        : 'Any two of Outlaw\u2019s Reserve, Beard Wash and Beard Butter, and the 4-inch horn comb is on us. While they last. Ships separately.';
+      btn.insertAdjacentElement('afterend', d);
+    });
   }
 
   // ── PAIRING ────────────────────────────────────────────────────────────────
@@ -713,7 +766,7 @@
   };
 
   // ── BOOT ───────────────────────────────────────────────────────────────────
-  function start() { mount(); render(); boot(); }
+  function start() { mount(); render(); boot(); combNote(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
