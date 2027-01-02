@@ -5,7 +5,8 @@
     "A review that covers several products: store it once in _reviews under a short id (e.g. jane-2026-12-10) with name, date, text and ratings (one star rating per product handle).",
     "Then under each product it covers, add { \"review\": \"jane-2026-12-10\" } to show the whole review, or add \"excerpt\" to show only the part about that product.",
     "In an excerpt, use ... where you trimmed, and keep the meaning the same. Only list a review under products the customer picked.",
-    "The star rating shown on each product comes from ratings[that handle]; add \"rating\" to an entry only to override it."
+    "The star rating shown on each product comes from ratings[that handle]; add \"rating\" to an entry only to override it.",
+    "If the customer gave no star rating, leave rating out. The review shows without stars."
   ],
   "_example": {
     "_reviews": {
@@ -38,7 +39,8 @@
     "golden-hour-body-oil": { "name": "Jenn", "rating": 5, "text": "Like a fine olive oil, grassy." },
     "ranch-water-body-room-fragrance": { "name": "Shanti", "rating": 5, "text": "Very chic and timeless." },
     "still-air-rosemary-mint-deodorant": { "name": "Jenn", "rating": 5, "text": "Each product delivered across the board." },
-    "drawn-line-matte-lip-color": { "name": "Carol", "text": "The perfect \u2018my lips but better color\u2019!" }
+    "drawn-line-matte-lip-color": { "name": "Carol", "text": "The perfect \u2018my lips but better color\u2019!" },
+    "gold-rush-hydrogel-eye-mask": { "name": "J.", "text": "I\u2019m loving the GTR eye mask." }
   },
   "_reviews": {
     "jenn-2026-12-08": {
@@ -56,6 +58,13 @@
       "text": "Robust product offering. Scents range from uplifting to sublime. The iconic branding drew me in and each product delivered across the board. I love the everyday quite luxury this line embodies...score!"
     }
   },
+  "gold-rush-hydrogel-eye-mask": [
+    {
+      "name": "J.",
+      "date": "2027-01-02",
+      "text": "I'm loving the GTR eye mask."
+    }
+  ],
   "ranch-water-body-room-fragrance": [
     {
       "name": "Shanti",
